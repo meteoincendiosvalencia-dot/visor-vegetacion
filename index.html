@@ -1,51 +1,393 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estado de la vegetación · Valencia</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor combinado del estado del combustible · Valencia</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoF2o4Ejz7Lk=" crossorigin="">
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#142d29}*{box-sizing:border-box}body{margin:0}header{height:60px;display:grid;place-items:center;background:#fff;border-bottom:1px solid #dfe7e5}h1{font-size:19px;margin:0}main{height:calc(100dvh - 60px);min-height:440px;position:relative}#map{height:100%;width:100%;background:#eef1ed}.panel,.legend,.coords{position:absolute;z-index:500;background:rgba(255,255,255,.97);box-shadow:0 3px 17px #1c3d3326;border:1px solid #dde6df;border-radius:12px}.panel{top:14px;right:14px;width:min(298px,calc(100% - 84px));padding:16px;max-height:calc(100% - 80px);overflow:auto}.panel h2,.legend h2{font-size:15px;margin:0 0 12px}.layer{display:flex;align-items:flex-start;gap:8px;padding:10px 0;border-bottom:1px solid #edf0ef;font-size:13px}.layer label{flex:1;cursor:pointer}.layer small{display:block;color:#63716c;margin-top:3px}.layer.disabled{opacity:.55}.control{padding-top:12px;font-size:13px}.control input{width:100%;accent-color:#28755e}.legend{left:58px;top:14px;padding:14px;width:230px;max-width:calc(100% - 380px)}.legend p{font-size:12px;margin:8px 0}.scale{display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 0}.swatch{width:20px;height:12px;border:1px solid #ffffff80;border-radius:3px}.coords{bottom:18px;left:14px;padding:10px 12px;font-size:12px;max-width:calc(100% - 28px)}#status{font-size:12px;color:#425a53;padding-top:10px;line-height:1.45}button{border:1px solid #c3d6cd;background:#eef7f1;border-radius:8px;padding:8px 10px;cursor:pointer}button:focus-visible{outline:2px solid #156e52}@media(max-width:720px){header{height:50px}h1{font-size:16px}main{height:calc(100dvh - 50px)}.panel{top:10px;right:10px;width:230px;padding:12px}.legend{left:10px;top:auto;bottom:72px;width:210px;max-width:calc(100% - 20px)}.coords{bottom:10px}.panel h2{font-size:14px}}
+:root {font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#142b2e;font-size:14px}
+*{box-sizing:border-box}body{margin:0}header{height:56px;display:grid;place-items:center;background:#fff;border-bottom:1px solid #d5dfe0;padding:0 12px}h1{font-size:19px;margin:0;font-weight:650;text-align:center}
+#map{height:calc(100dvh - 56px);width:100%;background:#eef1eb}main{position:relative}button{font:inherit;cursor:pointer;background:#f4f8f6;border:1px solid #bdcdc6;border-radius:8px;padding:7px 9px}button:hover{background:#e2eee8}button:focus-visible,input:focus-visible{outline:2px solid #25735e;outline-offset:2px}
+.panel,.legend-box,.coords,.notice{position:absolute;background:rgba(255,255,255,.97);box-shadow:0 4px 16px #13252222;z-index:500;border:1px solid #d7e3de;border-radius:11px}
+.panel{top:12px;right:13px;width:285px;padding:14px;max-height:calc(100% - 24px);overflow-y:auto}.panel h2,.legend-box h2{font-size:14px;margin:0 0 11px}.row{display:flex;align-items:flex-start;gap:8px;margin:9px 0}.row input{margin-top:3px;accent-color:#28755e}.row label{flex:1;cursor:pointer}.row small{display:block;color:#567065;line-height:1.35;margin-top:3px;font-size:11px}.row.disabled{opacity:.5}
+.panel details{margin-top:12px;border-top:1px solid #e8efeb;padding-top:10px}.panel summary{font-weight:600;cursor:pointer}.opacity{display:flex;align-items:center;gap:6px;padding-top:10px}.opacity input{width:100%;accent-color:#28755e}.coordinates-inline{border-top:1px solid #e8efeb;padding-top:9px;color:#526960;font-size:12px;line-height:1.4;margin:8px 0 0}.panel a,.legend-box a{color:#196b60}.avamet-controls{display:none;margin:5px 0 11px 22px;padding:8px;background:#f4f8f6;border:1px solid #dfece7;border-radius:9px}.avamet-controls.active{display:block}.avamet-controls button{font-size:12px}.avamet-controls p{margin:5px 0;color:#526960;font-size:11px;line-height:1.35}.avamet-popup{min-width:190px}.avamet-popup h3{margin:0 0 8px;font-size:14px}.avamet-popup .measurements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.avamet-popup .metric{border:1px solid #e4ede8;background:#f3f8f5;padding:8px;border-radius:7px}.avamet-popup .metric strong{display:block;font-size:17px;margin-top:3px}.avamet-popup .metric small{font-size:11px}.avamet-popup .footnote{font-size:11px;color:#4f625b;margin:8px 0 0}.avamet-popup a{font-size:11px;color:#17675c}.status{border-top:1px solid #e8efeb;padding-top:10px;color:#4e6259;font-size:12px;line-height:1.5}.legend-box{top:96px;left:13px;width:405px;max-width:calc(100% - 340px);padding:10px 12px}.legend-box summary{cursor:pointer;font-weight:650}.legend-body{margin-top:9px;min-width:220px}.legend-expl{font-size:13px;line-height:1.4;margin:0 0 8px;color:#496259}.legend-row{display:flex;align-items:center;gap:9px;font-size:15px;margin:3px 0;line-height:1.23}.legend-row i{width:32px;height:16px;border:1px solid #aeb8b1;display:inline-block;border-radius:2px;flex-shrink:0}.legend-body img{max-width:100%;height:auto}.coords{left:12px;bottom:14px;padding:9px 11px;font-size:12px;max-width:calc(100% - 24px)}.notice{right:13px;bottom:14px;padding:6px 9px;font-size:11px;color:#566a61;max-width:285px}.leaflet-top.leaflet-left{top:14px;left:10px}.native-grid{image-rendering:pixelated;image-rendering:crisp-edges}.leaflet-control-zoom{box-shadow:0 2px 6px #0001!important}
+@media(max-width:720px){header{height:48px}h1{font-size:14px}#map{height:calc(100dvh - 48px)}.panel{width:245px;right:8px;top:8px;padding:10px;font-size:12px}.panel h2{font-size:13px}.legend-box{top:98px;left:8px;width:min(94vw,405px);max-width:calc(100vw - 16px)}.legend-body{min-width:0}.coords{bottom:8px;left:8px}.notice{display:none}.panel.hide-mobile{display:none}}
 </style>
 </head>
 <body>
-<header><h1>Estado de la vegetación · Provincia de Valencia</h1></header>
-<main><div id="map" aria-label="Mapa interactivo de la provincia de Valencia"></div>
-<aside class="panel"><h2>Capas de información</h2><div id="layers"></div><div class="control"><label for="opacity">Opacidad: <strong id="opacityValue">75 %</strong></label><input id="opacity" type="range" min="0" max="100" value="75"></div><p><button id="refresh" type="button">Actualizar capa</button></p><div id="status" role="status">Selecciona una capa disponible.</div></aside>
-<section class="legend" id="legend"><h2>Leyenda</h2><div id="legendContent">Selecciona una capa temática.</div></section>
-<div class="coords" id="coords">Pulsa sobre el mapa para consultar coordenadas.</div></main>
+<header><h1>Visor combinado del estado del combustible</h1></header>
+<main><div id="map" aria-label="Mapa del estado del combustible de Valencia"></div>
+<aside class="panel" id="selection">
+<h2>Mapas y capas</h2>
+<div id="layers">
+<div class="row disabled"><input disabled type="radio" name="theme" id="ndmi"><label for="ndmi">NDMI<small>Sentinel-2 / Earth Engine · sin producto publicado</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="ndvi"><label for="ndvi">NDVI<small>Sentinel-2 / Earth Engine · sin producto publicado</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="spi3"><label for="spi3">SPI · 3 meses<small>Copernicus · pendiente de verificar</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="spei3"><label for="spei3">SPEI · 3 meses<small>Copernicus · pendiente</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="spei6"><label for="spei6">SPEI · 6 meses<small>Copernicus · pendiente</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="spei12"><label for="spei12">SPEI · 12 meses<small>Copernicus · pendiente</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="cbh"><label for="cbh">CBH · Altura base de copa<small>ICV · pendiente de producto web</small></label></div>
+<div class="row"><input checked type="radio" name="theme" id="scott"><label for="scott">Combustibles · Scott-Burgan (2021)<small>ICV · Valencia. Ráster propio si está publicado; WMS como alternativa.</small></label></div>
+<div class="row"><input type="checkbox" id="avamet"><label for="avamet">AVAMET · Estaciones Valencia<small>Puntos ICV + temperatura y humedad AVAMET · actualización manual</small></label></div>
+<div class="avamet-controls" id="avamet-controls">
+  <button type="button" id="avamet-reload">Comprobar captura publicada</button>
+  <button type="button" id="avamet-import">Importar JSON</button>
+  <input id="avamet-file" type="file" accept=".json,application/json" hidden>
+  <p id="avamet-info">Sin consultar la captura publicada.</p>
+  <p>Estos controles no solicitan nuevas observaciones a AVAMET; leen el archivo publicado o uno local.</p>
+</div>
+</div>
+<details><summary>Opacidad y descargas</summary><div class="opacity"><label for="opacity">Opacidad</label><input id="opacity" type="range" min="0" max="100" value="85"><span id="opacity-value">85%</span></div>
+<p><a href="assets/provincia_valencia.geojson" download>Límite provincial de Valencia GeoJSON</a></p>
+<p><a href="assets/comunitat_valenciana.geojson" download>Límite de la Comunitat Valenciana (SPI/SPEI) GeoJSON</a></p>
+<p><a href="assets/scott/manifest.json" download>Metadatos Scott-Burgan</a></p></details>
+<p class="status" id="status" role="status">Comprobando capa de combustible…</p>
+<p id="coords" class="coordinates-inline">Pulsa sobre el mapa para consultar coordenadas.</p>
+</aside>
+<section class="legend-box" id="legend-box"><details id="legend"><summary>Leyenda</summary><div id="legend-content" class="legend-body"></div></details></section>
+</main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 'use strict';
-// No almacenar tokens ni credenciales de Google Earth Engine en archivos públicos.
-const layers={
-ndmi:{label:'NDMI · Humedad de la vegetación',url:'',name:'',source:'Google Earth Engine · proyecto incendios-245615'},
-ndvi:{label:'NDVI · Vigor de la vegetación',url:'',name:'',source:'Google Earth Engine · proyecto incendios-245615'},
-spi:{label:'Índices de sequía · Copernicus',url:'',name:'',source:'Copernicus EDO · producto por verificar'},
-scott:{label:'Combustibles · Scott-Burgan',url:'https://terramapas.icv.gva.es/0509_ModelosCombustible',name:'',source:'ICV · capa WMS por verificar'},
-cbh:{label:'Altura base de copa · CBH',url:'',name:'',source:'ICV · GeoTIFF por publicar'},
-avamet:{label:'Estaciones AVAMET',url:'https://terramapas.icv.gva.es/0508_AVAMET',name:'AVAMET.Estaciones',source:'ICV / AVAMET'}
+const map=L.map('map',{zoomControl:true}).setView([39.35,-0.75],9);
+const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+const status=document.getElementById('status'), legend=document.getElementById('legend-content'), coords=document.getElementById('coords');
+let manifest=null, scottManifest=null, ownTiles=new Map(), wms=null, stationLayer=null, indexOverlay=null, currentTheme="scott", opacity=.85;
+const WMS='https://terramapas.icv.gva.es/0509_ModelosCombustible';
+const jsonPath='assets/scott/manifest.json';
+const tileKey=(r,c)=>'r'+String(r).padStart(2,'0')+'-c'+String(c).padStart(2,'0')+'.png';
+const tileUrl=(type,name)=>'assets/scott/'+type+'/'+name;
+function tell(msg){status.textContent=msg;}
+function imageBounds(row,col){
+ const [x0,y0]=manifest.origin_upper_left_m,s=manifest.pixel_size_m*manifest.tile_size_px;
+ const sw=L.CRS.EPSG3857.unproject(L.point(x0+col*s,y0-(row+1)*s));
+ const ne=L.CRS.EPSG3857.unproject(L.point(x0+(col+1)*s,y0-row*s));
+ return L.latLngBounds(sw,ne);
+}
+function loadVisibleTiles(){
+ if(currentTheme!=="scott" || !manifest)return;
+ const bounds=map.getBounds().pad(.1),required=new Set();
+ for(const t of manifest.tiles){const b=imageBounds(t.row,t.col);if(!b.intersects(bounds))continue;
+  required.add(t.file);
+  if(!ownTiles.has(t.file)){
+    const layer=L.imageOverlay(tileUrl('color',t.file),b,{opacity,interactive:false,alt:'Mapa de combustible '+t.file}).addTo(map);
+    ownTiles.set(t.file,layer);
+  }
+ }
+ for(const [name,layer] of ownTiles){if(!required.has(name)){map.removeLayer(layer);ownTiles.delete(name);}}
+}
+function clearOwn(){for(const layer of ownTiles.values())map.removeLayer(layer);ownTiles.clear();}
+function useWms(){
+ currentTheme="scott"; clearOwn();manifest=null;
+ wms=L.tileLayer.wms(WMS,{layers:'ModelosCombustible',version:'1.3.0',format:'image/png',transparent:true,opacity,attribution:'© ICV Generalitat Valenciana'}).addTo(map);
+ wms.on('tileerror',()=>tell('No se pudo cargar alguna tesela del ICV. Verifica la disponibilidad del WMS.'));
+ legend.replaceChildren();let text=document.createElement('p');text.className='legend-expl';text.textContent='Clasificación Scott-Burgan 2021 · WMS del ICV. Esta alternativa usa los colores oficiales del WMS, que difieren de la paleta personalizada.';legend.appendChild(text);
+ const img=document.createElement('img');img.alt='Leyenda cartográfica oficial del ICV';img.src=WMS+'?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetLegendGraphic&LAYER=ModelosCombustible&FORMAT=image/png';
+ img.onerror=()=>{img.replaceWith(document.createTextNode('La leyenda gráfica del ICV no está disponible en este momento.'));};legend.appendChild(img);
+ tell('Visualización mediante WMS del ICV. Para consultar código original a 25 m deben publicarse los mosaicos propios.');
+}
+function useOwn(data){
+ currentTheme="scott"; scottManifest=data; manifest=data;if(wms){map.removeLayer(wms);wms=null;}clearOwn();
+ legend.replaceChildren();let p=document.createElement('p');p.className='legend-expl';p.textContent='Scott-Burgan · Mosaicos a 25 m derivados del ráster ICV 2021 (10 m). Colores de la leyenda facilitada; códigos originales conservados.';legend.appendChild(p);
+ for(const el of data.legend){const r=document.createElement('div');r.className='legend-row';const sw=document.createElement('i');sw.style.background=el.color;const desc=document.createElement('span');desc.textContent=el.model+' '+el.label;desc.title='Código(s) de origen: '+el.original_codes;r.append(sw,desc);legend.appendChild(r);}
+ loadVisibleTiles();tell('Mosaicos propios de Valencia cargados (25 m). Pulsa sobre el mapa para consultar el código original.');
+}
+async function startScott(){
+ try{const response=await fetch(jsonPath,{cache:'no-store'});if(!response.ok)throw Error('Mosaicos todavía no publicados');const parsed=await response.json();if(!Array.isArray(parsed.tiles)||!parsed.tiles.length)throw Error('Manifiesto sin teselas');scottManifest=parsed;if(document.getElementById('scott').checked)useOwn(parsed);}
+ catch(e){if(document.getElementById('scott').checked)useWms();}
+}
+// ───────────────────────────────────────────────────────────────
+// Índices: soporte de PNG georreferenciados con manifest + datos
+// numéricos opcionales. Ningún producto se activa si no existe.
+// ───────────────────────────────────────────────────────────────
+const indexIds=['ndmi','ndvi','spi3','spei3','spei6','spei12','cbh'];
+const indexProducts=new Map(), valueCaches=new Map();
+const droughtProducts=new Set(['spi3','spei3','spei6','spei12']);
+// Para las consultas numéricas aplicamos el MISMO polígono CV que al PNG.
+// La transparencia del PNG no limita por sí sola el valor de una celda
+// costera: los centros de celda pueden caer fuera del límite autonómico.
+let cvBoundaryPromise=null;
+function ringIncludesPoint(x,y,ring){
+ let inside=false;
+ for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+  const a=ring[i],b=ring[j];
+  // Punto sobre el segmento: considerarlo dentro del límite.
+  const dx=b[0]-a[0],dy=b[1]-a[1];
+  const cross=(x-a[0])*dy-(y-a[1])*dx;
+  if(Math.abs(cross)<1e-10 && x>=Math.min(a[0],b[0])-1e-10 && x<=Math.max(a[0],b[0])+1e-10 && y>=Math.min(a[1],b[1])-1e-10 && y<=Math.max(a[1],b[1])+1e-10)return true;
+  if((a[1]>y)!==(b[1]>y)){
+   if(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;
+  }
+ }
+ return inside;
+}
+function polygonIncludesPoint(x,y,rings){
+ if(!rings?.length || !ringIncludesPoint(x,y,rings[0]))return false;
+ return !rings.slice(1).some(hole=>ringIncludesPoint(x,y,hole));
+}
+function geometryIncludesPoint(x,y,geometry){
+ if(geometry?.type==='Polygon')return polygonIncludesPoint(x,y,geometry.coordinates);
+ if(geometry?.type==='MultiPolygon')return geometry.coordinates.some(rings=>polygonIncludesPoint(x,y,rings));
+ return false;
+}
+async function pointInsideCV(latlng){
+ if(!cvBoundaryPromise){
+  cvBoundaryPromise=fetch('assets/comunitat_valenciana.geojson')
+    .then(r=>{if(!r.ok)throw Error('No se puede cargar el límite autonómico');return r.json();})
+    .then(data=>{
+     if(data.type!=='FeatureCollection'||!Array.isArray(data.features)||!data.features.length)throw Error('El límite CV no es un GeoJSON válido');
+     return data;
+    }).catch(err=>{cvBoundaryPromise=null;throw err;});
+ }
+ const data=await cvBoundaryPromise;
+ return data.features.some(feature=>geometryIncludesPoint(latlng.lng,latlng.lat,feature.geometry));
+}
+const indexDescriptions={
+ ndmi:'Índice de humedad de la vegetación calculado con B8A y B11 de Sentinel-2. El mosaico puede mezclar fechas dentro de la ventana de 45 días.',
+ ndvi:'Índice de vigor de la vegetación calculado con B8 y B4 de Sentinel-2. No es una medición directa de humedad del combustible.',
+ spi3:'SPI de 3 meses: déficit o exceso de precipitación respecto al clima de referencia (1991–2020). La malla ERA5-Drought es de 0,25°; no representa diferencias locales dentro de una celda.',
+ spei3:'SPEI de 3 meses: sequedad o humedad del balance precipitación–evapotranspiración potencial respecto a 1991–2020. Malla ERA5-Drought de 0,25°.',
+ spei6:'SPEI de 6 meses: anomalía acumulada de precipitación menos evapotranspiración potencial. Malla ERA5-Drought de 0,25°.',
+ spei12:'SPEI de 12 meses: anomalía a largo plazo del balance precipitación–evapotranspiración potencial. Malla ERA5-Drought de 0,25°.',
+ cbh:'Altura de la base de copa, en metros. Variable estructural; no se actualiza al ritmo de los índices satelitales.'
 };
-const m=L.map('map').setView([39.3,-0.75],9);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);
-L.control.scale({imperial:false}).addTo(m);
-const status=document.getElementById('status'),legend=document.getElementById('legendContent'),layerbox=document.getElementById('layers');let active=null,overlay=null,opacity=.75;
-for(const [id,d] of Object.entries(layers)){
- const row=document.createElement('div');row.className='layer'+(d.url&&d.name?'':' disabled');
- const input=document.createElement('input');input.type='radio';input.name='theme';input.id='layer-'+id;input.disabled=!(d.url&&d.name);
- const label=document.createElement('label');label.htmlFor=input.id;label.append(document.createTextNode(d.label));const small=document.createElement('small');small.textContent=d.url&&d.name?d.source:'Pendiente: '+d.source;label.appendChild(small);row.append(input,label);layerbox.append(row);
- input.addEventListener('change',()=>show(id));
+const productPath=id=>'assets/indices/'+id+'/';
+function isValidProduct(id,m){
+ return !!m && m.id===id && m.version===1 && m.status==='published' && Array.isArray(m.bounds_wgs84) && m.bounds_wgs84.length===4 &&
+ Array.isArray(m.legend) && m.legend.length>0 && typeof m.image==='string' && !m.image.includes('/') &&
+ m.bounds_wgs84.every(Number.isFinite);
 }
-function show(id){
- const d=layers[id];if(overlay)m.removeLayer(overlay);overlay=null;active=null;legend.replaceChildren();
- if(!d||!d.url||!d.name){status.textContent='Fuente todavía no conectada.';return;}
- overlay=L.tileLayer.wms(d.url,{layers:d.name,format:'image/png',transparent:true,opacity,version:'1.3.0',attribution:'© '+d.source});
- overlay.on('tileerror',()=>{status.textContent='No se ha podido cargar esta capa. Revisar disponibilidad del servicio WMS.'});
- overlay.addTo(m);active=id;
- const p=document.createElement('p');p.textContent=d.label;const info=document.createElement('p');info.textContent=d.source+' · Leyenda oficial pendiente de verificación.';legend.append(p,info);
- status.textContent='Capa solicitada: '+d.label+'. La disponibilidad de teselas depende del servicio.';
+function showProduct(id){
+ const m=indexProducts.get(id);if(!m){tell('Producto no disponible.');return;}
+ currentTheme=id;
+ clearOwn();if(wms){map.removeLayer(wms);wms=null;}
+ if(indexOverlay){map.removeLayer(indexOverlay);indexOverlay=null;}
+ const [west,south,east,north]=m.bounds_wgs84;
+ indexOverlay=L.imageOverlay(productPath(id)+m.image+'?v='+encodeURIComponent(m.data_date||'1'),[[south,west],[north,east]],{opacity,alt:'Mapa '+m.label,interactive:false,className:m.native_resolution_degrees?'native-grid':''}).addTo(map);
+ indexOverlay.on('error',()=>tell('No se puede cargar '+m.label+'. Revisa la existencia del PNG.'));
+ legend.replaceChildren();const desc=document.createElement('p');desc.className='legend-expl';desc.textContent=indexDescriptions[id];legend.append(desc);
+ const date=document.createElement('p');date.className='legend-expl';date.textContent='Fuente: '+m.source+(m.data_date?' · Datos: '+m.data_date:'')+(m.newest_scene_utc?' · Escena más reciente: '+m.newest_scene_utc.slice(0,10):'')+(m.native_resolution_degrees?' · Resolución original: '+m.native_resolution_degrees+'°':'');legend.append(date);
+ if(droughtProducts.has(id)){const clip=document.createElement('p');clip.className='legend-expl';clip.textContent='Ámbito: Comunitat Valenciana (recorte poligonal SHP CV). Cada color corresponde a una celda de 0,25°; solo el borde está refinado.';legend.append(clip);}
+ for(const c of m.legend){const row=document.createElement('div');row.className='legend-row';const sw=document.createElement('i');sw.style.background=c.color;const label=document.createElement('span');label.textContent=c.label;row.append(sw,label);legend.append(row);}
+ tell(m.label+' · '+(m.data_date||m.newest_scene_utc?.slice(0,10)||'fecha no especificada')+' · '+(m.values_image?'consulta numérica disponible':'sin rejilla numérica de consulta'));
 }
-document.getElementById('opacity').addEventListener('input',e=>{opacity=Number(e.target.value)/100;document.getElementById('opacityValue').textContent=e.target.value+' %';if(overlay)overlay.setOpacity(opacity);});
-document.getElementById('refresh').addEventListener('click',()=>{if(overlay){overlay.redraw();status.textContent='Se ha solicitado una nueva carga de teselas.';}else{status.textContent='Selecciona una capa disponible.';}});
-m.on('click',e=>{document.getElementById('coords').textContent='Latitud '+e.latlng.lat.toFixed(5)+' · Longitud '+e.latlng.lng.toFixed(5)+' · Consulta de valores pendiente.';});
-</script></body></html>
+async function discoverProducts(){
+ await Promise.all(indexIds.map(async id=>{
+  try{
+   const r=await fetch(productPath(id)+'manifest.json',{cache:'no-store'});if(!r.ok)return;
+   const m=await r.json();if(!isValidProduct(id,m))return;
+   if(droughtProducts.has(id) && (m.clip_scope!=='Comunitat Valenciana'||m.clip_geometry!=='assets/comunitat_valenciana.geojson'))return;
+   indexProducts.set(id,m);
+   const radio=document.getElementById(id);radio.disabled=false;radio.closest('.row').classList.remove('disabled');
+   radio.nextElementSibling.querySelector('small').textContent=(m.source||'Fuente verificable')+' · '+(m.data_date||m.newest_scene_utc?.slice(0,10)||'fecha no indicada');
+  }catch(e){/* Un producto ausente permanece inactivo, sin datos ficticios. */}
+ }));
+}
+function switchTheme(id){
+ if(id==='scott'){
+  if(indexOverlay){map.removeLayer(indexOverlay);indexOverlay=null;}
+  if(scottManifest)useOwn(scottManifest);else useWms();
+ }else showProduct(id);
+}
+for(const id of ['scott',...indexIds]){
+ document.getElementById(id).addEventListener('change',ev=>{if(ev.target.checked)switchTheme(id);});
+}
+const cache=new Map();
+async function codeAt(latlng){
+ const p=L.CRS.EPSG3857.project(latlng),[x0,y0]=manifest.origin_upper_left_m,s=manifest.pixel_size_m,T=manifest.tile_size_px;
+ const x=Math.floor((p.x-x0)/s),y=Math.floor((y0-p.y)/s);if(x<0||y<0)return null;
+ const col=Math.floor(x/T),row=Math.floor(y/T),name=tileKey(row,col);
+ if(!manifest.tiles.some(t=>t.file===name))return null;
+ if(!cache.has(name)){
+   const request=(async()=>{const r=await fetch(tileUrl('code',name));if(!r.ok)throw Error('No se pudo leer el código numérico');const b=await r.blob();const bitmap=await createImageBitmap(b);const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);bitmap.close();return ctx;})();
+   cache.set(name,request);
+ }
+ const ctx=await cache.get(name);return ctx.getImageData(x%T,y%T,1,1).data[0];
+}
+function clsFromCode(value){if(value>=201&&value<=219)return 1;if(value>=100&&value<=118)return 22;return value;}
+async function valueAt(id,latlng){
+ const m=indexProducts.get(id);if(!m?.values_image||!m.encoding)return null;
+ if(droughtProducts.has(id)){
+  if(m.clip_scope!=='Comunitat Valenciana'||m.clip_geometry!=='assets/comunitat_valenciana.geojson')
+   throw Error('Producto SPI/SPEI sin recorte autonómico verificado');
+  if(!await pointInsideCV(latlng))return null;
+ }
+ const [west,south,east,north]=m.bounds_wgs84;
+ if(latlng.lng<west||latlng.lng>east||latlng.lat<south||latlng.lat>north)return null;
+ if(!valueCaches.has(id)){
+  const task=(async()=>{
+   const r=await fetch(productPath(id)+m.values_image+'?v='+encodeURIComponent(m.data_date||'1'));if(!r.ok)throw Error('No está publicada la rejilla numérica');
+   const bitmap=await createImageBitmap(await r.blob());
+   const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);bitmap.close();
+   return {ctx,width:canvas.width,height:canvas.height};
+  })();valueCaches.set(id,task);
+ }
+ const {ctx,width,height}=await valueCaches.get(id);
+ const x=Math.min(width-1,Math.max(0,Math.floor((latlng.lng-west)/(east-west)*width)));
+ const y=Math.min(height-1,Math.max(0,Math.floor((north-latlng.lat)/(north-south)*height)));
+ const [red,green,,alpha]=ctx.getImageData(x,y,1,1).data;
+ if(alpha===0)return null;
+ if(m.encoding.type==='rg16')return (red*256+green)/m.encoding.scale + m.encoding.offset;
+ throw Error('Codificación de valores no reconocida');
+}
+map.on('click',async e=>{
+ coords.textContent='Lat '+e.latlng.lat.toFixed(5)+' · Lon '+e.latlng.lng.toFixed(5);
+ const clickedTheme=currentTheme;
+ if(clickedTheme!=='scott'){
+  const m=indexProducts.get(clickedTheme);if(!m)return;
+  try{
+   const value=await valueAt(clickedTheme,e.latlng);if(clickedTheme!==currentTheme)return;
+   const display=value===null?'No disponible en este punto':value.toFixed(m.decimals??3)+(m.unit?' '+m.unit:'');
+   const node=document.createElement('div');const title=document.createElement('strong');title.textContent=m.label;
+   const p=document.createElement('p');p.textContent='Valor: '+display;
+   const source=document.createElement('small');source.textContent=(m.data_date||m.newest_scene_utc?.slice(0,10)||'Fecha sin indicar')+' · '+m.source+(m.native_resolution_degrees?' · Valor de celda de '+m.native_resolution_degrees+'°, no interpolado':'');
+   node.append(title,p,source);L.popup({maxWidth:320}).setLatLng(e.latlng).setContent(node).openOn(map);
+  }catch(err){tell('Error al consultar valores: '+err.message);}
+  return;
+ }
+ if(!manifest)return;
+ try {const code=await codeAt(e.latlng);if(code===null||code===0){tell('Sin dato de combustible en ese punto.');return;}
+  const cls=manifest.legend.find(row=>row.class_id===clsFromCode(code));
+  const note=code>=201&&code<=219?' · tierra arable SIGPAC reclasificada GR2':code>=100&&code<=118?' · agrícola SIGPAC reclasificado NB3':'';
+  const node=document.createElement('div');const h=document.createElement('strong');h.textContent='Scott-Burgan · ICV 2021';
+  const p=document.createElement('p');p.textContent='Código original: '+code+' · Modelo: '+(cls?.model||'ND')+' · '+(cls?.label||'ND')+note;
+  const hint=document.createElement('small');hint.textContent='Clasificación rasterizada a 25 m (origen ICV 10 m).';node.append(h,p,hint);
+  L.popup({maxWidth:310}).setLatLng(e.latlng).setContent(node).openOn(map);
+ } catch(err){tell('No se pudo consultar la celda: '+err.message);}
+});
+map.on('moveend zoomend',loadVisibleTiles);
+document.getElementById('opacity').addEventListener('input',e=>{opacity=Number(e.target.value)/100;document.getElementById('opacity-value').textContent=e.target.value+'%';if(wms)wms.setOpacity(opacity);if(indexOverlay)indexOverlay.setOpacity(opacity);for(const l of ownTiles.values())l.setOpacity(opacity);});
+// ───────────────────────────────────────────────────────────────
+// AVAMET: estaciones reales de Valencia (GeoJSON ICV) + dos variables.
+// La cartografía nunca pide observaciones a AVAMET por estación.
+// La lectura manual de la captura JSON se realiza una vez por activación
+// o cuando la persona pulsa "Comprobar captura publicada".
+// ───────────────────────────────────────────────────────────────
+let stationCatalogPromise=null, stationSnapshot=null, stationSelected=null, stationLoadSeq=0;
+const avametSwitch=document.getElementById('avamet');
+const avametInfo=document.getElementById('avamet-info');
+const avametControls=document.getElementById('avamet-controls');
+const avametFile=document.getElementById('avamet-file');
+const avametJsonPath='assets/avamet/observaciones.json';
+const avametGeoPath='assets/avamet/estaciones-valencia.geojson';
+function stationTimeText(snapshot){
+ if(!snapshot?.captured_at)return 'No hay captura de observaciones disponible.';
+ const date=new Date(snapshot.captured_at);
+ if(!Number.isFinite(date.getTime()))return 'Fecha de captura no válida.';
+ const clock=date.toLocaleString('es-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'});
+ const age=(Date.now()-date.getTime())/(3600*1000);
+ const stale=(age>2)?' · Datos antiguos: comprobar fecha de observación en AVAMET':'';
+ return 'Captura descargada: '+clock+' (hora peninsular).'+stale;
+}
+function validStationSnapshot(s){
+ return s&&s.version===1&&s.status==='published'&&typeof s.captured_at==='string'&&
+ s.stations&&typeof s.stations==='object'&&!Array.isArray(s.stations);
+}
+function stationMetric(label,value,unit){
+ const cell=document.createElement('div');cell.className='metric';
+ const title=document.createElement('small');title.textContent=label;
+ const number=document.createElement('strong');
+ const valid=typeof value==='number'&&Number.isFinite(value)&&
+   (unit==='°C'?value>=-40&&value<=55:value>=0&&value<=100);
+ number.textContent=valid?value.toLocaleString('es-ES',{maximumFractionDigits:1})+' '+unit:'—';
+ cell.append(title,number);return cell;
+}
+function stationCard(feature){
+ const props=feature.properties||{};
+ const code=props.codigo;
+ const record=stationSnapshot?.stations?.[code];
+ const card=document.createElement('div');card.className='avamet-popup';
+ const title=document.createElement('h3');title.textContent=props.nombre||'Estación AVAMET';card.append(title);
+ const cells=document.createElement('div');cells.className='measurements';
+ cells.append(stationMetric('Temperatura',record?.temperatura_c,'°C'),stationMetric('Humedad relativa',record?.humedad_pct,'%'));
+ card.append(cells);
+ const note=document.createElement('p');note.className='footnote';
+ note.textContent=record?stationTimeText(stationSnapshot)+(Number.isFinite(record.age_minutes)?' · Antigüedad aproximada: '+record.age_minutes+' min':''):'No hay observaciones publicadas para esta estación.';
+ card.append(note);
+ const warning=document.createElement('p');warning.className='footnote';
+ warning.textContent='La hora de captura no es necesariamente la hora de observación.';card.append(warning);
+ const link=document.createElement('a');link.textContent='Consultar ficha original en AVAMET';
+ link.href='https://www.avamet.org/mxo_i.php?id='+encodeURIComponent(code||'');
+ link.rel='noopener noreferrer';link.target='_blank';card.append(link);
+ return card;
+}
+function showStation(feature,marker,event){
+ if(event?.originalEvent)L.DomEvent.stopPropagation(event.originalEvent);
+ stationSelected={feature,marker};
+ marker.bindPopup(stationCard(feature),{maxWidth:300}).openPopup();
+}
+function updateVisibleStationCard(){
+ if(stationSelected?.marker?.isPopupOpen()){
+  stationSelected.marker.setPopupContent(stationCard(stationSelected.feature));
+ }
+}
+async function getStationCatalog(){
+ if(!stationCatalogPromise){
+  stationCatalogPromise=fetch(avametGeoPath).then(r=>{if(!r.ok)throw Error('No se encuentra el catálogo');return r.json();})
+  .then(collection=>{
+   if(collection.type!=='FeatureCollection'||!Array.isArray(collection.features))throw Error('Catálogo inválido');
+   return collection;
+  }).catch(err=>{stationCatalogPromise=null;throw err;});
+ }
+ return stationCatalogPromise;
+}
+async function loadStationSnapshot(force){
+ try{
+  const r=await fetch(avametJsonPath,{cache:force?'no-store':'default'});
+  if(!r.ok)throw Error('No existe una captura publicada');
+  const snapshot=await r.json();
+  if(!validStationSnapshot(snapshot)){
+   stationSnapshot=null;
+   avametInfo.textContent='Sin observaciones publicadas. Se muestran únicamente las estaciones.';
+  }else{
+   stationSnapshot=snapshot;
+   const n=Object.keys(snapshot.stations).length;
+   avametInfo.textContent=n+' estaciones con datos. '+stationTimeText(snapshot);
+  }
+  updateVisibleStationCard();
+ }catch(error){
+  stationSnapshot=null;avametInfo.textContent='No hay datos meteorológicos disponibles: '+error.message;
+ }
+}
+async function toggleAvamet(enabled){
+ const seq=++stationLoadSeq;
+ avametControls.classList.toggle('active',enabled);
+ if(!enabled){if(stationLayer){map.removeLayer(stationLayer);stationLayer=null;}stationSelected=null;return;}
+ try{
+  const geo=await getStationCatalog();if(seq!==stationLoadSeq||!avametSwitch.checked)return;
+  stationLayer=L.geoJSON(geo,{
+   pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,weight:1.5,color:'#173e51',fillColor:'#63bbcf',fillOpacity:.9,bubblingMouseEvents:false}),
+   onEachFeature:(f,layer)=>layer.on('click',ev=>showStation(f,layer,ev)),
+  }).addTo(map);
+  await loadStationSnapshot(false);
+  if(seq!==stationLoadSeq||!avametSwitch.checked)return;
+  tell('AVAMET: '+geo.features.length+' estaciones de Valencia. Pulsa en un punto para consultar temperatura y humedad.');
+ }catch(error){tell('No se pudo cargar AVAMET: '+error.message);}
+}
+avametSwitch.addEventListener('change',ev=>toggleAvamet(ev.target.checked));
+document.getElementById('avamet-reload').addEventListener('click',()=>loadStationSnapshot(true));
+document.getElementById('avamet-import').addEventListener('click',()=>avametFile.click());
+avametFile.addEventListener('change',async()=>{
+ const file=avametFile.files?.[0];if(!file)return;
+ try{
+  if(file.size>2_000_000)throw Error('El archivo supera el límite de 2 MB');
+  const obj=JSON.parse(await file.text());
+  if(!validStationSnapshot(obj))throw Error('Captura JSON sin formato válido o sin observaciones publicadas');
+  stationSnapshot=obj;
+  avametInfo.textContent='Captura local (no publicada). '+Object.keys(obj.stations).length+' estaciones. '+stationTimeText(obj);
+  updateVisibleStationCard();
+ }catch(error){avametInfo.textContent='No se ha podido importar: '+error.message;}
+ avametFile.value='';
+});
+document.getElementById('legend').addEventListener('toggle',()=>{if(matchMedia('(max-width: 720px)').matches)document.getElementById('selection').classList.toggle('hide-mobile',document.getElementById('legend').open);});
+fetch('assets/provincia_valencia.geojson').then(r=>r.ok?r.json():Promise.reject(Error('geojson'))).then(data=>{
+ const outline=L.geoJSON(data,{style:{color:'#253e3b',weight:1.6,fillOpacity:0,opacity:.8},interactive:false}).addTo(map);const bounds=outline.getBounds();if(bounds.isValid())map.fitBounds(bounds.pad(.03),{maxZoom:9});
+}).catch(()=>{});
+startScott();
+discoverProducts();
+</script>
+</body>
+</html>
