@@ -5,7 +5,7 @@
   "label": "SPEI · 6 meses",
   "source": "Copernicus Climate Change Service · ERA5-Drought v1.0 · ERA5T provisional",
   "source_url": "https://cds.climate.copernicus.eu/datasets/derived-drought-historical-monthly",
-  "data_date": "2026-10",
+  "data_date": "2026-11",
   "temporal_resolution": "monthly",
   "reference_period": "1991–2020",
   "native_resolution_degrees": 0.25,

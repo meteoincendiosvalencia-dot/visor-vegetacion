@@ -1,27 +1,27 @@
 {
   "version": 1,
-  "mes_referencia": "2026-10",
+  "mes_referencia": "2026-11",
   "fuente": "derived-drought-historical-monthly",
   "dataset_type": "intermediate_dataset",
-  "fecha_procesado_local": "2026-12-10T13:23:28.256965+00:00",
+  "fecha_procesado_local": "2026-12-10T13:40:59.031056+00:00",
   "ambito": "Comunitat Valenciana",
   "resolucion": "0,25°",
   "productos": {
     "spi3": {
-      "archivo_fuente": "SPI3_gamma_global_era5t_moda_ref1991to2020_202610.area-subset.41.25.1.25.37.25.-2.25.nc",
+      "archivo_fuente": "SPI3_gamma_global_era5t_moda_ref1991to2020_202611.area-subset.41.25.1.25.37.25.-2.25.nc",
       "celdas_validas": 65
     },
     "spei3": {
-      "archivo_fuente": "SPEI3_genlogistic_global_era5t_moda_ref1991to2020_202610.area-subset.41.25.1.25.37.25.-2.25.nc",
+      "archivo_fuente": "SPEI3_genlogistic_global_era5t_moda_ref1991to2020_202611.area-subset.41.25.1.25.37.25.-2.25.nc",
       "celdas_validas": 65
     },
     "spei6": {
-      "archivo_fuente": "SPEI6_genlogistic_global_era5t_moda_ref1991to2020_202610.area-subset.41.25.1.25.37.25.-2.25.nc",
+      "archivo_fuente": "SPEI6_genlogistic_global_era5t_moda_ref1991to2020_202611.area-subset.41.25.1.25.37.25.-2.25.nc",
       "celdas_validas": 65
     },
     "spei12": {
-      "archivo_fuente": "SPEI12_genlogistic_global_era5t_moda_ref1991to2020_202610.area-subset.41.25.1.25.37.25.-2.25.nc",
-      "celdas_validas": 64
+      "archivo_fuente": "SPEI12_genlogistic_global_era5t_moda_ref1991to2020_202611.area-subset.41.25.1.25.37.25.-2.25.nc",
+      "celdas_validas": 65
     }
   }
 }
