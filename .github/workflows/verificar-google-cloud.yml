@@ -1,0 +1,25 @@
+name: Verificar conexión Google Cloud (OIDC)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  comprobar-autenticacion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener credenciales temporales de Google
+        id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/222806562579/locations/global/workloadIdentityPools/github-incendios/providers/github-actions
+          service_account: metvlc-ndmi@incendios-245615.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_lifetime: 300s
+
+      - name: Confirmar autenticación
+        run: |
+          echo "La federación OIDC y la suplantación autorizada de la cuenta de servicio funcionan."
+          echo "No se muestran ni almacenan tokens."
