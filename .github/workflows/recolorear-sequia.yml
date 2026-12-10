@@ -1,6 +1,10 @@
-name: Aplicar paleta SPI y SPEI (solo presentación, manual)
+name: Aplicar paleta SPI y SPEI (actualización puntual)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/recolorear-sequia.yml' # Disparo inicial único al configurar el workflow
   workflow_dispatch:
 
 permissions:
