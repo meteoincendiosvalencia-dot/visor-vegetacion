@@ -80,7 +80,7 @@ def main():
     })
     response = requests.get(url, timeout=180)
     response.raise_for_status()
-    if not response.content.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+    if not response.content.startswith(bytes.fromhex("89504e470d0a1a0a")):
         raise RuntimeError("La descarga no parece un PNG válido")
     (OUTPUT / "ndmi-valencia.png").write_bytes(response.content)
     image_dates = collection.aggregate_array("system:time_start")
