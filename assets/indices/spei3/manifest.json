@@ -31,49 +31,50 @@
   "legend": [
     {
       "label": "Extremadamente húmedo",
-      "color": "#173e92"
+      "color": "#0419FE"
     },
     {
       "label": "Muy húmedo",
-      "color": "#2569ca"
+      "color": "#2998FD"
     },
     {
       "label": "Húmedo",
-      "color": "#4da3ec"
+      "color": "#71E1FD"
     },
     {
       "label": "Ligeramente húmedo",
-      "color": "#a7d7f0"
+      "color": "#AFFBD9"
     },
     {
       "label": "Normal",
-      "color": "#e8e8d8"
+      "color": "#DDF9A6"
     },
     {
       "label": "Ligeramente seco",
-      "color": "#f8e98f"
+      "color": "#FEF172"
     },
     {
       "label": "Seco",
-      "color": "#f8ad50"
+      "color": "#FC971F"
     },
     {
       "label": "Muy seco",
-      "color": "#e66a34"
+      "color": "#FB5F10"
     },
     {
       "label": "Extremadamente seco",
-      "color": "#b71925"
+      "color": "#E8090E"
     }
   ],
   "decimals": 2,
   "unit": "",
   "valid_pixel_count": 65,
-  "style_status": "custom_paleta_aproximada",
+  "style_status": "paleta_usuario_9_clases",
   "clip_scope": "Comunitat Valenciana",
   "clip_geometry": "assets/comunitat_valenciana.geojson",
   "clip_method": "Máscara alfa exacta de límite autonómico derivado de SHP CV en Web Mercator (128 subpíxeles visuales por celda, vecino más próximo)",
   "notes": "Malla numérica original 0,25° EPSG:4326. Visualización EPSG:3857 por vecino más próximo, sin interpolación meteorológica. Bordes transparentes al límite autonómico. Consulta numérica solo dentro de CV. Producto provisional ERA5T, puede revisarse después.",
   "dataset_type": "intermediate_dataset",
-  "data_status": "provisional"
+  "data_status": "provisional",
+  "style_version": "paleta_referencia_2026_12_10"
 }
