@@ -17,10 +17,7 @@ VALENCIA = f"projects/{PROJECT}/assets/provincia_valencia"
 FORESTAL = f"projects/{PROJECT}/assets/terreno_forestal"
 OUTPUT = Path("output")
 OUTPUT.mkdir(exist_ok=True)
-BOUNDS = ee.Geometry.Rectangle(
-    [-1.679271175927163, 38.534098589468, 0.1249959139165868, 40.363559526968],
-    geodesic=False,
-)
+BOUNDS_COORDS = [-1.679271175927163, 38.534098589468, 0.1249959139165868, 40.363559526968]
 SCL_EXCLUDE = [3, 8, 9, 10, 11]
 STYLE = (
     '<RasterSymbolizer><ColorMap type="ramp" extended="true">'
@@ -51,6 +48,7 @@ def main():
         scopes=["https://www.googleapis.com/auth/cloud-platform"]
     )
     ee.Initialize(credentials=credentials, project=PROJECT)
+    bounds = ee.Geometry.Rectangle(BOUNDS_COORDS, geodesic=False)
     province = ee.FeatureCollection(VALENCIA)
     forest = ee.FeatureCollection(FORESTAL).filterBounds(province.geometry())
     mask = ee.Image(0).byte().paint(forest, 1).clip(province.geometry())
@@ -74,7 +72,7 @@ def main():
     result = collection.mosaic().clip(province.geometry()).updateMask(mask)
     visual = result.sldStyle(STYLE).updateMask(result.mask())
     url = visual.getThumbURL({
-        "region": BOUNDS,
+        "region": bounds,
         "dimensions": "1009x1024",
         "format": "png",
     })
