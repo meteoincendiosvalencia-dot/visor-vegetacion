@@ -119,6 +119,10 @@ jobs:
         with:
           path: public
 
+      - name: Dar margen a GitHub para indexar el artefacto
+        if: steps.diff.outputs.changed == 'true' || inputs.solo_publicar == true
+        run: sleep 25
+
       - name: Publicar visor actualizado
         if: steps.diff.outputs.changed == 'true' || inputs.solo_publicar == true
         id: deploy

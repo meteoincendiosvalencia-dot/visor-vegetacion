@@ -84,8 +84,10 @@ def numeric_style(img):
     return ee.Image.cat([r, g, b]).visualize(bands=["R", "G", "B"], min=0, max=255)
 
 
-def get_png(img, region):
-    url = img.getThumbURL({"region": region, "dimensions": DIMENSIONS, "format": "png"})
+def get_png(img, region, crs):
+    # La capa cartográfica sigue la proyección de Leaflet (Web Mercator);
+    # la rejilla numérica se guarda en lat/lon para consultas por punto.
+    url = img.getThumbURL({"region": region, "dimensions": DIMENSIONS, "format": "png", "crs": crs})
     result = requests.get(url, timeout=180)
     result.raise_for_status()
     if not result.content.startswith(bytes.fromhex("89504e470d0a1a0a")):
@@ -120,8 +122,8 @@ def main():
         ("ndvi", "NDVI · Vigor de la vegetación", NDVI_LEGEND, ndvi_style),
     ]:
         index = mosaic.select(key.upper())
-        png_map = get_png(style(index), region)
-        png_values = get_png(numeric_style(index), region)
+        png_map = get_png(style(index), region, "EPSG:3857")
+        png_values = get_png(numeric_style(index), region, "EPSG:4326")
         folder = OUT / key
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "map.png").write_bytes(png_map)
@@ -140,6 +142,8 @@ def main():
             "values_image": "values.png",
             "bounds_wgs84": COORDS,
             "dimensions": [1009, 1024],
+            "image_crs": "EPSG:3857",
+            "values_crs": "EPSG:4326",
             "encoding": {"type": "rg16", "offset": -1, "scale": 10000},
             "decimals": 4,
             "unit": "",
