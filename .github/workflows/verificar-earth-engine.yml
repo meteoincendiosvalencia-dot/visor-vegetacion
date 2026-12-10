@@ -15,6 +15,8 @@ jobs:
         with:
           workload_identity_provider: projects/222806562579/locations/global/workloadIdentityPools/github-incendios/providers/github-actions
           service_account: metvlc-ndmi@incendios-245615.iam.gserviceaccount.com
+          create_credentials_file: true
+          export_environment_variables: true
 
       - name: Instalar Python y Earth Engine API
         uses: actions/setup-python@v5
@@ -22,7 +24,7 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar API
-        run: python -m pip install earthengine-api
+        run: python -m pip install earthengine-api google-auth
 
       - name: Verificar ambos assets sin modificarlos
         env:
@@ -30,9 +32,17 @@ jobs:
         run: |
           python - <<'PY'
           import os
+          import google.auth
           import ee
 
-          ee.Initialize(project=os.environ["CLOUD_PROJECT"])
+          if not os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"):
+              raise RuntimeError("GitHub Actions no ha exportado GOOGLE_APPLICATION_CREDENTIALS")
+          credentials, _ = google.auth.default(
+              scopes=["https://www.googleapis.com/auth/cloud-platform"]
+          )
+          print("Credenciales ADC detectadas; iniciando Earth Engine.")
+          ee.Initialize(credentials=credentials, project=os.environ["CLOUD_PROJECT"])
+
           assets = {
               "Provincia de Valencia": "projects/incendios-245615/assets/provincia_valencia",
               "Terreno forestal": "projects/incendios-245615/assets/terreno_forestal",
