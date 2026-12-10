@@ -31,12 +31,11 @@
 <div class="row"><input checked type="radio" name="theme" id="scott"><label for="scott">Combustibles · Scott-Burgan (2021)<small>ICV · Valencia. Ráster propio si está publicado; WMS como alternativa.</small></label></div>
 <div class="row"><input type="checkbox" id="avamet"><label for="avamet">AVAMET · Estaciones Valencia<small>Puntos ICV + temperatura y humedad AVAMET · actualización manual</small></label></div>
 <div class="avamet-controls" id="avamet-controls">
-  <button type="button" id="avamet-reload">Comprobar captura publicada</button>
   <button type="button" id="avamet-import">Importar JSON</button>
   <input id="avamet-file" type="file" accept=".json,application/json" hidden>
-  <p id="avamet-info">Sin consultar la captura publicada.</p>
+  <p id="avamet-info">Activa la capa para cargar la última captura publicada.</p>
   <p><a href="https://github.com/meteoincendiosvalencia-dot/visor-vegetacion/actions/workflows/actualizar-avamet-manual.yml" target="_blank" rel="noopener noreferrer">Actualizar datos AVAMET</a></p>
-  <p>Para obtener datos nuevos: abre el enlace, pulsa «Run workflow» en la rama main y, cuando termine en verde, pulsa «Comprobar captura publicada». No hay consultas automáticas a AVAMET.</p>
+  <p>Para obtener datos nuevos: abre el enlace, pulsa «Run workflow» en main y, cuando termine en verde, desactiva y vuelve a activar la capa AVAMET. La última captura se cargará automáticamente. No se realizan consultas automáticas a AVAMET.</p>
 </div>
 </div>
 <details><summary>Opacidad y descargas</summary><div class="opacity"><label for="opacity">Opacidad</label><input id="opacity" type="range" min="0" max="100" value="85"><span id="opacity-value">85%</span></div>
@@ -264,8 +263,8 @@ document.getElementById('opacity').addEventListener('input',e=>{opacity=Number(e
 // ───────────────────────────────────────────────────────────────
 // AVAMET: estaciones reales de Valencia (GeoJSON ICV) + dos variables.
 // La cartografía nunca pide observaciones a AVAMET por estación.
-// La lectura manual de la captura JSON se realiza una vez por activación
-// o cuando la persona pulsa "Comprobar captura publicada".
+// La última captura JSON publicada se carga automáticamente en cada activación
+// de la capa, sin solicitar nuevas observaciones a AVAMET.
 // ───────────────────────────────────────────────────────────────
 let stationCatalogPromise=null, stationSnapshot=null, stationSelected=null, stationLoadSeq=0;
 const avametSwitch=document.getElementById('avamet');
@@ -335,9 +334,10 @@ async function getStationCatalog(){
  }
  return stationCatalogPromise;
 }
-async function loadStationSnapshot(force){
+async function loadStationSnapshot(){
  try{
-  const r=await fetch(avametJsonPath,{cache:force?'no-store':'default'});
+  // Leer cada vez la última publicación, sin pedir observaciones a AVAMET.
+  const r=await fetch(avametJsonPath,{cache:'no-store'});
   if(!r.ok)throw Error('No existe una captura publicada');
   const snapshot=await r.json();
   if(!validStationSnapshot(snapshot)){
@@ -363,13 +363,12 @@ async function toggleAvamet(enabled){
    pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,weight:1.5,color:'#173e51',fillColor:'#63bbcf',fillOpacity:.9,bubblingMouseEvents:false}),
    onEachFeature:(f,layer)=>layer.on('click',ev=>showStation(f,layer,ev)),
   }).addTo(map);
-  await loadStationSnapshot(false);
+  await loadStationSnapshot();
   if(seq!==stationLoadSeq||!avametSwitch.checked)return;
   tell('AVAMET: '+geo.features.length+' estaciones de Valencia. Pulsa en un punto para consultar temperatura y humedad.');
  }catch(error){tell('No se pudo cargar AVAMET: '+error.message);}
 }
 avametSwitch.addEventListener('change',ev=>toggleAvamet(ev.target.checked));
-document.getElementById('avamet-reload').addEventListener('click',()=>loadStationSnapshot(true));
 document.getElementById('avamet-import').addEventListener('click',()=>avametFile.click());
 avametFile.addEventListener('change',async()=>{
  const file=avametFile.files?.[0];if(!file)return;
