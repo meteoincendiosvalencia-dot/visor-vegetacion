@@ -35,7 +35,8 @@
   <button type="button" id="avamet-import">Importar JSON</button>
   <input id="avamet-file" type="file" accept=".json,application/json" hidden>
   <p id="avamet-info">Sin consultar la captura publicada.</p>
-  <p>Estos controles no solicitan nuevas observaciones a AVAMET; leen el archivo publicado o uno local.</p>
+  <p><a href="https://github.com/meteoincendiosvalencia-dot/visor-vegetacion/actions/workflows/actualizar-avamet-manual.yml" target="_blank" rel="noopener noreferrer">Actualizar captura desde GitHub</a></p>
+  <p>Para obtener datos nuevos: abre el enlace, pulsa «Run workflow» en la rama main y, cuando termine en verde, pulsa «Comprobar captura publicada». No hay consultas automáticas a AVAMET.</p>
 </div>
 </div>
 <details><summary>Opacidad y descargas</summary><div class="opacity"><label for="opacity">Opacidad</label><input id="opacity" type="range" min="0" max="100" value="85"><span id="opacity-value">85%</span></div>
@@ -345,7 +346,7 @@ async function loadStationSnapshot(force){
   }else{
    stationSnapshot=snapshot;
    const n=Object.keys(snapshot.stations).length;
-   avametInfo.textContent=n+' estaciones con datos. '+stationTimeText(snapshot);
+   avametInfo.textContent=n+' estaciones con observaciones en la última captura de AVAMET (de 217 geolocalizadas). '+stationTimeText(snapshot);
   }
   updateVisibleStationCard();
  }catch(error){

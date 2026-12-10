@@ -126,6 +126,8 @@ def main(argv=None):
             return 1
 
     found = parse_html(html, codes)
+    # Protección ante cambios HTML: la tabla puede seguir siendo visible pero
+    # desplazar las columnas de temperatura/humedad sin avisar.
     if len(found) < args.min_estaciones:
         print(f'No se guarda: solo {len(found)} estaciones interpretadas. '
               'Revisar el HTML de AVAMET y los códigos del catálogo provincial.', file=sys.stderr)
