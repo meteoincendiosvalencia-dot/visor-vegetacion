@@ -1,0 +1,14 @@
+# Datos brutos y credenciales fuera del repositorio
+*.nc
+*.nc4
+*.tif
+*.tiff
+*.zip
+.cdsapirc
+credentials.json
+*service-account*.json
+__pycache__/
+.pytest_cache/
+*.pyc
+output/
+solicitudes-copernicus/

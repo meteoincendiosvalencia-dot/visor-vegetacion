@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "cbh",
+  "status": "published",
+  "label": "CBH · Altura base de copa",
+  "source": "ICV · CBH arbolado (cartografía 2024)",
+  "data_date": "2024",
+  "source_resolution_m": 10,
+  "image": "map.png",
+  "values_image": "values.png",
+  "bounds_wgs84": [
+    -1.679271175927163,
+    38.534098589468,
+    0.1249959139165868,
+    40.363559526968
+  ],
+  "image_width": 1800,
+  "image_height": 2200,
+  "legend": [
+    {
+      "label": "Menos de 0,5 m",
+      "color": "#eaf7e5"
+    },
+    {
+      "label": "0,5–1 m",
+      "color": "#c5e7db"
+    },
+    {
+      "label": "1–2 m",
+      "color": "#9ad5cf"
+    },
+    {
+      "label": "2–4 m",
+      "color": "#6db6ba"
+    },
+    {
+      "label": "4–8 m",
+      "color": "#428eac"
+    },
+    {
+      "label": "8–16 m",
+      "color": "#32668f"
+    },
+    {
+      "label": "Más de 16 m",
+      "color": "#203958"
+    }
+  ],
+  "encoding": {
+    "type": "rg16",
+    "scale": 100,
+    "offset": 0
+  },
+  "decimals": 2,
+  "unit": "m",
+  "valid_pixel_count": 188296,
+  "note": "CBH estructural histórico, no medición meteorológica actual. Producto web aproximado a partir de overviews del ICV, remuestreado por vecino más próximo."
+}
