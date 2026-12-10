@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "spei3",
+  "status": "published",
+  "label": "SPEI · 3 meses",
+  "source": "Copernicus Climate Change Service · ERA5-Drought v1.0 · ERA5T provisional",
+  "source_url": "https://cds.climate.copernicus.eu/datasets/derived-drought-historical-monthly",
+  "data_date": "2026-10",
+  "temporal_resolution": "monthly",
+  "reference_period": "1991–2020",
+  "native_resolution_degrees": 0.25,
+  "image": "map.png",
+  "values_image": "values.png",
+  "image_width": 1280,
+  "image_height": 1664,
+  "values_width": 10,
+  "values_height": 13,
+  "image_crs": "EPSG:3857",
+  "values_crs": "EPSG:4326",
+  "bounds_wgs84": [
+    -1.625,
+    37.625,
+    0.875,
+    40.875
+  ],
+  "encoding": {
+    "type": "rg16",
+    "scale": 4000,
+    "offset": -8
+  },
+  "legend": [
+    {
+      "label": "Extremadamente húmedo",
+      "color": "#173e92"
+    },
+    {
+      "label": "Muy húmedo",
+      "color": "#2569ca"
+    },
+    {
+      "label": "Húmedo",
+      "color": "#4da3ec"
+    },
+    {
+      "label": "Ligeramente húmedo",
+      "color": "#a7d7f0"
+    },
+    {
+      "label": "Normal",
+      "color": "#e8e8d8"
+    },
+    {
+      "label": "Ligeramente seco",
+      "color": "#f8e98f"
+    },
+    {
+      "label": "Seco",
+      "color": "#f8ad50"
+    },
+    {
+      "label": "Muy seco",
+      "color": "#e66a34"
+    },
+    {
+      "label": "Extremadamente seco",
+      "color": "#b71925"
+    }
+  ],
+  "decimals": 2,
+  "unit": "",
+  "valid_pixel_count": 65,
+  "style_status": "custom_paleta_aproximada",
+  "clip_scope": "Comunitat Valenciana",
+  "clip_geometry": "assets/comunitat_valenciana.geojson",
+  "clip_method": "Máscara alfa exacta de límite autonómico derivado de SHP CV en Web Mercator (128 subpíxeles visuales por celda, vecino más próximo)",
+  "notes": "Malla numérica original 0,25° EPSG:4326. Visualización EPSG:3857 por vecino más próximo, sin interpolación meteorológica. Bordes transparentes al límite autonómico. Consulta numérica solo dentro de CV. Producto provisional ERA5T, puede revisarse después.",
+  "dataset_type": "intermediate_dataset",
+  "data_status": "provisional"
+}
