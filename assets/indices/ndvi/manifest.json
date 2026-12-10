@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "ndvi",
+  "label": "NDVI · Vigor de la vegetación",
+  "source": "Sentinel-2 SR Harmonized · Google Earth Engine",
+  "data_date": "2026-12-08",
+  "oldest_scene_utc": "2026-10-28T11:00:05Z",
+  "newest_scene_utc": "2026-12-08T11:10:13Z",
+  "generated_utc": "2026-12-10T13:44:44.614358+00:00",
+  "scene_count": 36,
+  "image": "map.png",
+  "values_image": "values.png",
+  "bounds_wgs84": [
+    -1.679271175927163,
+    38.534098589468,
+    0.1249959139165868,
+    40.363559526968
+  ],
+  "dimensions": [
+    1009,
+    1024
+  ],
+  "image_crs": "EPSG:3857",
+  "values_crs": "EPSG:4326",
+  "encoding": {
+    "type": "rg16",
+    "offset": -1,
+    "scale": 10000
+  },
+  "decimals": 4,
+  "unit": "",
+  "legend": [
+    {
+      "label": "Valores negativos / sin vigor",
+      "color": "#6d4c41"
+    },
+    {
+      "label": "Vigor muy bajo (0–0,15)",
+      "color": "#e5cdb8"
+    },
+    {
+      "label": "Vigor bajo (0,15–0,30)",
+      "color": "#f6ed91"
+    },
+    {
+      "label": "Vigor medio-bajo (0,30–0,45)",
+      "color": "#bde08d"
+    },
+    {
+      "label": "Vigor medio (0,45–0,60)",
+      "color": "#7fc86b"
+    },
+    {
+      "label": "Vigor alto (0,60–0,80)",
+      "color": "#3d9b51"
+    },
+    {
+      "label": "Vigor muy alto (≥ 0,80)",
+      "color": "#0a5b33"
+    }
+  ],
+  "status": "published",
+  "notes": "Escenas recientes superpuestas; los píxeles pueden proceder de fechas distintas.",
+  "style_status": "provisional"
+}

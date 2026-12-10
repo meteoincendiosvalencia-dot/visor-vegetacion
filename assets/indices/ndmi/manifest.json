@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "ndmi",
+  "label": "NDMI · Humedad de la vegetación",
+  "source": "Sentinel-2 SR Harmonized · Google Earth Engine",
+  "data_date": "2026-12-08",
+  "oldest_scene_utc": "2026-10-28T11:00:05Z",
+  "newest_scene_utc": "2026-12-08T11:10:13Z",
+  "generated_utc": "2026-12-10T13:44:44.614358+00:00",
+  "scene_count": 36,
+  "image": "map.png",
+  "values_image": "values.png",
+  "bounds_wgs84": [
+    -1.679271175927163,
+    38.534098589468,
+    0.1249959139165868,
+    40.363559526968
+  ],
+  "dimensions": [
+    1009,
+    1024
+  ],
+  "image_crs": "EPSG:3857",
+  "values_crs": "EPSG:4326",
+  "encoding": {
+    "type": "rg16",
+    "offset": -1,
+    "scale": 10000
+  },
+  "decimals": 4,
+  "unit": "",
+  "legend": [
+    {
+      "label": "Muy seco",
+      "color": "#800000",
+      "quantity": -0.8
+    },
+    {
+      "label": "Seco",
+      "color": "#ff0000",
+      "quantity": -0.24
+    },
+    {
+      "label": "Transición seca",
+      "color": "#ffff00",
+      "quantity": -0.032
+    },
+    {
+      "label": "Humedad baja-media",
+      "color": "#00ffff",
+      "quantity": 0.032
+    },
+    {
+      "label": "Húmedo",
+      "color": "#0000ff",
+      "quantity": 0.24
+    },
+    {
+      "label": "Muy húmedo",
+      "color": "#000080",
+      "quantity": 0.8
+    }
+  ],
+  "status": "published",
+  "notes": "Escenas recientes superpuestas; los píxeles pueden proceder de fechas distintas.",
+  "style_status": "historic"
+}
