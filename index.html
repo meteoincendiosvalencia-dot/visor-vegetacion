@@ -165,7 +165,7 @@ function showProduct(id){
  clearOwn();if(wms){map.removeLayer(wms);wms=null;}
  if(indexOverlay){map.removeLayer(indexOverlay);indexOverlay=null;}
  const [west,south,east,north]=m.bounds_wgs84;
- indexOverlay=L.imageOverlay(productPath(id)+m.image+'?v='+encodeURIComponent(m.data_date||'1'),[[south,west],[north,east]],{opacity,alt:'Mapa '+m.label,interactive:false,className:m.native_resolution_degrees?'native-grid':''}).addTo(map);
+ indexOverlay=L.imageOverlay(productPath(id)+m.image+'?v='+encodeURIComponent((m.data_date||'1')+'-'+(m.style_version||'original')),[[south,west],[north,east]],{opacity,alt:'Mapa '+m.label,interactive:false,className:m.native_resolution_degrees?'native-grid':''}).addTo(map);
  indexOverlay.on('error',()=>tell('No se puede cargar '+m.label+'. Revisa la existencia del PNG.'));
  legend.replaceChildren();const desc=document.createElement('p');desc.className='legend-expl';desc.textContent=indexDescriptions[id];legend.append(desc);
  const date=document.createElement('p');date.className='legend-expl';date.textContent='Fuente: '+m.source+(m.data_date?' · Datos: '+m.data_date:'')+(m.newest_scene_utc?' · Escena más reciente: '+m.newest_scene_utc.slice(0,10):'')+(m.native_resolution_degrees?' · Resolución original: '+m.native_resolution_degrees+'°':'');legend.append(date);

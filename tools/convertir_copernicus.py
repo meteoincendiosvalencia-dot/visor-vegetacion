@@ -23,14 +23,14 @@ OUT = ROOT / 'assets' / 'indices'
 CV_GEOJSON = ROOT / 'assets' / 'comunitat_valenciana.geojson'
 RASTER_EDGE_FACTOR = 128  # borde cartográfico fino; cada bloque sigue siendo una celda ERA5 de 0,25°
 KNOWN = {'spi3':('spi',3), 'spei3':('spei',3), 'spei6':('spei',6), 'spei12':('spei',12)}
-# Clasificación de 9 categorías recuperada de las conversaciones.
-# Los intervalos son umbrales SPI/SPEI habituales; los HEX son una paleta local nueva,
-# NO una recuperación exacta de los colores del visor anterior.
+# Escala compartida de 9 categorías SPI/SPEI. Colores tomados aproximadamente
+# de la imagen de referencia que proporcionó el usuario el 10/12/2026.
+# No es una paleta oficial obligatoria de Copernicus; umbrales sin cambios.
 CLASSES = [
- ('Extremadamente húmedo','#173e92'),('Muy húmedo','#2569ca'),
- ('Húmedo','#4da3ec'),('Ligeramente húmedo','#a7d7f0'),
- ('Normal','#e8e8d8'),('Ligeramente seco','#f8e98f'),
- ('Seco','#f8ad50'),('Muy seco','#e66a34'),('Extremadamente seco','#b71925')]
+ ('Extremadamente húmedo','#0419FE'),('Muy húmedo','#2998FD'),
+ ('Húmedo','#71E1FD'),('Ligeramente húmedo','#AFFBD9'),
+ ('Normal','#DDF9A6'),('Ligeramente seco','#FEF172'),
+ ('Seco','#FC971F'),('Muy seco','#FB5F10'),('Extremadamente seco','#E8090E')]
 THRESHOLDS = [-2.,-1.5,-1.,-.5,.5,1.,1.5,2.]
 @lru_cache(maxsize=1)
 def _cv_geometry():
@@ -208,7 +208,7 @@ def main(argv=None):
  'image_crs':'EPSG:3857','values_crs':'EPSG:4326',
  'bounds_wgs84':bbox,'encoding':{'type':'rg16','scale':4000,'offset':-8},
  'legend':legend,'decimals':2,'unit':'','valid_pixel_count':int(valid.sum()),
- 'style_status':'custom_paleta_aproximada',
+ 'style_status':'paleta_usuario_9_clases','style_version':'paleta_referencia_2026_12_10',
  'clip_scope':'Comunitat Valenciana',
  'clip_geometry':'assets/comunitat_valenciana.geojson',
  'clip_method':'Máscara alfa exacta de límite autonómico derivado de SHP CV en Web Mercator (128 subpíxeles visuales por celda, vecino más próximo)',

@@ -47,6 +47,7 @@ def test_era5_netcdf_025_lons_0360_clipping(tmp_path):
 
 def test_era5_legend_9_clases_y_mascara():
  assert len(cop.CLASSES)==9
+ assert [color for _,color in cop.CLASSES]==['#0419FE','#2998FD','#71E1FD','#AFFBD9','#DDF9A6','#FEF172','#FC971F','#FB5F10','#E8090E']
  vals=np.array([-2.3,-1.7,-1.3,-.7,0.,.7,1.3,1.7,2.3])
  indexes=8-np.digitize(vals,cop.THRESHOLDS)
  assert indexes.tolist()==[8,7,6,5,4,3,2,1,0]
