@@ -161,9 +161,9 @@ def test_cds_solicitudes_y_publicacion_cuatro_indices_sin_red(tmp_path):
 def test_programacion_mensual_y_omitir_mes_existente(tmp_path):
  from datetime import date
  auto=module('auto',ROOT/'tools/actualizacion_mensual.py')
- assert auto.expected_month(date(2026,12,22))=='2026-10'
- assert auto.expected_month(date(2027,1,22))=='2026-11'
- assert auto.expected_month(date(2027,3,22))=='2027-01'
+ assert auto.expected_month(date(2026,12,22))=='2026-11'
+ assert auto.expected_month(date(2027,1,22))=='2026-12'
+ assert auto.expected_month(date(2027,3,22))=='2027-02'
  assert not auto.is_already_published('2026-10', tmp_path)
  root=tmp_path
  data=root/'assets/indices';data.mkdir(parents=True)

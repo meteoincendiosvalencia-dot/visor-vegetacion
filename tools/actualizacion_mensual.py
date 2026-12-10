@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Ejecuta a lo sumo una actualización mensual ERA5-Drought (sin datos inventados).
 
-El día 22 pide un mes dos meses anterior al mes actual; minimiza
-las solicitudes prematuras. Descarga los 4 productos *provisionales*
+El día 22 pide el mes natural anterior, con margen para la publicación
+mensual de ERA5-Drought (sin día exacto garantizado). Descarga los 4 productos *provisionales*
 con el mismo mes y solo publica cuando todos se han validado.
 
 Uso:
@@ -24,7 +24,7 @@ REGISTRY=ROOT/'assets/indices/cds-actualizacion.json'
 PRODUCTS=('spi3','spei3','spei6','spei12')
 
 
-def expected_month(day: date, months_back: int = 2) -> str:
+def expected_month(day: date, months_back: int = 1) -> str:
     if months_back < 1:
         raise ValueError('El mes objetivo debe estar cerrado')
     n=day.year * 12 + day.month - 1 - months_back

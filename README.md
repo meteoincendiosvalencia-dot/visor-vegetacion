@@ -146,7 +146,7 @@ Fuentes oficiales:
 
 **Cadencia acordada para el paquete**: una revisión mensual el día **22 a las 08:23 UTC**, con una única ejecución programada. En invierno son las 09:23 hora peninsular; en verano, las 10:23. No se repiten descargas todos los días ni se usa un cron quincenal.
 
-**Producto**: ERA5-Drought *intermediate_dataset* (ERA5T, provisional), que Copernicus publica mensualmente aproximadamente un mes después del mes observado. Para minimizar consultas anticipadas se pide un mes objetivo de **dos meses naturales anteriores** al mes de ejecución. Ejemplo: el 22/12/2026 se intentaría publicar **octubre de 2026** si el CDS lo permite. Si todavía no está disponible, falla la actualización y se mantienen los mapas previos; no hay mapas ficticios ni publicación parcial. Los mapas identifican su mes y su condición provisional. La versión consolidada es posterior (2–3 meses de retraso). Si se prioriza exclusivamente información consolidada, habrá que cambiar tanto el tipo de producto como la estrategia del mes objetivo.
+**Producto**: ERA5-Drought *intermediate_dataset* (ERA5T, provisional), que Copernicus publica mensualmente aproximadamente un mes después del mes observado. Para minimizar consultas anticipadas se pide el **mes natural anterior** al de la ejecución. Copernicus no garantiza un día fijo: el día 22 deja un margen prudente tras el cierre del mes. Ejemplo: el 22/12/2026 se intentaría publicar **noviembre de 2026** si el CDS ya lo ofrece; de lo contrario, se mantienen las imágenes anteriores. Si todavía no está disponible, falla la actualización y se mantienen los mapas previos; no hay mapas ficticios ni publicación parcial. Los mapas identifican su mes y su condición provisional. La versión consolidada es posterior (2–3 meses de retraso). Si se prioriza exclusivamente información consolidada, habrá que cambiar tanto el tipo de producto como la estrategia del mes objetivo.
 
 Archivos de automatización incluidos:
 
@@ -176,6 +176,6 @@ Verificar la determinación de fechas sin acceder a Copernicus:
 
 ```bash
 python tools/actualizacion_mensual.py --mostrar-mes --fecha 2026-12-22
-# -> 2026-10
+# -> 2026-11
 pytest -q tests/test_pipeline.py
 ```
