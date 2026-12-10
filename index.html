@@ -31,8 +31,6 @@
 <div class="row"><input checked type="radio" name="theme" id="scott"><label for="scott">Combustibles · Scott-Burgan (2021)<small>ICV · Valencia. Ráster propio si está publicado; WMS como alternativa.</small></label></div>
 <div class="row"><input type="checkbox" id="avamet"><label for="avamet">AVAMET · Estaciones Valencia<small>Puntos ICV + temperatura y humedad AVAMET · actualización manual</small></label></div>
 <div class="avamet-controls" id="avamet-controls">
-  <button type="button" id="avamet-import">Importar JSON</button>
-  <input id="avamet-file" type="file" accept=".json,application/json" hidden>
   <p id="avamet-info">Activa la capa para cargar la última captura publicada.</p>
   <p><a href="https://github.com/meteoincendiosvalencia-dot/visor-vegetacion/actions/workflows/actualizar-avamet-manual.yml" target="_blank" rel="noopener noreferrer">Actualizar datos AVAMET</a></p>
   <p>Para obtener datos nuevos: abre el enlace, pulsa «Run workflow» en main y, cuando termine en verde, desactiva y vuelve a activar la capa AVAMET. La última captura se cargará automáticamente. No se realizan consultas automáticas a AVAMET.</p>
@@ -270,7 +268,6 @@ let stationCatalogPromise=null, stationSnapshot=null, stationSelected=null, stat
 const avametSwitch=document.getElementById('avamet');
 const avametInfo=document.getElementById('avamet-info');
 const avametControls=document.getElementById('avamet-controls');
-const avametFile=document.getElementById('avamet-file');
 const avametJsonPath='assets/avamet/observaciones.json';
 const avametGeoPath='assets/avamet/estaciones-valencia.geojson';
 function stationTimeText(snapshot){
@@ -369,19 +366,6 @@ async function toggleAvamet(enabled){
  }catch(error){tell('No se pudo cargar AVAMET: '+error.message);}
 }
 avametSwitch.addEventListener('change',ev=>toggleAvamet(ev.target.checked));
-document.getElementById('avamet-import').addEventListener('click',()=>avametFile.click());
-avametFile.addEventListener('change',async()=>{
- const file=avametFile.files?.[0];if(!file)return;
- try{
-  if(file.size>2_000_000)throw Error('El archivo supera el límite de 2 MB');
-  const obj=JSON.parse(await file.text());
-  if(!validStationSnapshot(obj))throw Error('Captura JSON sin formato válido o sin observaciones publicadas');
-  stationSnapshot=obj;
-  avametInfo.textContent='Captura local (no publicada). '+Object.keys(obj.stations).length+' estaciones. '+stationTimeText(obj);
-  updateVisibleStationCard();
- }catch(error){avametInfo.textContent='No se ha podido importar: '+error.message;}
- avametFile.value='';
-});
 document.getElementById('legend').addEventListener('toggle',()=>{if(matchMedia('(max-width: 720px)').matches)document.getElementById('selection').classList.toggle('hide-mobile',document.getElementById('legend').open);});
 fetch('assets/provincia_valencia.geojson').then(r=>r.ok?r.json():Promise.reject(Error('geojson'))).then(data=>{
  const outline=L.geoJSON(data,{style:{color:'#253e3b',weight:1.6,fillOpacity:0,opacity:.8},interactive:false}).addTo(map);const bounds=outline.getBounds();if(bounds.isValid())map.fitBounds(bounds.pad(.03),{maxZoom:9});
