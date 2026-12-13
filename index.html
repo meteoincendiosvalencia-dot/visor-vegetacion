@@ -36,7 +36,7 @@
 <div class="row"><input checked type="radio" name="theme" id="scott"><label for="scott">Combustibles · Scott-Burgan (2021)<small>ICV · Valencia. Ráster propio si está publicado; WMS como alternativa.</small></label></div>
 <div class="row"><input type="checkbox" id="avamet"><label for="avamet">AVAMET · Estaciones Valencia<small>Puntos ICV + temperatura y humedad AVAMET · actualización manual</small></label></div>
 <div class="avamet-controls" id="avamet-controls">
-  <p id="avamet-info">Activa la capa para cargar la última captura publicada.</p>
+  <p id="avamet-info">Fuente: AVAMET. La actualización puede tardar 2–3 minutos después de pulsar «Actualizar datos AVAMET».</p>
   <button type="button" id="public-update-avamet" class="public-update-button" title="Solicitar una captura puntual de AVAMET">Actualizar datos AVAMET</button>
   <p id="public-update-avamet-status" role="status" hidden></p>
 </div>
@@ -344,11 +344,10 @@ async function loadStationSnapshot(){
   const snapshot=await r.json();
   if(!validStationSnapshot(snapshot)){
    stationSnapshot=null;
-   avametInfo.textContent='Sin observaciones publicadas. Se muestran únicamente las estaciones.';
+   avametInfo.textContent='Fuente: AVAMET. Sin observaciones publicadas.';
   }else{
    stationSnapshot=snapshot;
-   const n=Object.keys(snapshot.stations).length;
-   avametInfo.textContent=n+' estaciones con observaciones en la última captura de AVAMET (de 217 geolocalizadas). '+stationTimeText(snapshot);
+   avametInfo.textContent='Fuente: AVAMET. La actualización puede tardar 2–3 minutos después de pulsar «Actualizar datos AVAMET».';
   }
   updateVisibleStationCard();
  }catch(error){
@@ -407,7 +406,7 @@ discoverProducts();
     let payload={};
     try{payload=await response.json();}catch(_error){/* Respuesta desconocida */ }
     if(response.status===202 && payload.ok===true){
-     info.textContent='Solicitud aceptada. Los nuevos datos aparecerán cuando termine la captura. No se actualizarán periódicamente.';
+     info.textContent='Solicitud aceptada. La actualización puede tardar 2–3 minutos. Después, desactiva y vuelve a activar AVAMET para cargar los nuevos datos.';
     }else if(response.status===429){
      const seconds=Number(payload.retry_after_seconds);
      info.textContent=Number.isFinite(seconds)&&seconds>0
