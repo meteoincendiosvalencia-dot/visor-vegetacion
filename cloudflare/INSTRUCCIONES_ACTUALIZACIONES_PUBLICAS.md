@@ -1,0 +1,44 @@
+# Botones públicos de actualización AVAMET y VIIRS
+
+## Objetivo
+Los dos visores están alojados en GitHub Pages y sus usuarios NO deben acceder a una cuenta GitHub. Cada botón público enviará un POST a un Cloudflare Worker autorizado. Solo ese Worker podrá emitir el workflow_dispatch de los scripts existentes. No hay cron ni descargas automáticas.
+
+## Worker previo que debe mantenerse
+El proyecto ya dispone de un Worker llamado metvlc-avamet-update, históricamente publicado en:
+https://metvlc-avamet-update.miguegolas.workers.dev
+
+IMPORTANTE: el Worker existente ejecuta funciones directas de AVAMET y mantiene /snapshot en KV. Para no perderlas, NO reemplazar por completo su código. Solo añadir la función de cloudflare/worker-actualizaciones.js y una condición en el fetch existente.
+
+## Pasos de puesta en producción (solo una vez)
+1. Accede a Cloudflare Dashboard > Workers & Pages > metvlc-avamet-update > Edit code. Guarda una copia de seguridad del código actual.
+2. Copia al FINAL del archivo JavaScript del Worker la función completa handleMetVlcPublicUpdate del archivo cloudflare/worker-actualizaciones.js.
+3. Al INICIO de su actual export default.fetch(request,env,...), antes de otras condiciones de métodos y rutas, añade:
+
+    if (new URL(request.url).pathname.startsWith('/api/update/')) {
+      return handleMetVlcPublicUpdate(request, env);
+    }
+
+4. Verifica que el binding KV AVAMET_RATE_LIMIT siga conectado (sin sustituir el código o los valores existentes).
+5. En GitHub crea, desde la cuenta meteoincendiosvalencia-dot, un Fine-grained Personal Access Token con acceso SOLO a los repositorios visor-vegetacion y visor-hotspots-viirs-incendios, permiso Actions: Read and write; sin acceso a contenidos, issues, secrets o administración (Metadata: Read implícito).
+6. En Cloudflare, Worker > Settings > Variables and Secrets, crea un SECRET (no variable visible) con nombre METVLC_GITHUB_TOKEN y pega el token allí. No publicarlo en GitHub, en el navegador o en el chat.
+7. Deploy y verificar que las rutas / y /snapshot de AVAMET siguen respondiendo como antes.
+8. Pulsar el botón de actualización en cada visor. Si el Worker devuelve HTTP 202, GitHub ha aceptado iniciar el workflow. Comprueba después el historial de Actions con tu cuenta de administración y que los ficheros JSON han cambiado. Los visitantes no necesitan entrar.
+9. Comprueba el límite: un segundo clic antes de 30 minutos devuelve HTTP 429. Si la página informa de error de CORS, verifica el origen permitido en el Worker: https://meteoincendiosvalencia-dot.github.io
+
+## Rutas, permisos y seguridad
+POST /api/update/avamet -> cuenta meteoincendiosvalencia-dot, repo visor-vegetacion, workflow actualizar-avamet-manual.yml, branch main.
+POST /api/update/viirs -> cuenta meteoincendiosvalencia-dot, repo visor-hotspots-viirs-incendios, workflow actualizar-hotspots.yml, branch main.
+
+El Worker implementa por producto un cooldown de 30 minutos y un límite normal de 12 solicitudes por día UTC, guardados en el KV AVAMET_RATE_LIMIT. No arranca trabajos periódicos ni actualiza datos por sí solo. La solicitud HTTP 202 significa DISPATCH ACEPTADO; no garantiza ejecución ni publicación correcta.
+
+ADVERTENCIA: la comprobación Origin/CORS no constituye control de autenticación; las cabeceras HTTP pueden falsificarse. Cloudflare KV tiene consistencia eventual, por lo que su limitación no es un bloqueo transaccional ante varias solicitudes concurrentes. Si el servicio se publica ampliamente o se espera tráfico hostil, añadir Cloudflare Turnstile/WAF o Durable Object para exclusión mutua sólida. Desactivar el token en GitHub revoca los permisos del puente si hubiera abuso.
+
+No hemos podido desplegar en Cloudflare desde la conexión de GitHub. La extensión y los botones están preparados, pero no se puede afirmar que lancen realmente workflows desde el visor hasta completar el paso de Deploy anterior.
+
+## Actualización de datos sin iniciar sesión
+- Los usuarios acceden al visor de vegetación o puntos calientes.
+- Pulsan Actualizar datos AVAMET o Actualizar datos VIIRS.
+- El botón informa de Solicitud enviada o del bloqueo temporal.
+- La captura se publica en la web al finalizar GitHub Actions y GitHub Pages, sin acciones del visitante.
+
+La clave privada NASA FIRMS continúa en el secret FIRMS_MAP_KEY del repositorio VIIRS y nunca se envía al navegador.
