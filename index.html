@@ -13,6 +13,11 @@
 .panel{top:12px;right:13px;width:285px;padding:14px;max-height:calc(100% - 24px);overflow-y:auto}.panel h2,.legend-box h2{font-size:14px;margin:0 0 11px}.row{display:flex;align-items:flex-start;gap:8px;margin:9px 0}.row input{margin-top:3px;accent-color:#28755e}.row label{flex:1;cursor:pointer}.row small{display:block;color:#567065;line-height:1.35;margin-top:3px;font-size:11px}.row.disabled{opacity:.5}
 .panel details{margin-top:12px;border-top:1px solid #e8efeb;padding-top:10px}.panel summary{font-weight:600;cursor:pointer}.opacity{display:flex;align-items:center;gap:6px;padding-top:10px}.opacity input{width:100%;accent-color:#28755e}.coordinates-inline{border-top:1px solid #e8efeb;padding-top:9px;color:#526960;font-size:12px;line-height:1.4;margin:8px 0 0}.panel a,.legend-box a{color:#196b60}.avamet-controls{display:none;margin:5px 0 11px 22px;padding:8px;background:#f4f8f6;border:1px solid #dfece7;border-radius:9px}.avamet-controls.active{display:block}.avamet-controls button{font-size:12px}.avamet-controls p{margin:5px 0;color:#526960;font-size:11px;line-height:1.35}.avamet-popup{min-width:190px}.avamet-popup h3{margin:0 0 8px;font-size:14px}.avamet-popup .measurements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.avamet-popup .metric{border:1px solid #e4ede8;background:#f3f8f5;padding:8px;border-radius:7px}.avamet-popup .metric strong{display:block;font-size:17px;margin-top:3px}.avamet-popup .metric small{font-size:11px}.avamet-popup .footnote{font-size:11px;color:#4f625b;margin:8px 0 0}.avamet-popup a{font-size:11px;color:#17675c}.status{border-top:1px solid #e8efeb;padding-top:10px;color:#4e6259;font-size:12px;line-height:1.5}.legend-box{top:96px;left:13px;width:405px;max-width:calc(100% - 340px);padding:10px 12px}.legend-box summary{cursor:pointer;font-weight:650}.legend-body{margin-top:9px;min-width:220px}.legend-expl{font-size:13px;line-height:1.4;margin:0 0 8px;color:#496259}.legend-row{display:flex;align-items:center;gap:9px;font-size:15px;margin:3px 0;line-height:1.23}.legend-row i{width:32px;height:16px;border:1px solid #aeb8b1;display:inline-block;border-radius:2px;flex-shrink:0}.legend-body img{max-width:100%;height:auto}.coords{left:12px;bottom:14px;padding:9px 11px;font-size:12px;max-width:calc(100% - 24px)}.notice{right:13px;bottom:14px;padding:6px 9px;font-size:11px;color:#566a61;max-width:285px}.leaflet-top.leaflet-left{top:14px;left:10px}.native-grid{image-rendering:pixelated;image-rendering:crisp-edges}.leaflet-control-zoom{box-shadow:0 2px 6px #0001!important}
 @media(max-width:720px){header{height:48px}h1{font-size:14px}#map{height:calc(100dvh - 48px)}.panel{width:245px;right:8px;top:8px;padding:10px;font-size:12px}.panel h2{font-size:13px}.legend-box{top:98px;left:8px;width:min(94vw,405px);max-width:calc(100vw - 16px)}.legend-body{min-width:0}.coords{bottom:8px;left:8px}.notice{display:none}.panel.hide-mobile{display:none}}
+.public-update-button{display:block;width:100%;margin-top:5px;border:1px solid #a7c7ba;border-radius:7px;background:#e8f4ef;padding:8px 10px;font-weight:650;cursor:pointer}
+.public-update-button:hover{background:#d7eae1}
+.public-update-button:disabled{opacity:.55;cursor:progress}
+#public-update-avamet-status[hidden]{display:none}
+#public-update-avamet-status{margin:8px 0 0!important;font-size:12px!important;color:#285d52!important}
 </style>
 </head>
 <body>
@@ -32,8 +37,8 @@
 <div class="row"><input type="checkbox" id="avamet"><label for="avamet">AVAMET · Estaciones Valencia<small>Puntos ICV + temperatura y humedad AVAMET · actualización manual</small></label></div>
 <div class="avamet-controls" id="avamet-controls">
   <p id="avamet-info">Activa la capa para cargar la última captura publicada.</p>
-  <p><a href="https://github.com/meteoincendiosvalencia-dot/visor-vegetacion/actions/workflows/actualizar-avamet-manual.yml" target="_blank" rel="noopener noreferrer">Actualizar datos AVAMET</a></p>
-  <p>Para obtener datos nuevos: abre el enlace, pulsa «Run workflow» en main y, cuando termine en verde, desactiva y vuelve a activar la capa AVAMET. La última captura se cargará automáticamente. No se realizan consultas automáticas a AVAMET.</p>
+  <button type="button" id="public-update-avamet" class="public-update-button" title="Solicitar una captura puntual de AVAMET">Actualizar datos AVAMET</button>
+  <p id="public-update-avamet-status" role="status" hidden></p>
 </div>
 </div>
 <details><summary>Opacidad y descargas</summary><div class="opacity"><label for="opacity">Opacidad</label><input id="opacity" type="range" min="0" max="100" value="85"><span id="opacity-value">85%</span></div>
@@ -373,5 +378,6 @@ fetch('assets/provincia_valencia.geojson').then(r=>r.ok?r.json():Promise.reject(
 startScott();
 discoverProducts();
 </script>
+<script src="js/actualizacion-publica.js"></script>
 </body>
 </html>
