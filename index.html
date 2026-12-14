@@ -18,6 +18,13 @@
 .public-update-button:disabled{opacity:.55;cursor:progress}
 #public-update-avamet-status[hidden]{display:none}
 #public-update-avamet-status{margin:8px 0 0!important;font-size:12px!important;color:#285d52!important}
+.dpv-controls{display:none;margin:3px 0 9px 22px;padding:8px;border:1px solid #dfece7;border-radius:9px;background:#f4f8f6}
+.dpv-controls.active{display:block}.dpv-controls p{margin:5px 0 7px;font-size:11px;line-height:1.4;color:#526960}
+.dpv-controls button{font-size:12px}
+#public-update-dpv-status[hidden]{display:none}
+#public-update-dpv-status{font-size:12px;color:#285d52}
+.dpv-popup h3{margin:0 0 8px;font-size:14px}.dpv-popup p{margin:6px 0}
+.dpv-popup small{display:block;color:#526960;margin-top:8px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -28,6 +35,13 @@
 <div id="layers">
 <div class="row disabled"><input disabled type="radio" name="theme" id="ndmi"><label for="ndmi">NDMI<small>Sentinel-2 / Earth Engine · sin producto publicado</small></label></div>
 <div class="row disabled"><input disabled type="radio" name="theme" id="ndvi"><label for="ndvi">NDVI<small>Sentinel-2 / Earth Engine · sin producto publicado</small></label></div>
+<div class="row"><input type="radio" name="theme" id="dpv"><label for="dpv">DPV · Déficit de presión de vapor<small>AVAMET · observaciones en estaciones de Valencia</small></label></div>
+<div class="dpv-controls" id="dpv-controls">
+<p>Fuente: AVAMET. El DPV se calcula con temperatura y humedad relativa (kPa). La actualización puede tardar 2–3 minutos.</p>
+<button type="button" id="public-update-dpv" class="public-update-button" title="Solicitar una nueva captura manual de AVAMET">Actualizar datos AVAMET</button>
+<p id="public-update-dpv-status" role="status" hidden></p>
+<button type="button" id="dpv-reload">Cargar última captura</button>
+</div>
 <div class="row disabled"><input disabled type="radio" name="theme" id="spi3"><label for="spi3">SPI · 3 meses<small>Copernicus · pendiente de verificar</small></label></div>
 <div class="row disabled"><input disabled type="radio" name="theme" id="spei3"><label for="spei3">SPEI · 3 meses<small>Copernicus · pendiente</small></label></div>
 <div class="row disabled"><input disabled type="radio" name="theme" id="spei6"><label for="spei6">SPEI · 6 meses<small>Copernicus · pendiente</small></label></div>
@@ -377,6 +391,7 @@ fetch('assets/provincia_valencia.geojson').then(r=>r.ok?r.json():Promise.reject(
 startScott();
 discoverProducts();
 </script>
+<script src="assets/dpv.js"></script>
 <script>
 /* Actualización pública bajo demanda: no contiene tokens ni crea tareas periódicas.
    Sólo se consulta al Worker cuando se pulsa el botón expresamente. */
@@ -385,6 +400,7 @@ discoverProducts();
  const WORKER='https://metvlc-avamet-update.miguegolas.workers.dev';
  const operations=[
   {id:'public-update-avamet',statusId:'public-update-avamet-status',type:'avamet'},
+   {id:'public-update-dpv',statusId:'public-update-dpv-status',type:'avamet'},
   {id:'public-update-viirs',statusId:'public-update-viirs-status',type:'viirs'}
  ];
  for(const op of operations){
@@ -406,7 +422,9 @@ discoverProducts();
     let payload={};
     try{payload=await response.json();}catch(_error){/* Respuesta desconocida */ }
     if(response.status===202 && payload.ok===true){
-     info.textContent='Solicitud aceptada. La actualización puede tardar 2–3 minutos. Después, desactiva y vuelve a activar AVAMET para cargar los nuevos datos.';
+     info.textContent=op.id==='public-update-dpv'
+       ?'Solicitud aceptada. Puede tardar 2–3 minutos; después pulsa «Cargar última captura».'
+       :'Solicitud aceptada. La actualización puede tardar 2–3 minutos. Después, desactiva y vuelve a activar AVAMET para cargar los nuevos datos.';
     }else if(response.status===429){
      const seconds=Number(payload.retry_after_seconds);
      info.textContent=Number.isFinite(seconds)&&seconds>0
