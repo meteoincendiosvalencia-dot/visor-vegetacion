@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0}header{height:56px;display:grid;place-items:center;background:#fff;border-bottom:1px solid #d5dfe0;padding:0 12px}h1{font-size:19px;margin:0;font-weight:650;text-align:center}
 #map{height:calc(100dvh - 56px);width:100%;background:#eef1eb}main{position:relative}button{font:inherit;cursor:pointer;background:#f4f8f6;border:1px solid #bdcdc6;border-radius:8px;padding:7px 9px}button:hover{background:#e2eee8}button:focus-visible,input:focus-visible{outline:2px solid #25735e;outline-offset:2px}
 .panel,.legend-box,.coords,.notice{position:absolute;background:rgba(255,255,255,.97);box-shadow:0 4px 16px #13252222;z-index:500;border:1px solid #d7e3de;border-radius:11px}
-.panel{top:12px;right:13px;width:285px;padding:14px;max-height:calc(100% - 24px);overflow-y:auto}.panel h2,.legend-box h2{font-size:14px;margin:0 0 11px}.row{display:flex;align-items:flex-start;gap:8px;margin:9px 0}.row input{margin-top:3px;accent-color:#28755e}.row label{flex:1;cursor:pointer}.row small{display:block;color:#567065;line-height:1.35;margin-top:3px;font-size:11px}.row.disabled{opacity:.5}
+.panel{top:12px;right:13px;width:285px;padding:14px;max-height:calc(100% - 24px);overflow-y:auto}.panel h2,.legend-box h2{font-size:14px;margin:0 0 11px}.row{display:flex;align-items:flex-start;gap:8px;margin:6px 0}.row input{margin-top:3px;accent-color:#28755e}.row label{flex:1;cursor:pointer}.row small{display:block;color:#567065;line-height:1.25;margin-top:2px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row.disabled{opacity:.5}
 .panel details{margin-top:12px;border-top:1px solid #e8efeb;padding-top:10px}.panel summary{font-weight:600;cursor:pointer}.opacity{display:flex;align-items:center;gap:6px;padding-top:10px}.opacity input{width:100%;accent-color:#28755e}.coordinates-inline{border-top:1px solid #e8efeb;padding-top:9px;color:#526960;font-size:12px;line-height:1.4;margin:8px 0 0}.panel a,.legend-box a{color:#196b60}.avamet-controls{display:none;margin:5px 0 11px 22px;padding:8px;background:#f4f8f6;border:1px solid #dfece7;border-radius:9px}.avamet-controls.active{display:block}.avamet-controls button{font-size:12px}.avamet-controls p{margin:5px 0;color:#526960;font-size:11px;line-height:1.35}.avamet-popup{min-width:190px}.avamet-popup h3{margin:0 0 8px;font-size:14px}.avamet-popup .measurements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.avamet-popup .metric{border:1px solid #e4ede8;background:#f3f8f5;padding:8px;border-radius:7px}.avamet-popup .metric strong{display:block;font-size:17px;margin-top:3px}.avamet-popup .metric small{font-size:11px}.avamet-popup .footnote{font-size:11px;color:#4f625b;margin:8px 0 0}.avamet-popup a{font-size:11px;color:#17675c}.status{border-top:1px solid #e8efeb;padding-top:10px;color:#4e6259;font-size:12px;line-height:1.5}.legend-box{top:96px;left:13px;width:405px;max-width:calc(100% - 340px);padding:10px 12px}.legend-box summary{cursor:pointer;font-weight:650}.legend-body{margin-top:9px;min-width:220px}.legend-expl{font-size:13px;line-height:1.4;margin:0 0 8px;color:#496259}.legend-row{display:flex;align-items:center;gap:9px;font-size:15px;margin:3px 0;line-height:1.23}.legend-row i{width:32px;height:16px;border:1px solid #aeb8b1;display:inline-block;border-radius:2px;flex-shrink:0}.legend-body img{max-width:100%;height:auto}.coords{left:12px;bottom:14px;padding:9px 11px;font-size:12px;max-width:calc(100% - 24px)}.notice{right:13px;bottom:14px;padding:6px 9px;font-size:11px;color:#566a61;max-width:285px}.leaflet-top.leaflet-left{top:14px;left:10px}.native-grid{image-rendering:pixelated;image-rendering:crisp-edges}.leaflet-control-zoom{box-shadow:0 2px 6px #0001!important}
 @media(max-width:720px){header{height:48px}h1{font-size:14px}#map{height:calc(100dvh - 48px)}.panel{width:245px;right:8px;top:8px;padding:10px;font-size:12px}.panel h2{font-size:13px}.legend-box{top:98px;left:8px;width:min(94vw,405px);max-width:calc(100vw - 16px)}.legend-body{min-width:0}.coords{bottom:8px;left:8px}.notice{display:none}.panel.hide-mobile{display:none}}
 .public-update-button{display:block;width:100%;margin-top:5px;border:1px solid #a7c7ba;border-radius:7px;background:#e8f4ef;padding:8px 10px;font-weight:650;cursor:pointer}
@@ -33,22 +33,22 @@
 <aside class="panel" id="selection">
 <h2>Mapas y capas</h2>
 <div id="layers">
-<div class="row disabled"><input disabled type="radio" name="theme" id="ndmi"><label for="ndmi">NDMI<small>Sentinel-2 / Earth Engine · sin producto publicado</small></label></div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="ndvi"><label for="ndvi">NDVI<small>Sentinel-2 / Earth Engine · sin producto publicado</small></label></div>
-<div class="row"><input type="radio" name="theme" id="dpv"><label for="dpv">DPV · Déficit de presión de vapor<small>AVAMET · observaciones en estaciones de Valencia</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="ndmi"><label for="ndmi">NDMI<small>Humedad · Sentinel-2</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="ndvi"><label for="ndvi">NDVI<small>Vigor · Sentinel-2</small></label></div>
+<div class="row"><input type="radio" name="theme" id="dpv"><label for="dpv">DPV · Déficit de presión de vapor<small>AVAMET · T y HR</small></label></div>
 <div class="dpv-controls" id="dpv-controls">
 <p>Fuente: AVAMET. El DPV se calcula con temperatura y humedad relativa (kPa). La actualización puede tardar 2–3 minutos.</p>
 <button type="button" id="public-update-dpv" class="public-update-button" title="Solicitar una nueva captura manual de AVAMET">Actualizar datos AVAMET</button>
 <p id="public-update-dpv-status" role="status" hidden></p>
 <button type="button" id="dpv-reload">Cargar última captura</button>
 </div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="spi3"><label for="spi3">SPI · 3 meses<small>Copernicus · pendiente de verificar</small></label></div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="spei3"><label for="spei3">SPEI · 3 meses<small>Copernicus · pendiente</small></label></div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="spei6"><label for="spei6">SPEI · 6 meses<small>Copernicus · pendiente</small></label></div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="spei12"><label for="spei12">SPEI · 12 meses<small>Copernicus · pendiente</small></label></div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="cbh"><label for="cbh">CBH · Altura base de copa<small>ICV · pendiente de producto web</small></label></div>
-<div class="row"><input checked type="radio" name="theme" id="scott"><label for="scott">Combustibles · Scott-Burgan (2021)<small>ICV · Valencia. Ráster propio si está publicado; WMS como alternativa.</small></label></div>
-<div class="row"><input type="checkbox" id="avamet"><label for="avamet">AVAMET · Estaciones Valencia<small>Puntos ICV + temperatura y humedad AVAMET · actualización manual</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="spi3"><label for="spi3">SPI · 3 meses<small>Sequía · Copernicus</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="spei3"><label for="spei3">SPEI · 3 meses<small>Sequía · Copernicus</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="spei6"><label for="spei6">SPEI · 6 meses<small>Sequía · Copernicus</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="spei12"><label for="spei12">SPEI · 12 meses<small>Sequía · Copernicus</small></label></div>
+<div class="row disabled"><input disabled type="radio" name="theme" id="cbh"><label for="cbh">CBH · Altura base de copa<small>Cartografía · ICV</small></label></div>
+<div class="row"><input checked type="radio" name="theme" id="scott"><label for="scott">Combustibles · Scott-Burgan (2021)<small>Modelos · ICV</small></label></div>
+<div class="row"><input type="checkbox" id="avamet"><label for="avamet">AVAMET · Estaciones Valencia<small>Temperatura y HR</small></label></div>
 <div class="avamet-controls" id="avamet-controls">
   <p id="avamet-info">Fuente: AVAMET. La actualización puede tardar 2–3 minutos después de pulsar «Actualizar datos AVAMET».</p>
   <button type="button" id="public-update-avamet" class="public-update-button" title="Solicitar una captura puntual de AVAMET">Actualizar datos AVAMET</button>
@@ -198,7 +198,10 @@ async function discoverProducts(){
    if(droughtProducts.has(id) && (m.clip_scope!=='Comunitat Valenciana'||m.clip_geometry!=='assets/comunitat_valenciana.geojson'))return;
    indexProducts.set(id,m);
    const radio=document.getElementById(id);radio.disabled=false;radio.closest('.row').classList.remove('disabled');
-   radio.nextElementSibling.querySelector('small').textContent=(m.source||'Fuente verificable')+' · '+(m.data_date||m.newest_scene_utc?.slice(0,10)||'fecha no indicada');
+   const subtitulos={ndmi:'Humedad · Sentinel-2',ndvi:'Vigor · Sentinel-2',spi3:'Sequía · Copernicus',spei3:'Sequía · Copernicus',spei6:'Sequía · Copernicus',spei12:'Sequía · Copernicus',cbh:'Cartografía · ICV'};
+   const small=radio.nextElementSibling.querySelector('small');
+   small.textContent=subtitulos[id]||'Capa disponible';
+   small.title=(m.source||'Fuente no indicada')+(m.data_date?' · '+m.data_date:'');
   }catch(e){/* Un producto ausente permanece inactivo, sin datos ficticios. */}
  }));
 }
