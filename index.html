@@ -390,7 +390,7 @@ avametSwitch.addEventListener('change',ev=>toggleAvamet(ev.target.checked));
 document.getElementById('legend').addEventListener('toggle',()=>{if(matchMedia('(max-width: 720px)').matches)document.getElementById('selection').classList.toggle('hide-mobile',document.getElementById('legend').open);});
 // Contorno de la Comunitat Valenciana: visible por encima de las capas temáticas.
 const cvPane=map.createPane('cv-outline');
-cvPane.style.zIndex='630';
+cvPane.style.zIndex='610';
 cvPane.style.pointerEvents='none';
 if(!cvBoundaryPromise){
  cvBoundaryPromise=fetch('assets/comunitat_valenciana.geojson')
