@@ -25,7 +25,13 @@ async function handleMetVlcPublicUpdate(request,env){
   if(request.method!=='POST')return respond(405,{ok:false,message:'Solo POST manual'});
   const operations={
     '/api/update/avamet':{name:'avamet',repo:'visor-vegetacion',file:'actualizar-avamet-manual.yml'},
-    '/api/update/viirs':{name:'viirs',repo:'visor-hotspots-viirs-incendios',file:'actualizar-hotspots.yml'}
+    '/api/update/viirs':{name:'viirs',repo:'visor-hotspots-viirs-incendios',file:'actualizar-hotspots.yml'},
+    // SIGIF 24h: endpoint verificado desde GitHub Actions. No se publica
+    // una captura vacía salvo confirmación explícita desde Actions.
+    '/api/update/rayos':{name:'rayos',repo:'visor-hotspots-viirs-incendios',
+      file:'actualizar-rayos-manual.yml',
+      inputs:{source_urls:'https://prevencionincendiosgva.es/Meteorologia/GetRayos24hKML',
+              allow_empty:'false'}}
   };
   const op=operations[new URL(request.url).pathname];
   if(!op)return respond(404,{ok:false,message:'Operación desconocida'});
@@ -62,7 +68,7 @@ async function handleMetVlcPublicUpdate(request,env){
           'X-GitHub-Api-Version':'2022-11-28',
           'User-Agent':'MetVlc-Forestal-Updates'
         },
-        body:JSON.stringify({ref:'main'})
+        body:JSON.stringify({ref:'main',...(op.inputs?{inputs:op.inputs}:{})})
       });
     } catch(_error){
       return respond(502,{ok:false,message:'GitHub no está disponible'});
