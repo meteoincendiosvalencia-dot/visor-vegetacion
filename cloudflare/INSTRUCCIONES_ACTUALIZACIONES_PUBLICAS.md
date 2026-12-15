@@ -1,4 +1,4 @@
-# Botones públicos de actualización AVAMET y VIIRS
+# Botones públicos de actualización AVAMET, VIIRS y rayos SIGIF
 
 ## Objetivo
 Los dos visores están alojados en GitHub Pages y sus usuarios NO deben acceder a una cuenta GitHub. Cada botón público enviará un POST a un Cloudflare Worker autorizado. Solo ese Worker podrá emitir el workflow_dispatch de los scripts existentes. No hay cron ni descargas automáticas.
@@ -42,3 +42,19 @@ No hemos podido desplegar en Cloudflare desde la conexión de GitHub. La extensi
 - La captura se publica en la web al finalizar GitHub Actions y GitHub Pages, sin acciones del visitante.
 
 La clave privada NASA FIRMS continúa en el secret FIRMS_MAP_KEY del repositorio VIIRS y nunca se envía al navegador.
+
+
+## Incorporación de rayos SIGIF (15/12/2026)
+El archivo `cloudflare/worker-actualizaciones.js` incluye ahora la tercera operación:
+`POST /api/update/rayos` → `visor-hotspots-viirs-incendios` → `actualizar-rayos-manual.yml`,
+con `inputs.source_urls` apuntando al KMZ oficial `https://prevencionincendiosgva.es/Meteorologia/GetRayos24hKML` y `inputs.allow_empty = "false"`.
+
+**Acción necesaria en Cloudflare** (GitHub no puede actualizar por sí solo el Worker desplegado):
+1. Abrir **Workers & Pages → metvlc-avamet-update → Edit code** y guardar copia del código actualmente desplegado.
+2. En la función de gestión de `/api/update/*`, añadir la operación `rayos` con los datos anteriores.
+3. En el envío `workflow_dispatch` a GitHub, pasar el campo `inputs` cuando la operación lo contenga: 
+   `body: JSON.stringify({ref:'main', ...(op.inputs ? {inputs: op.inputs} : {})})`.
+4. Publicar (Deploy). Preservar el resto del Worker: `/`, `/snapshot`, `/health`, y operaciones AVAMET/VIIRS. Preservar secret `METVLC_GITHUB_TOKEN` y KV `AVAMET_RATE_LIMIT`.
+5. En `/rayos/`, pulsar «Actualizar datos de rayos» y verificar HTTP 202. Esperar la ejecución manual SIGIF. Si no hay impactos, la tarea finaliza sin error, sin borrar datos antiguos. La aceptación de la solicitud no equivale a datos actualizados.
+
+**Atención**: El JS de este repositorio es una función de referencia, no sustituye al código completo del Worker. Si Cloudflare aloja una versión diferente, realizar una modificación equivalente, evitando duplicar funciones o reemplazar el Worker completo. La ruta debe tener límites de uso. No se programa ninguna actualización periódica.
