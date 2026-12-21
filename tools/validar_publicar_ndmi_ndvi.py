@@ -15,7 +15,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCTS = ("ndmi", "ndvi")
-IMAGE_SIZE = (1009, 1024)
+IMAGE_SIZE = (1600, 2200)
 
 
 def check_product(key: str, root: Path = ROOT) -> dict:
@@ -33,6 +33,8 @@ def check_product(key: str, root: Path = ROOT) -> dict:
         raise ValueError(f"{key}: leyenda incompleta")
     if len(manifest.get("bounds_wgs84", [])) != 4:
         raise ValueError(f"{key}: falta extensión geográfica")
+    if manifest.get("clip_scope") != "Comunitat Valenciana" or manifest.get("clip_geometry") != "assets/comunitat_valenciana.geojson":
+        raise ValueError(f"{key}: ámbito autonómico no confirmado")
     when = datetime.fromisoformat(manifest["newest_scene_utc"].replace("Z", "+00:00"))
     if not (datetime(2017, 1, 1, tzinfo=timezone.utc) <= when <= datetime.now(timezone.utc) + timedelta(days=1)):
         raise ValueError(f"{key}: fecha Sentinel-2 inválida")
@@ -44,6 +46,15 @@ def check_product(key: str, root: Path = ROOT) -> dict:
             alpha = im.convert("RGBA").getchannel("A").getextrema()
             if alpha[0] != 0 or alpha[1] == 0:
                 raise ValueError(f"{key}: {filename} sin máscara forestal/valores válidos")
+            if filename == "values.png":
+                west, south, east, north = manifest["bounds_wgs84"]
+                channel = im.convert("RGBA").getchannel("A")
+                for name, top, bottom in [("Castellón", north, 40.45), ("Alicante", 38.45, south)]:
+                    y0 = max(0, round((north-top)/(north-south)*im.height))
+                    y1 = min(im.height, round((north-bottom)/(north-south)*im.height))
+                    counts = channel.crop((0,y0,im.width,y1)).histogram()
+                    if sum(counts[1:]) < 100:
+                        raise ValueError(f"{key}: cobertura insuficiente en {name}; revisar máscara forestal GEE")
     return manifest
 
 

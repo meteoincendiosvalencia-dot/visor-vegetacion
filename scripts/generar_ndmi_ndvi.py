@@ -17,11 +17,11 @@ import google.auth
 import requests
 
 PROJECT = "incendios-245615"
-PROVINCE = f"projects/{PROJECT}/assets/provincia_valencia"
+CV_PATH = Path("assets/comunitat_valenciana.geojson")
 FOREST = f"projects/{PROJECT}/assets/terreno_forestal"
 OUT = Path("output/indices")
-COORDS = [-1.679271175927163, 38.534098589468, 0.1249959139165868, 40.363559526968]
-DIMENSIONS = "1009x1024"
+COORDS = [-1.56, 37.82, 0.72, 40.81]
+DIMENSIONS = "1600x2200"
 CLOUD_EXCLUDE = [3, 8, 9, 10, 11]
 
 NDMI_LEGEND = [
@@ -99,7 +99,8 @@ def main():
     creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
     ee.Initialize(credentials=creds, project=PROJECT)
     region = ee.Geometry.Rectangle(COORDS, geodesic=False)
-    province = ee.FeatureCollection(PROVINCE)
+    cv = json.loads(CV_PATH.read_text(encoding="utf-8"))
+    province = ee.FeatureCollection([ee.Feature(ee.Geometry(f["geometry"])) for f in cv["features"]])
     forest = ee.FeatureCollection(FOREST).filterBounds(province.geometry())
     forestmask = ee.Image(0).byte().paint(forest, 1).clip(province.geometry())
     end = ee.Date(datetime.now(timezone.utc).isoformat())
@@ -141,7 +142,9 @@ def main():
             "image": "map.png",
             "values_image": "values.png",
             "bounds_wgs84": COORDS,
-            "dimensions": [1009, 1024],
+            "dimensions": [1600, 2200],
+            "clip_scope": "Comunitat Valenciana",
+            "clip_geometry": str(CV_PATH),
             "image_crs": "EPSG:3857",
             "values_crs": "EPSG:4326",
             "encoding": {"type": "rg16", "offset": -1, "scale": 10000},
