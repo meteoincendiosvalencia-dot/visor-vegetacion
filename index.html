@@ -31,6 +31,7 @@
 .metpif-station small{display:block;color:#526960;margin:5px 0}
 .metpif-station p{margin:4px 0}
 .metpif-station h3{margin:0 0 7px;font-size:14px}
+.base-picker{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e8efeb}.base-picker label{display:block;font-weight:600;font-size:12px;margin-bottom:4px}.base-picker select{font:inherit;width:100%;padding:7px 8px;border:1px solid #bdcdc6;border-radius:7px;background:#fff;color:inherit}.base-picker p{font-size:11px;color:#974b17;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -38,6 +39,7 @@
 <main><div id="map" aria-label="Mapa del estado del combustible de la Comunitat Valenciana"></div>
 <aside class="panel" id="selection">
 <h2>Mapas y capas</h2>
+<div class="base-picker"><label for="base-map">Mapa base</label><select id="base-map"><option value="osm" selected>OpenStreetMap</option><option value="ortofoto">Ortofoto ICV · máxima actualidad</option><option value="topo">Topográfico IGN</option></select><p id="base-map-status" role="status" hidden></p></div>
 <div id="layers">
 <div class="row"><input checked type="radio" name="theme" id="none"><label for="none">Sin capa temática</label></div>
 <div class="row disabled"><input disabled type="radio" name="theme" id="ndmi"><label for="ndmi">NDMI<small>Humedad · Sentinel-2</small></label></div>
@@ -97,7 +99,26 @@
 <script>
 'use strict';
 const map=L.map('map',{zoomControl:true}).setView([39.35,-0.75],9);
-const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+// Separate base pane: changing backgrounds must never cover thematic WMS or overlays.
+map.createPane('base-map-pane');
+map.getPane('base-map-pane').style.zIndex=190;
+const baseOptions={pane:'base-map-pane',maxZoom:20,tileSize:256,updateWhenIdle:true};
+const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{...baseOptions,maxNativeZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+const baseMaps={
+ osm,
+ ortofoto:L.tileLayer('https://terramapas.icv.gva.es/mapabase_ortofoto/wmts/1.0.0/01_8bits_01_RGB_05_PNG/default/GMEPSG3857/{z}/{y}/{x}.png',{...baseOptions,maxNativeZoom:20,noWrap:true,bounds:[[37.43,-1.87],[41.10,1.05]],attribution:'© Institut Cartogràfic Valencià · Ortofoto de máxima actualidad (CC BY 4.0)'}),
+ topo:L.tileLayer('https://www.ign.es/wmts/mapa-raster?layer=MTN&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image%2Fjpeg&TileMatrix={z}&TileCol={x}&TileRow={y}',{...baseOptions,maxNativeZoom:17,noWrap:true,attribution:'© Instituto Geográfico Nacional (IGN) de España'})
+};
+let activeBase=osm;
+const basePicker=document.getElementById('base-map'),baseStatus=document.getElementById('base-map-status');
+for(const layer of Object.values(baseMaps)){
+ layer.on('loading',()=>{if(activeBase===layer){baseStatus.hidden=true;baseStatus.textContent='';}});
+ layer.on('tileerror',()=>{if(activeBase===layer){baseStatus.textContent='No se han cargado todas las teselas del mapa base.';baseStatus.hidden=false;}});
+}
+basePicker.addEventListener('change',()=>{
+ const next=baseMaps[basePicker.value];if(!next||next===activeBase)return;
+ map.removeLayer(activeBase);activeBase=next;baseStatus.hidden=true;baseStatus.textContent='';activeBase.addTo(map);
+});
 L.control.scale({imperial:false}).addTo(map);
 const status=document.getElementById('status'), legend=document.getElementById('legend-content'), coords=document.getElementById('coords');
 let manifest=null, scottManifest=null, ownTiles=new Map(), wms=null, stationLayer=null, indexOverlay=null, currentTheme="none", opacity=.85;
