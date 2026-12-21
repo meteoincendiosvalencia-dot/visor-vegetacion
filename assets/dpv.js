@@ -1,11 +1,11 @@
-/* DPV observado en estaciones de Valencia.
-   Calculado a partir de temperatura y humedad relativa de la última
-   captura AVAMET publicada. No interpola, no prevé y no ejecuta crons. */
+/* DPV observado en estaciones SIGIF o AVAMET. No interpola ni prevé. */
 (()=>{
  'use strict';
  const dpvRadio=document.getElementById('dpv');
  const dpvControls=document.getElementById('dpv-controls');
  const dpvRefresh=document.getElementById('dpv-reload');
+ const sourceSelect=document.getElementById('dpv-source');
+ const sourceName=source=>source==='metpif'?'SIGIF / ICV':'AVAMET';
  const bands=[
   {max:.5,label:'Menos de 0,5 kPa',color:'#397fc1'},
   {max:1,label:'0,5–1,0 kPa',color:'#65b99c'},
@@ -37,13 +37,13 @@
   const el=document.createElement('small');el.textContent=message;
   parent.append(el);return el;
  }
- function popup(feature,snapshot){
+ function popup(feature,snapshot,source){
   const props=feature.properties||{};
   const row=snapshot.stations[props.codigo];
   const value=calc(row.temperatura_c,row.humedad_pct);
   const wrap=document.createElement('div');wrap.className='dpv-popup';
   const heading=document.createElement('h3');
-  heading.textContent=props.nombre||'Estación AVAMET';wrap.append(heading);
+  heading.textContent=props.nombre||'Estación meteorológica';wrap.append(heading);
   const metric=document.createElement('p');
   const strong=document.createElement('strong');
   strong.textContent='DPV: '+value.toLocaleString('es-ES',{
@@ -54,22 +54,22 @@
   t.textContent='Temperatura: '+row.temperatura_c.toLocaleString('es-ES',{maximumFractionDigits:1})+' °C';wrap.append(t);
   const h=document.createElement('p');
   h.textContent='Humedad relativa: '+row.humedad_pct.toLocaleString('es-ES',{maximumFractionDigits:1})+' %';wrap.append(h);
-  note(wrap,'Fuente: AVAMET · captura: '+captured(snapshot)+'. La captura no equivale necesariamente a la hora de observación.');
-  if(Number.isFinite(row.age_minutes))note(wrap,'Antigüedad aproximada de la observación al capturar: '+row.age_minutes+' min.');
-  if(stale(snapshot))note(wrap,'Datos antiguos: no interpretar como observaciones meteorológicas actuales.');
+  note(wrap,'Fuente: '+sourceName(source)+' · captura: '+captured(snapshot)+'.');
+  if(source==='metpif'){note(wrap,'Observación: '+MetPif.formatDate(row.measured_at_utc));if(!MetPif.recent(row))note(wrap,'Observación antigua; no utilizar como dato actual.');}
+  else {if(Number.isFinite(row.age_minutes))note(wrap,'Antigüedad aproximada de la observación al capturar: '+row.age_minutes+' min.');if(stale(snapshot))note(wrap,'Datos antiguos: no interpretar como observaciones meteorológicas actuales.');}
   const link=document.createElement('a');
-  link.href='https://www.avamet.org/mxo_i.php?id='+encodeURIComponent(props.codigo||'');
+  link.href=source==='metpif'?'https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/'+encodeURIComponent(props.codigo):'https://www.avamet.org/mxo_i.php?id='+encodeURIComponent(props.codigo||'');
   link.target='_blank';link.rel='noopener noreferrer';
-  link.textContent='Consultar estación en AVAMET';wrap.append(link);
+  link.textContent='Consultar estación en '+sourceName(source);wrap.append(link);
   return wrap;
  }
- function renderLegend(snapshot,count){
+ function renderLegend(snapshot,count,sourceType){
   legend.replaceChildren();
   const intro=document.createElement('p');intro.className='legend-expl';
   intro.textContent='DPV: demanda evaporativa atmosférica calculada con temperatura y humedad (FAO-56). No es una medición directa de humedad del combustible.';
   legend.append(intro);
   const source=document.createElement('p');source.className='legend-expl';
-  source.textContent='Fuente: AVAMET · '+count+' estaciones · captura '+captured(snapshot)+(stale(snapshot)?' · DATOS ANTIGUOS':'');
+  source.textContent='Fuente: '+sourceName(sourceType)+' · '+count+' estaciones · captura '+captured(snapshot)+(sourceType==='metpif'?' · solo lecturas recientes':stale(snapshot)?' · DATOS ANTIGUOS':'');
   legend.append(source);
   for(const band of bands){
    const el=document.createElement('div');el.className='legend-row';
@@ -85,7 +85,7 @@
   ++serial;
   dpvControls.classList.remove('active');
   if(layer){map.removeLayer(layer);layer=null;}
-  avametSwitch.disabled=false;
+  avametSwitch.disabled=false;MetPif.resume();
   if(avametSwitch.checked){
    if(stationLayer && !map.hasLayer(stationLayer))stationLayer.addTo(map);
    else if(!stationLayer)toggleAvamet(true);
@@ -96,26 +96,30 @@
   currentTheme='dpv';
   dpvControls.classList.add('active');
   stationLoadSeq++;
-  avametSwitch.disabled=true;
+  avametSwitch.disabled=true;MetPif.suspend();
   if(stationLayer && map.hasLayer(stationLayer))map.removeLayer(stationLayer);
   if(layer){map.removeLayer(layer);layer=null;}
   map.closePopup();
   clearOwn();
   if(wms){map.removeLayer(wms);wms=null;}
   if(indexOverlay){map.removeLayer(indexOverlay);indexOverlay=null;}
-  tell('DPV: cargando datos publicados de AVAMET…');
+  const source=sourceSelect.value;
+  document.getElementById('dpv-metpif-controls').hidden=source!=='metpif';
+  document.getElementById('dpv-avamet-controls').hidden=source!=='avamet';
+  tell('DPV: cargando datos publicados de '+sourceName(source)+'…');
   try{
-   const [geo,response]=await Promise.all([
-    getStationCatalog(),
-    fetch(avametJsonPath+'?v='+Date.now(),{cache:'no-store'})
-   ]);
-   if(!response.ok)throw Error('No existe una captura AVAMET publicada');
-   const snapshot=await response.json();
-   if(!validStationSnapshot(snapshot))throw Error('Captura AVAMET no válida');
+   let geo,snapshot;
+   if(source==='metpif'){snapshot=await MetPif.load();geo=MetPif.featureCollection(snapshot);}
+   else{
+    const [catalog,response]=await Promise.all([getStationCatalog(),fetch(avametJsonPath+'?v='+Date.now(),{cache:'no-store'})]);
+    if(!response.ok)throw Error('No existe una captura AVAMET publicada');
+    snapshot=await response.json();geo=catalog;
+    if(!validStationSnapshot(snapshot))throw Error('Captura AVAMET no válida');
+   }
    if(id!==serial||currentTheme!=='dpv')return;
    const features=geo.features.filter(f=>{
     const row=snapshot.stations[f.properties?.codigo];
-    return !!row&&calc(row.temperatura_c,row.humedad_pct)!==null;
+    return !!row&&calc(row.temperatura_c,row.humedad_pct)!==null&&(source!=='metpif'||MetPif.recent(row));
    });
    layer=L.geoJSON({type:'FeatureCollection',features},{
     pointToLayer:(feature,ll)=>{
@@ -126,13 +130,13 @@
     },
     onEachFeature:(feature,marker)=>marker.on('click',ev=>{
      if(ev.originalEvent)L.DomEvent.stopPropagation(ev.originalEvent);
-     marker.bindPopup(popup(feature,snapshot),{maxWidth:310}).openPopup();
+     marker.bindPopup(popup(feature,snapshot,source),{maxWidth:310}).openPopup();
     })
    }).addTo(map);
-   renderLegend(snapshot,features.length);
-   document.dispatchEvent(new CustomEvent('metvlc:publication',{detail:{type:'avamet',capturedAt:snapshot.captured_at}}));
+   renderLegend(snapshot,features.length,source);
+   if(source==='avamet')document.dispatchEvent(new CustomEvent('metvlc:publication',{detail:{type:'avamet',capturedAt:snapshot.captured_at}}));
    tell('DPV: '+features.length+' estaciones con temperatura y humedad · captura '+captured(snapshot)+
-    (stale(snapshot)?' · ATENCIÓN: datos antiguos':'')+'. Pulsa una estación para consultar el valor.');
+    (source==='metpif'?' · solo lecturas recientes':stale(snapshot)?' · ATENCIÓN: datos antiguos':'')+'. Pulsa una estación para consultar el valor.');
   }catch(error){
    if(id!==serial||currentTheme!=='dpv')return;
    legend.replaceChildren();
@@ -147,6 +151,7 @@
   });
  });
  dpvRefresh.addEventListener('click',()=>{if(dpvRadio.checked)view();});
+ sourceSelect.addEventListener('change',()=>{if(dpvRadio.checked)view();});
  document.getElementById('opacity').addEventListener('input',()=>{
   if(layer)layer.eachLayer(item=>{if(item.setStyle)item.setStyle({fillOpacity:opacity});});
  });

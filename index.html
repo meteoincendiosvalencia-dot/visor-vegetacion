@@ -25,6 +25,12 @@
 #public-update-dpv-status{font-size:12px;color:#285d52}
 .dpv-popup h3{margin:0 0 8px;font-size:14px}.dpv-popup p{margin:6px 0}
 .dpv-popup small{display:block;color:#526960;margin-top:8px;line-height:1.4}
+.metpif-select{width:100%;margin:5px 0;padding:6px;border:1px solid #bdcdc6;border-radius:6px;background:#fff;color:#173e51;font-size:12px}
+.metpif-number{font:800 14px/1.2 system-ui,sans-serif;color:#090909;-webkit-text-stroke:3px white;paint-order:stroke fill;text-shadow:0 0 2px #fff,1px 1px 1px #fff,-1px -1px 1px #fff;text-align:center;white-space:nowrap;cursor:pointer}
+.metpif-number.missing{color:#64748b;font-weight:700}
+.metpif-station small{display:block;color:#526960;margin:5px 0}
+.metpif-station p{margin:4px 0}
+.metpif-station h3{margin:0 0 7px;font-size:14px}
 </style>
 </head>
 <body>
@@ -35,11 +41,18 @@
 <div id="layers">
 <div class="row disabled"><input disabled type="radio" name="theme" id="ndmi"><label for="ndmi">NDMI<small>Humedad · Sentinel-2</small></label></div>
 <div class="row disabled"><input disabled type="radio" name="theme" id="ndvi"><label for="ndvi">NDVI<small>Vigor · Sentinel-2</small></label></div>
-<div class="row"><input type="radio" name="theme" id="dpv"><label for="dpv">DPV · Déficit de presión de vapor<small>AVAMET · T y HR</small></label></div>
+<div class="row"><input type="radio" name="theme" id="dpv"><label for="dpv">DPV · Déficit de presión de vapor<small>SIGIF / AVAMET · T y HR</small></label></div>
 <div class="dpv-controls" id="dpv-controls">
-<p>Fuente: AVAMET. El DPV se calcula con temperatura y humedad relativa (kPa).</p>
-<button type="button" id="public-update-dpv" class="public-update-button" title="Solicitar una nueva captura manual de AVAMET">Actualizar datos AVAMET</button>
+<label for="dpv-source">Red meteorológica</label>
+<select id="dpv-source" class="metpif-select"><option value="metpif" selected>SIGIF · Comunitat Valenciana</option><option value="avamet">AVAMET · Valencia</option></select>
+<div id="dpv-metpif-controls">
+<button type="button" id="public-update-dpv-metpif" class="public-update-button">Actualizar datos SIGIF</button>
+<p id="public-update-dpv-metpif-status" role="status" hidden></p>
+</div>
+<div id="dpv-avamet-controls" hidden>
+<button type="button" id="public-update-dpv" class="public-update-button">Actualizar datos AVAMET</button>
 <p id="public-update-dpv-status" role="status" hidden></p>
+</div>
 <button type="button" id="dpv-reload">Cargar última captura</button>
 </div>
 <div class="row disabled"><input disabled type="radio" name="theme" id="spi3"><label for="spi3">SPI · 3 meses<small>Sequía · Copernicus</small></label></div>
@@ -48,6 +61,20 @@
 <div class="row disabled"><input disabled type="radio" name="theme" id="spei12"><label for="spei12">SPEI · 12 meses<small>Sequía · Copernicus</small></label></div>
 <div class="row disabled"><input disabled type="radio" name="theme" id="cbh"><label for="cbh">CBH · Altura base de copa<small>Cartografía · ICV</small></label></div>
 <div class="row"><input checked type="radio" name="theme" id="scott"><label for="scott">Combustibles · Scott-Burgan (2021)<small>Modelos · ICV</small></label></div>
+<div class="row"><input type="checkbox" id="metpif"><label for="metpif">SIGIF · Estaciones CV<small>Meteorología observada</small></label></div>
+<div class="avamet-controls" id="metpif-controls">
+<label for="metpif-variable">Variable</label>
+<select id="metpif-variable" class="metpif-select">
+<option value="temperatura_c">Temperatura (°C)</option><option value="humedad_pct">Humedad relativa (%)</option>
+<option value="viento_kmh">Viento (km/h)</option><option value="racha_max_kmh">Racha máxima (km/h)</option>
+<option value="precipitacion_dia_mm">Precipitación del día (mm)</option><option value="presion_hpa">Presión (hPa)</option>
+</select>
+<p id="metpif-info" role="status">Sin captura cargada.</p>
+<button type="button" id="public-update-metpif" class="public-update-button">Actualizar datos SIGIF</button>
+<p id="public-update-metpif-status" role="status" hidden></p>
+<button type="button" class="public-update-button" id="metpif-reload">Cargar última captura</button>
+<p>Fuente: ICV / Generalitat Valenciana · CC BY 4.0.</p>
+</div>
 <div class="row"><input type="checkbox" id="avamet"><label for="avamet">AVAMET · Estaciones Valencia<small>Temperatura y HR</small></label></div>
 <div class="avamet-controls" id="avamet-controls">
   <p id="avamet-info">Fuente: AVAMET.</p>
@@ -410,7 +437,8 @@ cvBoundaryPromise.then(data=>{
 startScott();
 discoverProducts();
 </script>
-<script src="assets/dpv.js"></script>
+<script src="assets/metpif.js?v=1"></script>
+<script src="assets/dpv.js?v=2"></script>
 <script>
 /* Actualización pública bajo demanda: no contiene tokens ni crea tareas periódicas.
    Sólo se consulta al Worker cuando se pulsa el botón expresamente. */
@@ -420,6 +448,8 @@ discoverProducts();
  const operations=[
   {id:'public-update-avamet',statusId:'public-update-avamet-status',type:'avamet'},
    {id:'public-update-dpv',statusId:'public-update-dpv-status',type:'avamet'},
+   {id:'public-update-metpif',statusId:'public-update-metpif-status',type:'metpif'},
+   {id:'public-update-dpv-metpif',statusId:'public-update-dpv-metpif-status',type:'metpif'},
   {id:'public-update-viirs',statusId:'public-update-viirs-status',type:'viirs'}
  ];
 // Cuenta atrás local: no consulta el estado de GitHub ni solicita datos.
