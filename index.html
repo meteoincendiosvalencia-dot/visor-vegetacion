@@ -41,10 +41,9 @@
 <h2>Mapas y capas</h2>
 <div class="base-picker"><label for="base-map">Mapa base</label><select id="base-map"><option value="osm" selected>OpenStreetMap</option><option value="ortofoto">Ortofoto ICV · máxima actualidad</option><option value="topo">Topográfico IGN</option></select><p id="base-map-status" role="status" hidden></p></div>
 <div id="layers">
-<div class="row"><input checked type="radio" name="theme" id="none"><label for="none">Sin capa temática</label></div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="ndmi"><label for="ndmi">NDMI<small>Humedad · Sentinel-2</small></label></div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="ndvi"><label for="ndvi">NDVI<small>Vigor · Sentinel-2</small></label></div>
-<div class="row"><input type="radio" name="theme" id="dpv"><label for="dpv">DPV · Déficit de presión de vapor<small>SIGIF / AVAMET · T y HR</small></label></div>
+<div class="row disabled"><input disabled type="checkbox" name="theme" id="ndmi"><label for="ndmi">NDMI<small>Humedad · Sentinel-2</small></label></div>
+<div class="row disabled"><input disabled type="checkbox" name="theme" id="ndvi"><label for="ndvi">NDVI<small>Vigor · Sentinel-2</small></label></div>
+<div class="row"><input type="checkbox" name="theme" id="dpv"><label for="dpv">DPV · Déficit de presión de vapor<small>SIGIF / AVAMET · T y HR</small></label></div>
 <div class="dpv-controls" id="dpv-controls">
 <label for="dpv-source">Red meteorológica</label>
 <select id="dpv-source" class="metpif-select"><option value="metpif" selected>SIGIF · Comunitat Valenciana</option><option value="avamet">AVAMET · Valencia</option></select>
@@ -58,12 +57,12 @@
 </div>
 <button type="button" id="dpv-reload">Cargar última captura</button>
 </div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="spi3"><label for="spi3">SPI · 3 meses<small>Sequía · Copernicus</small></label></div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="spei3"><label for="spei3">SPEI · 3 meses<small>Sequía · Copernicus</small></label></div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="spei6"><label for="spei6">SPEI · 6 meses<small>Sequía · Copernicus</small></label></div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="spei12"><label for="spei12">SPEI · 12 meses<small>Sequía · Copernicus</small></label></div>
-<div class="row disabled"><input disabled type="radio" name="theme" id="cbh"><label for="cbh">CBH · Altura base de copa<small>Cartografía · ICV</small></label></div>
-<div class="row"><input type="radio" name="theme" id="scott"><label for="scott">Combustibles · Scott-Burgan (2021)<small>Modelos · ICV</small></label></div>
+<div class="row disabled"><input disabled type="checkbox" name="theme" id="spi3"><label for="spi3">SPI · 3 meses<small>Sequía · Copernicus</small></label></div>
+<div class="row disabled"><input disabled type="checkbox" name="theme" id="spei3"><label for="spei3">SPEI · 3 meses<small>Sequía · Copernicus</small></label></div>
+<div class="row disabled"><input disabled type="checkbox" name="theme" id="spei6"><label for="spei6">SPEI · 6 meses<small>Sequía · Copernicus</small></label></div>
+<div class="row disabled"><input disabled type="checkbox" name="theme" id="spei12"><label for="spei12">SPEI · 12 meses<small>Sequía · Copernicus</small></label></div>
+<div class="row disabled"><input disabled type="checkbox" name="theme" id="cbh"><label for="cbh">CBH · Altura base de copa<small>Cartografía · ICV</small></label></div>
+<div class="row"><input type="checkbox" name="theme" id="scott"><label for="scott">Combustibles · Scott-Burgan (2021)<small>Modelos · ICV</small></label></div>
 <div class="row"><input type="checkbox" id="metpif"><label for="metpif">SIGIF · Estaciones CV<small>Meteorología observada</small></label></div>
 <div class="avamet-controls" id="metpif-controls">
 <label for="metpif-variable">Variable</label>
@@ -269,11 +268,18 @@ function switchTheme(id){
   if(scottManifest)useOwn(scottManifest);else useWms();
  }else showProduct(id);
 }
-for(const id of ['none','scott',...indexIds]){
- document.getElementById(id).addEventListener('change',ev=>{if(ev.target.checked)switchTheme(id);});
-}
-document.querySelectorAll('input[name="theme"]').forEach(radio=>radio.addEventListener('change',()=>{
- if(radio.checked)document.getElementById('legend-box').hidden=radio.id==='none';
+// Las capas temáticas son excluyentes, pero cualquiera se puede desactivar.
+const themeSwitches=Array.from(document.querySelectorAll('input[name="theme"]'));
+themeSwitches.forEach(input=>input.addEventListener('change',()=>{
+ if(input.checked){
+  themeSwitches.forEach(other=>{if(other!==input)other.checked=false;});
+  document.getElementById('legend-box').hidden=false;
+  // DPV tiene su propio controlador de datos y estaciones.
+  if(input.id!=='dpv')switchTheme(input.id);
+ }else{
+  switchTheme('none');
+  document.getElementById('legend-box').hidden=true;
+ }
 }));
 const cache=new Map();
 async function codeAt(latlng){
@@ -471,7 +477,7 @@ startScott();
 discoverProducts();
 </script>
 <script src="assets/metpif.js?v=1"></script>
-<script src="assets/dpv.js?v=2"></script>
+<script src="assets/dpv.js?v=3"></script>
 <script>
 /* Actualización pública bajo demanda: no contiene tokens ni crea tareas periódicas.
    Sólo se consulta al Worker cuando se pulsa el botón expresamente. */
