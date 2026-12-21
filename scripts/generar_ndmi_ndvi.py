@@ -8,20 +8,27 @@ Resultados: output/indices/{ndmi,ndvi}/{map.png,values.png,manifest.json}
 No se publican automáticamente.
 """
 
+import io
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import ee
 import google.auth
 import requests
+import numpy as np
+from PIL import Image
 
 PROJECT = "incendios-245615"
 CV_PATH = Path("assets/comunitat_valenciana.geojson")
 FOREST = f"projects/{PROJECT}/assets/terreno_forestal"
 OUT = Path("output/indices")
 COORDS = [-1.56, 37.82, 0.72, 40.81]
-DIMENSIONS = "1600x2200"
+WIDTH, HEIGHT = 1600, 2200
+BLOCK_W, BLOCK_H = 800, 550
+NODATA = -32768
+BANDS = ["NDMI", "NDVI"]
 CLOUD_EXCLUDE = [3, 8, 9, 10, 11]
 
 NDMI_LEGEND = [
@@ -54,81 +61,179 @@ def add_indices(img):
     return ee.Image.cat([
         img.normalizedDifference(["B8A", "B11"]).rename("NDMI"),
         img.normalizedDifference(["B8", "B4"]).rename("NDVI"),
-    ]).copyProperties(img, ["system:time_start"])
+     ]).toFloat().copyProperties(img, ["system:time_start"])
 
 
-def ndmi_style(img):
-    entries = "".join(
-        f'<ColorMapEntry color="{item["color"]}" quantity="{item["quantity"]}" label="{item["label"]}"/>'
-        for item in NDMI_LEGEND
-    )
-    sld = '<RasterSymbolizer><ColorMap type="ramp" extended="true">' + entries + '</ColorMap></RasterSymbolizer>'
-    return img.sldStyle(sld).updateMask(img.mask())
+class SplitBlock(Exception):
+    """El cálculo excede los límites interactivos; reducir su área."""
 
 
-def ndvi_style(img):
-    values = ee.Image(1)
-    for threshold, cls in [(0, 2), (0.15, 3), (0.3, 4), (0.45, 5), (0.6, 6), (0.8, 7)]:
-        values = values.where(img.gte(threshold), cls)
-    return values.updateMask(img.mask()).visualize(
-        min=1, max=7, palette=[x["color"] for x in NDVI_LEGEND]
-    )
+def block_geometry(x, y, w, h):
+    west, south, east, north = COORDS
+    dx = (east - west) / WIDTH
+    dy = (north - south) / HEIGHT
+    left, top = west + x * dx, north - y * dy
+    rectangle = ee.Geometry.Rectangle([left, top - h * dy, left + w * dx, top], geodesic=False)
+    return rectangle, [dx, 0, left, 0, -dy, top]
 
 
-def numeric_style(img):
-    """Empaqueta índices [-1,1] en R,G con precisión 0,0001 (16 bits)."""
-    v = img.clamp(-1, 1).add(1).multiply(10000).round().toUint16()
-    r = v.divide(256).floor().toUint8().rename("R")
-    g = v.mod(256).toUint8().rename("G")
-    b = ee.Image(0).toUint8().updateMask(img.mask()).rename("B")
-    return ee.Image.cat([r, g, b]).visualize(bands=["R", "G", "B"], min=0, max=255)
+def request_block(s2, forest, cv_geometry, x, y, w, h):
+    area, transform = block_geometry(x, y, w, h)
+    # La misma colección y orden temporal para los dos índices. Filtrar por
+    # bloque evita procesar escenas y polígonos exteriores a la petición.
+    empty = ee.Image.constant([0, 0]).rename(BANDS).toFloat().updateMask(ee.Image(0))
+    images = ee.ImageCollection([empty]).merge(s2.filterBounds(area).map(mask_clouds).map(add_indices).sort("system:time_start", True))
+    forestmask = ee.Image(0).byte().paint(forest.filterBounds(area), 1)
+    mosaic = images.mosaic().clip(cv_geometry).updateMask(forestmask)
+    packed = mosaic.clamp(-1, 1).multiply(10000).round().toInt16().unmask(NODATA, False).toInt16()
+    params = {"bands": BANDS, "crs": "EPSG:4326", "crs_transform": transform,
+              "dimensions": [w, h], "format": "NPY"}
+    for attempt in range(2):
+        try:
+            url = packed.getDownloadURL(params)
+            response = requests.get(url, timeout=(20, 150))
+        except requests.exceptions.ReadTimeout:
+            raise SplitBlock("Tiempo máximo de lectura superado") from None
+        except requests.exceptions.RequestException:
+            if attempt == 0:
+                time.sleep(8)
+                continue
+            raise SplitBlock("Error de conexión persistente") from None
+        except ee.EEException as exc:
+            message = str(exc).lower()
+            if any(word in message for word in ("timed out", "deadline", "memory", "too many pixels", "computation exceeded")):
+                raise SplitBlock("Límite de cálculo Earth Engine") from None
+            if attempt == 0 and any(word in message for word in ("429", "503", "502", "500", "unavailable", "internal error")):
+                time.sleep(8)
+                continue
+            raise RuntimeError("Earth Engine rechazó la petición de un bloque; revisar permisos y configuración") from None
+        if response.status_code in (408, 504):
+            raise SplitBlock(f"HTTP {response.status_code}") from None
+        if response.status_code in (429, 500, 502, 503):
+            if attempt == 0:
+                time.sleep(8)
+                continue
+            raise SplitBlock(f"HTTP {response.status_code} persistente") from None
+        if response.status_code != 200:
+            # La respuesta puede contener detalles útiles, pero no se registra
+            # la URL firmada ni el cuerpo completo.
+            message = response.text[:2000].lower()
+            if any(word in message for word in ("memory limit", "timed out", "deadline exceeded", "computation exceeded", "too many pixels")):
+                raise SplitBlock("Límite de cálculo Earth Engine") from None
+            raise RuntimeError(f"Earth Engine HTTP {response.status_code} en bloque {x},{y}") from None
+        try:
+            arr = np.load(io.BytesIO(response.content), allow_pickle=False)
+            if arr.shape != (h, w) or not arr.dtype.names or not all(b in arr.dtype.names for b in BANDS):
+                raise ValueError("Cuadrícula inesperada")
+            values = np.stack([arr[b] for b in BANDS])
+            if not np.all((values == NODATA) | ((values >= -10000) & (values <= 10000))):
+                raise ValueError("Valores fuera de rango")
+            return values.astype(np.int16)
+        except (ValueError, KeyError, TypeError):
+            raise RuntimeError(f"Respuesta numérica inválida en bloque {x},{y}") from None
+    raise RuntimeError("No se pudo completar la petición")
 
 
-def get_png(img, region, crs):
-    # La capa cartográfica sigue la proyección de Leaflet (Web Mercator);
-    # la rejilla numérica se guarda en lat/lon para consultas por punto.
-    url = img.getThumbURL({"region": region, "dimensions": DIMENSIONS, "format": "png", "crs": crs})
-    result = requests.get(url, timeout=180)
-    result.raise_for_status()
-    if not result.content.startswith(bytes.fromhex("89504e470d0a1a0a")):
-        raise ValueError("La respuesta de Earth Engine no contiene un PNG válido")
-    return result.content
+def collect_grid(s2, forest, cv_geometry):
+    grid = np.full((2, HEIGHT, WIDTH), NODATA, dtype=np.int16)
+
+    def visit(x, y, w, h):
+        print(f"Earth Engine: bloque {x},{y} ({w}x{h}), NDMI y NDVI", flush=True)
+        try:
+            values = request_block(s2, forest, cv_geometry, x, y, w, h)
+        except SplitBlock as exc:
+            if max(w, h) <= 200:
+                raise RuntimeError(f"Bloque mínimo {x},{y} no disponible: {exc}; se conservan los datos publicados") from None
+            print(f"  {exc}; se divide solo este bloque", flush=True)
+            if w >= h:
+                half = w // 2
+                visit(x, y, half, h)
+                visit(x + half, y, w - half, h)
+            else:
+                half = h // 2
+                visit(x, y, w, half)
+                visit(x, y + half, w, h - half)
+            return
+        grid[:, y:y+h, x:x+w] = values
+        print(f"  Bloque recibido: {np.count_nonzero(values != NODATA)} valores válidos", flush=True)
+
+    for y in range(0, HEIGHT, BLOCK_H):
+        for x in range(0, WIDTH, BLOCK_W):
+            visit(x, y, min(BLOCK_W, WIDTH-x), min(BLOCK_H, HEIGHT-y))
+    return grid
+
+
+def web_mercator_rows():
+    # Leaflet proyecta el PNG en EPSG:3857; la matriz de consulta permanece
+    # en EPSG:4326. Reproyectamos por vecino más próximo los centros de píxel.
+    south, north = COORDS[1], COORDS[3]
+    bottom, top = np.arcsinh(np.tan(np.deg2rad([south, north])))
+    merc_y = top - (np.arange(HEIGHT) + 0.5) * (top-bottom) / HEIGHT
+    lat = np.rad2deg(np.arctan(np.sinh(merc_y)))
+    return np.clip(np.floor((north-lat)*HEIGHT/(north-south)).astype(int), 0, HEIGHT-1)
+
+
+def rgb(color):
+    return [int(color[i:i+2], 16) for i in (1, 3, 5)]
+
+
+def render_product(key, values, folder):
+    valid = values != NODATA
+    encoded = np.where(valid, values.astype(np.int32) + 10000, 0)
+    rgba = np.zeros((HEIGHT, WIDTH, 4), dtype=np.uint8)
+    rgba[:, :, 0] = encoded >> 8
+    rgba[:, :, 1] = encoded & 255
+    rgba[:, :, 3] = valid.astype(np.uint8) * 255
+    Image.fromarray(rgba).save(folder / "values.png", optimize=True)
+
+    # Reutilizar la rejilla numérica evita otras dos peticiones a Earth Engine.
+    projected = values[web_mercator_rows(), :]
+    valid = projected != NODATA
+    rgba = np.zeros((HEIGHT, WIDTH, 4), dtype=np.uint8)
+    if key == "ndmi":
+        stops = [item["quantity"] * 10000 for item in NDMI_LEGEND]
+        palette = np.array([rgb(item["color"]) for item in NDMI_LEGEND])
+        for c in range(3):
+            rgba[:, :, c] = np.rint(np.interp(projected, stops, palette[:, c])).astype(np.uint8)
+    else:
+        classes = np.searchsorted([0, 1500, 3000, 4500, 6000, 8000], projected, side="right")
+        rgba[:, :, :3] = np.array([rgb(item["color"]) for item in NDVI_LEGEND], dtype=np.uint8)[classes]
+    rgba[:, :, 3] = valid.astype(np.uint8) * 255
+    rgba[~valid] = 0
+    Image.fromarray(rgba).save(folder / "map.png", optimize=True)
 
 
 def main():
     creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
     ee.Initialize(credentials=creds, project=PROJECT)
-    region = ee.Geometry.Rectangle(COORDS, geodesic=False)
+    ee.data.setDeadline(240000)
     cv = json.loads(CV_PATH.read_text(encoding="utf-8"))
     province = ee.FeatureCollection([ee.Feature(ee.Geometry(f["geometry"])) for f in cv["features"]])
-    forest = ee.FeatureCollection(FOREST).filterBounds(province.geometry())
-    forestmask = ee.Image(0).byte().paint(forest, 1).clip(province.geometry())
+    cv_geometry = province.geometry()
+    forest = ee.FeatureCollection(FOREST)
     end = ee.Date(datetime.now(timezone.utc).isoformat())
     start = end.advance(-45, "day")
     s2 = (ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
-          .filterBounds(province.geometry())
+          .filterBounds(cv_geometry)
           .filterDate(start, end)
           .filter(ee.Filter.lt("CLOUDY_PIXEL_PERCENTAGE", 30))
-          .map(mask_clouds).map(add_indices).sort("system:time_start", True))
+          .sort("system:time_start", True))
     count = s2.size().getInfo()
     if count < 1:
         raise RuntimeError("Sin escenas Sentinel-2: no se alteran productos anteriores")
-    mosaic = s2.mosaic().clip(province.geometry()).updateMask(forestmask)
     oldest = ee.Date(s2.aggregate_min("system:time_start")).format("YYYY-MM-dd'T'HH:mm:ss'Z'").getInfo()
     newest = ee.Date(s2.aggregate_max("system:time_start")).format("YYYY-MM-dd'T'HH:mm:ss'Z'").getInfo()
     now = datetime.now(timezone.utc).isoformat()
     # Primero se completa cada producto en una carpeta temporal; no se publica al ejecutarse.
-    for key, name, legend, style in [
-        ("ndmi", "NDMI · Humedad de la vegetación", NDMI_LEGEND, ndmi_style),
-        ("ndvi", "NDVI · Vigor de la vegetación", NDVI_LEGEND, ndvi_style),
-    ]:
-        index = mosaic.select(key.upper())
-        png_map = get_png(style(index), region, "EPSG:3857")
-        png_values = get_png(numeric_style(index), region, "EPSG:4326")
+    print(f"Sentinel-2: {count} escenas; iniciando descarga por bloques", flush=True)
+    grid = collect_grid(s2, forest, cv_geometry)
+    for i, (key, name, legend) in enumerate([
+        ("ndmi", "NDMI · Humedad de la vegetación", NDMI_LEGEND),
+        ("ndvi", "NDVI · Vigor de la vegetación", NDVI_LEGEND),
+    ]):
         folder = OUT / key
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "map.png").write_bytes(png_map)
-        (folder / "values.png").write_bytes(png_values)
+        render_product(key, grid[i], folder)
         m = {
             "version": 1,
             "id": key,
@@ -142,7 +247,9 @@ def main():
             "image": "map.png",
             "values_image": "values.png",
             "bounds_wgs84": COORDS,
-            "dimensions": [1600, 2200],
+            "dimensions": [WIDTH, HEIGHT],
+            "style_version": "grid-v2",
+            "processing": "Bloques EPSG:4326; mapa EPSG:3857 por vecino más próximo",
             "clip_scope": "Comunitat Valenciana",
             "clip_geometry": str(CV_PATH),
             "image_crs": "EPSG:3857",
