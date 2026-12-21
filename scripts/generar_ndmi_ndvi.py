@@ -22,7 +22,8 @@ from PIL import Image
 
 PROJECT = "incendios-245615"
 CV_PATH = Path("assets/comunitat_valenciana.geojson")
-FOREST = f"projects/{PROJECT}/assets/terreno_forestal"
+FUEL_PATH = Path("assets/scott/cv25")
+MASK_SOURCE = "ICV · Modelos de combustible Scott-Burgan 2021 · códigos forestales 1–14"
 OUT = Path("output/indices")
 COORDS = [-1.56, 37.82, 0.72, 40.81]
 WIDTH, HEIGHT = 1600, 2200
@@ -64,6 +65,51 @@ def add_indices(img):
      ]).toFloat().copyProperties(img, ["system:time_start"])
 
 
+def forest_mask(path=FUEL_PATH):
+    """Máscara autonómica derivada de los códigos originales ICV.
+
+    1–14: pastos, matorral, arbolado y otros combustibles vegetales.
+    Se excluyen cultivos (incluidos 201–219), agua, edificación, carreteras
+    y suelo desnudo. Es una aproximación cartográfica, no un deslinde legal.
+    """
+    meta = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if meta.get("clip_scope") != "Comunitat Valenciana" or meta.get("web_crs") != "EPSG:3857":
+        raise ValueError("La cartografía ICV no tiene cobertura autonómica verificable")
+    x0, y0 = meta["origin_upper_left_m"]
+    px, size = meta["pixel_size_m"], meta["tile_size_px"]
+    west, south, east, north = COORDS
+    lon = west + (np.arange(WIDTH) + .5) * (east-west) / WIDTH
+    lat = north - (np.arange(HEIGHT) + .5) * (north-south) / HEIGHT
+    mx = 6378137 * np.deg2rad(lon)
+    my = 6378137 * np.arcsinh(np.tan(np.deg2rad(lat)))
+    ix = np.floor((mx-x0)/px).astype(int)
+    iy = np.floor((y0-my)/px).astype(int)
+    mask = np.zeros((HEIGHT, WIDTH), dtype=bool)
+    for tile in meta["tiles"]:
+        row, col = tile["row"], tile["col"]
+        yy = np.flatnonzero(iy // size == row)
+        xx = np.flatnonzero(ix // size == col)
+        if not yy.size or not xx.size:
+            continue
+        with Image.open(path / "code" / tile["file"]) as im:
+            if im.size != (size, size):
+                raise ValueError("Tesela ICV de dimensiones incorrectas")
+            # Las teselas P codifican el valor original en el índice de paleta.
+            rgba = np.asarray(im.convert("RGBA"))
+            samples = rgba[np.ix_(iy[yy] % size, ix[xx] % size)]
+            codes = samples[:, :, 0]
+            mask[np.ix_(yy, xx)] = (samples[:, :, 3] > 0) & (codes >= 1) & (codes <= 14)
+    return mask
+
+
+def coverage(mask):
+    _, south, _, north = COORDS
+    lat = north - (np.arange(HEIGHT) + .5) * (north-south) / HEIGHT
+    return {"total": int(mask.sum()),
+            "norte": int(mask[lat > 40.45].sum()),
+            "sur": int(mask[lat < 38.45].sum())}
+
+
 class SplitBlock(Exception):
     """El cálculo excede los límites interactivos; reducir su área."""
 
@@ -77,14 +123,13 @@ def block_geometry(x, y, w, h):
     return rectangle, [dx, 0, left, 0, -dy, top]
 
 
-def request_block(s2, forest, cv_geometry, x, y, w, h):
+def request_block(s2, cv_geometry, x, y, w, h):
     area, transform = block_geometry(x, y, w, h)
     # La misma colección y orden temporal para los dos índices. Filtrar por
     # bloque evita procesar escenas y polígonos exteriores a la petición.
     empty = ee.Image.constant([0, 0]).rename(BANDS).toFloat().updateMask(ee.Image(0))
     images = ee.ImageCollection([empty]).merge(s2.filterBounds(area).map(mask_clouds).map(add_indices).sort("system:time_start", True))
-    forestmask = ee.Image(0).byte().paint(forest.filterBounds(area), 1)
-    mosaic = images.mosaic().clip(cv_geometry).updateMask(forestmask)
+    mosaic = images.mosaic().clip(cv_geometry)
     packed = mosaic.clamp(-1, 1).multiply(10000).round().toInt16().unmask(NODATA, False).toInt16()
     params = {"bands": BANDS, "crs": "EPSG:4326", "crs_transform": transform,
               "dimensions": [w, h], "format": "NPY"}
@@ -134,13 +179,17 @@ def request_block(s2, forest, cv_geometry, x, y, w, h):
     raise RuntimeError("No se pudo completar la petición")
 
 
-def collect_grid(s2, forest, cv_geometry):
+def collect_grid(s2, mask, cv_geometry):
     grid = np.full((2, HEIGHT, WIDTH), NODATA, dtype=np.int16)
 
     def visit(x, y, w, h):
+        local_mask = mask[y:y+h, x:x+w]
+        if not local_mask.any():
+            print(f"Bloque {x},{y} sin combustible vegetal; omitido", flush=True)
+            return
         print(f"Earth Engine: bloque {x},{y} ({w}x{h}), NDMI y NDVI", flush=True)
         try:
-            values = request_block(s2, forest, cv_geometry, x, y, w, h)
+            values = request_block(s2, cv_geometry, x, y, w, h)
         except SplitBlock as exc:
             if max(w, h) <= 200:
                 raise RuntimeError(f"Bloque mínimo {x},{y} no disponible: {exc}; se conservan los datos publicados") from None
@@ -154,6 +203,7 @@ def collect_grid(s2, forest, cv_geometry):
                 visit(x, y, w, half)
                 visit(x, y + half, w, h - half)
             return
+        values[:, ~local_mask] = NODATA
         grid[:, y:y+h, x:x+w] = values
         print(f"  Bloque recibido: {np.count_nonzero(values != NODATA)} valores válidos", flush=True)
 
@@ -210,7 +260,11 @@ def main():
     cv = json.loads(CV_PATH.read_text(encoding="utf-8"))
     province = ee.FeatureCollection([ee.Feature(ee.Geometry(f["geometry"])) for f in cv["features"]])
     cv_geometry = province.geometry()
-    forest = ee.FeatureCollection(FOREST)
+    mask = forest_mask()
+    mask_counts = coverage(mask)
+    print(f"Máscara autonómica ICV: {mask_counts}", flush=True)
+    if min(mask_counts['norte'], mask_counts['sur']) < 1000:
+        raise ValueError("La máscara ICV no cubre los extremos de Castellón y Alicante")
     end = ee.Date(datetime.now(timezone.utc).isoformat())
     start = end.advance(-45, "day")
     s2 = (ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
@@ -226,7 +280,7 @@ def main():
     now = datetime.now(timezone.utc).isoformat()
     # Primero se completa cada producto en una carpeta temporal; no se publica al ejecutarse.
     print(f"Sentinel-2: {count} escenas; iniciando descarga por bloques", flush=True)
-    grid = collect_grid(s2, forest, cv_geometry)
+    grid = collect_grid(s2, mask, cv_geometry)
     for i, (key, name, legend) in enumerate([
         ("ndmi", "NDMI · Humedad de la vegetación", NDMI_LEGEND),
         ("ndvi", "NDVI · Vigor de la vegetación", NDVI_LEGEND),
@@ -248,7 +302,10 @@ def main():
             "values_image": "values.png",
             "bounds_wgs84": COORDS,
             "dimensions": [WIDTH, HEIGHT],
-            "style_version": "grid-v2",
+            "style_version": "grid-v3-icv",
+            "forest_mask_source": MASK_SOURCE,
+            "forest_mask_counts": mask_counts,
+            "valid_pixel_counts": coverage(grid[i] != NODATA),
             "processing": "Bloques EPSG:4326; mapa EPSG:3857 por vecino más próximo",
             "clip_scope": "Comunitat Valenciana",
             "clip_geometry": str(CV_PATH),
@@ -259,7 +316,7 @@ def main():
             "unit": "",
             "legend": legend,
             "status": "testing_not_published",
-            "notes": "Escenas recientes superpuestas; los píxeles pueden proceder de fechas distintas.",
+            "notes": "Escenas recientes superpuestas; los píxeles pueden proceder de fechas distintas. Máscara de combustible vegetal ICV 2021, aproximación y no deslinde forestal legal.",
             "style_status": "historic" if key == "ndmi" else "provisional",
         }
         (folder / "manifest.json").write_text(json.dumps(m, indent=2, ensure_ascii=False), encoding="utf-8")

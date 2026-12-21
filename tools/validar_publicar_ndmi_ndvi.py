@@ -35,6 +35,11 @@ def check_product(key: str, root: Path = ROOT) -> dict:
         raise ValueError(f"{key}: falta extensión geográfica")
     if manifest.get("clip_scope") != "Comunitat Valenciana" or manifest.get("clip_geometry") != "assets/comunitat_valenciana.geojson":
         raise ValueError(f"{key}: ámbito autonómico no confirmado")
+    if not manifest.get("forest_mask_source", "").startswith("ICV · Modelos de combustible Scott-Burgan 2021"):
+        raise ValueError(f"{key}: falta la máscara autonómica ICV")
+    expected = manifest.get("forest_mask_counts", {})
+    if any(not isinstance(expected.get(k), int) or expected[k] < 1000 for k in ("total", "norte", "sur")):
+        raise ValueError(f"{key}: cobertura de la máscara ICV insuficiente")
     when = datetime.fromisoformat(manifest["newest_scene_utc"].replace("Z", "+00:00"))
     if not (datetime(2017, 1, 1, tzinfo=timezone.utc) <= when <= datetime.now(timezone.utc) + timedelta(days=1)):
         raise ValueError(f"{key}: fecha Sentinel-2 inválida")
@@ -49,12 +54,24 @@ def check_product(key: str, root: Path = ROOT) -> dict:
             if filename == "values.png":
                 west, south, east, north = manifest["bounds_wgs84"]
                 channel = im.convert("RGBA").getchannel("A")
-                for name, top, bottom in [("Castellón", north, 40.45), ("Alicante", 38.45, south)]:
-                    y0 = max(0, round((north-top)/(north-south)*im.height))
-                    y1 = min(im.height, round((north-bottom)/(north-south)*im.height))
-                    counts = channel.crop((0,y0,im.width,y1)).histogram()
-                    if sum(counts[1:]) < 100:
-                        raise ValueError(f"{key}: cobertura insuficiente en {name}; revisar máscara forestal GEE")
+                # Mismos centros de píxel que en la máscara ICV.
+                bounds = [north - (i + .5) * (north-south) / im.height for i in range(im.height)]
+                regions = [("Castellón", "norte", [i for i, lat in enumerate(bounds) if lat > 40.45]),
+                           ("Alicante", "sur", [i for i, lat in enumerate(bounds) if lat < 38.45])]
+                total = sum(channel.histogram()[1:])
+                if total != manifest.get("valid_pixel_counts", {}).get("total") or total > expected["total"]:
+                    raise ValueError(f"{key}: recuento de píxeles incoherente")
+                for name, region, rows in regions:
+                    if not rows:
+                        raise ValueError(f"{key}: extensión sin {name}")
+                    counts = channel.crop((0, rows[0], im.width, rows[-1]+1)).histogram()
+                    valid_count = sum(counts[1:])
+                    if valid_count != manifest.get("valid_pixel_counts", {}).get(region) or valid_count > expected[region]:
+                        raise ValueError(f"{key}: recuento incoherente en {name}")
+                    fraction = valid_count / expected[region]
+                    print(f"{key.upper()} · {name}: {valid_count}/{expected[region]} celdas válidas ({fraction:.1%})")
+                    if valid_count < 100 or fraction < .10:
+                        raise ValueError(f"{key}: cobertura Sentinel-2 insuficiente en {name}; se conserva la publicación anterior")
     return manifest
 
 
