@@ -145,7 +145,10 @@
  }
  document.querySelectorAll('input[name="theme"]').forEach(radio=>{
   radio.addEventListener('change',()=>{
-   if(!radio.checked)return;
+   if(!radio.checked){
+    if(radio===dpvRadio&&dpvControls.classList.contains('active'))cleanup();
+    return;
+   }
    if(radio===dpvRadio)view();
    else if(dpvControls.classList.contains('active'))cleanup();
   });
