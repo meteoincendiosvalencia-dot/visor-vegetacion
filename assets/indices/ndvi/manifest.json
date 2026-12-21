@@ -3,23 +3,38 @@
   "id": "ndvi",
   "label": "NDVI · Vigor de la vegetación",
   "source": "Sentinel-2 SR Harmonized · Google Earth Engine",
-  "data_date": "2026-12-13",
-  "oldest_scene_utc": "2026-10-31T11:00:04Z",
-  "newest_scene_utc": "2026-12-13T11:10:16Z",
-  "generated_utc": "2026-12-15T09:39:19.009685+00:00",
-  "scene_count": 39,
+  "data_date": "2026-12-20",
+  "oldest_scene_utc": "2026-11-07T11:00:49Z",
+  "newest_scene_utc": "2026-12-20T11:00:34Z",
+  "generated_utc": "2026-12-21T17:21:01.895605+00:00",
+  "scene_count": 114,
   "image": "map.png",
   "values_image": "values.png",
   "bounds_wgs84": [
-    -1.679271175927163,
-    38.534098589468,
-    0.1249959139165868,
-    40.363559526968
+    -1.56,
+    37.82,
+    0.72,
+    40.81
   ],
   "dimensions": [
-    1009,
-    1024
+    1600,
+    2200
   ],
+  "style_version": "grid-v3-icv",
+  "forest_mask_source": "ICV · Modelos de combustible Scott-Burgan 2021 · códigos forestales 1–14",
+  "forest_mask_counts": {
+    "total": 728463,
+    "norte": 73350,
+    "sur": 40068
+  },
+  "valid_pixel_counts": {
+    "total": 728445,
+    "norte": 73350,
+    "sur": 40067
+  },
+  "processing": "Bloques EPSG:4326; mapa EPSG:3857 por vecino más próximo",
+  "clip_scope": "Comunitat Valenciana",
+  "clip_geometry": "assets/comunitat_valenciana.geojson",
   "image_crs": "EPSG:3857",
   "values_crs": "EPSG:4326",
   "encoding": {
@@ -60,6 +75,6 @@
     }
   ],
   "status": "published",
-  "notes": "Escenas recientes superpuestas; los píxeles pueden proceder de fechas distintas.",
+  "notes": "Escenas recientes superpuestas; los píxeles pueden proceder de fechas distintas. Máscara de combustible vegetal ICV 2021, aproximación y no deslinde forestal legal.",
   "style_status": "provisional"
 }
