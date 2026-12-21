@@ -9,41 +9,43 @@
   "image": "map.png",
   "values_image": "values.png",
   "bounds_wgs84": [
-    -1.679271175927163,
-    38.534098589468,
-    0.1249959139165868,
-    40.363559526968
+    -1.56,
+    37.82,
+    0.72,
+    40.81
   ],
-  "image_width": 1800,
-  "image_height": 2200,
+  "image_width": 2200,
+  "image_height": 3200,
+  "image_crs": "EPSG:3857",
+  "values_crs": "EPSG:4326",
   "legend": [
     {
       "label": "Menos de 0,5 m",
-      "color": "#eaf7e5"
+      "color": "#b2182b"
     },
     {
       "label": "0,5–1 m",
-      "color": "#c5e7db"
+      "color": "#ef6548"
     },
     {
       "label": "1–2 m",
-      "color": "#9ad5cf"
+      "color": "#fdae61"
     },
     {
       "label": "2–4 m",
-      "color": "#6db6ba"
+      "color": "#ffeda0"
     },
     {
       "label": "4–8 m",
-      "color": "#428eac"
+      "color": "#a6d96a"
     },
     {
       "label": "8–16 m",
-      "color": "#32668f"
+      "color": "#1a9850"
     },
     {
       "label": "Más de 16 m",
-      "color": "#203958"
+      "color": "#006837"
     }
   ],
   "encoding": {
@@ -53,6 +55,9 @@
   },
   "decimals": 2,
   "unit": "m",
-  "valid_pixel_count": 188296,
-  "note": "CBH estructural histórico, no medición meteorológica actual. Producto web aproximado a partir de overviews del ICV, remuestreado por vecino más próximo."
+  "valid_pixel_count": 330594,
+  "clip_scope": "Comunitat Valenciana",
+  "clip_geometry": "assets/comunitat_valenciana.geojson",
+  "style_version": "cv-warm-cool-v1",
+  "note": "CBH estructural histórico. Producto web aproximado, remuestreado por vecino más próximo."
 }

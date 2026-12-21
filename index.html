@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visor combinado del estado del combustible · Valencia</title>
+<title>Visor combinado del estado del combustible · Comunitat Valenciana</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 :root {font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#142b2e;font-size:14px}
@@ -35,7 +35,7 @@
 </head>
 <body>
 <header><h1>Visor combinado del estado del combustible</h1></header>
-<main><div id="map" aria-label="Mapa del estado del combustible de Valencia"></div>
+<main><div id="map" aria-label="Mapa del estado del combustible de la Comunitat Valenciana"></div>
 <aside class="panel" id="selection">
 <h2>Mapas y capas</h2>
 <div id="layers">
@@ -87,7 +87,7 @@
 <details><summary>Opacidad y descargas</summary><div class="opacity"><label for="opacity">Opacidad</label><input id="opacity" type="range" min="0" max="100" value="85"><span id="opacity-value">85%</span></div>
 <p><a href="assets/provincia_valencia.geojson" download>Límite provincial de Valencia GeoJSON</a></p>
 <p><a href="assets/comunitat_valenciana.geojson" download>Límite de la Comunitat Valenciana (SPI/SPEI) GeoJSON</a></p>
-<p><a href="assets/scott/manifest.json" download>Metadatos Scott-Burgan</a></p></details>
+<p><a href="assets/scott/cv25/manifest.json" download>Metadatos Scott-Burgan</a></p></details>
 <p class="status" id="status" role="status">Sin capa temática activa.</p>
 <p id="coords" class="coordinates-inline">Pulsa sobre el mapa para consultar coordenadas.</p>
 </aside>
@@ -102,9 +102,9 @@ L.control.scale({imperial:false}).addTo(map);
 const status=document.getElementById('status'), legend=document.getElementById('legend-content'), coords=document.getElementById('coords');
 let manifest=null, scottManifest=null, ownTiles=new Map(), wms=null, stationLayer=null, indexOverlay=null, currentTheme="none", opacity=.85;
 const WMS='https://terramapas.icv.gva.es/0509_ModelosCombustible';
-const jsonPath='assets/scott/manifest.json';
+const jsonPath='assets/scott/cv25/manifest.json';
 const tileKey=(r,c)=>'r'+String(r).padStart(2,'0')+'-c'+String(c).padStart(2,'0')+'.png';
-const tileUrl=(type,name)=>'assets/scott/'+type+'/'+name;
+const tileUrl=(type,name)=>'assets/scott/cv25/'+type+'/'+name;
 function tell(msg){status.textContent=msg;}
 function imageBounds(row,col){
  const [x0,y0]=manifest.origin_upper_left_m,s=manifest.pixel_size_m*manifest.tile_size_px;
@@ -138,7 +138,7 @@ function useOwn(data){
  currentTheme="scott"; scottManifest=data; manifest=data;if(wms){map.removeLayer(wms);wms=null;}clearOwn();
  legend.replaceChildren();let p=document.createElement('p');p.className='legend-expl';p.textContent='Scott-Burgan · Mosaicos a 25 m derivados del ráster ICV 2021 (10 m). Colores de la leyenda facilitada; códigos originales conservados.';legend.appendChild(p);
  for(const el of data.legend){const r=document.createElement('div');r.className='legend-row';const sw=document.createElement('i');sw.style.background=el.color;const desc=document.createElement('span');desc.textContent=el.model+' '+el.label;desc.title='Código(s) de origen: '+el.original_codes;r.append(sw,desc);legend.appendChild(r);}
- loadVisibleTiles();tell('Mosaicos propios de Valencia cargados (25 m). Pulsa sobre el mapa para consultar el código original.');
+ loadVisibleTiles();tell('Mosaicos propios de la Comunitat Valenciana cargados (25 m). Pulsa sobre el mapa para consultar el código original.');
 }
 async function startScott(){
  try{const response=await fetch(jsonPath,{cache:'no-store'});if(!response.ok)throw Error('Mosaicos todavía no publicados');const parsed=await response.json();if(!Array.isArray(parsed.tiles)||!parsed.tiles.length)throw Error('Manifiesto sin teselas');scottManifest=parsed;if(document.getElementById('scott').checked)useOwn(parsed);}
@@ -217,7 +217,7 @@ function showProduct(id){
  const date=document.createElement('p');date.className='legend-expl';date.textContent='Fuente: '+m.source+(m.data_date?' · Datos: '+m.data_date:'')+(m.newest_scene_utc?' · Escena más reciente: '+m.newest_scene_utc.slice(0,10):'')+(m.native_resolution_degrees?' · Resolución original: '+m.native_resolution_degrees+'°':'');legend.append(date);
  if(droughtProducts.has(id)){const clip=document.createElement('p');clip.className='legend-expl';clip.textContent='Ámbito: Comunitat Valenciana (recorte poligonal SHP CV). Cada color corresponde a una celda de 0,25°; solo el borde está refinado.';legend.append(clip);}
  for(const c of m.legend){const row=document.createElement('div');row.className='legend-row';const sw=document.createElement('i');sw.style.background=c.color;const label=document.createElement('span');label.textContent=c.label;row.append(sw,label);legend.append(row);}
- tell(m.label+' · '+(m.data_date||m.newest_scene_utc?.slice(0,10)||'fecha no especificada')+' · '+(m.values_image?'consulta numérica disponible':'sin rejilla numérica de consulta'));
+ tell(m.label+' · '+(m.data_date||m.newest_scene_utc?.slice(0,10)||'fecha no especificada')+' · '+(m.clip_scope||'Provincia de Valencia')+' · '+(m.values_image?'consulta numérica disponible':'sin rejilla numérica de consulta'));
 }
 async function discoverProducts(){
  await Promise.all(indexIds.map(async id=>{
@@ -278,7 +278,7 @@ async function valueAt(id,latlng){
  if(latlng.lng<west||latlng.lng>east||latlng.lat<south||latlng.lat>north)return null;
  if(!valueCaches.has(id)){
   const task=(async()=>{
-   const r=await fetch(productPath(id)+m.values_image+'?v='+encodeURIComponent(m.data_date||'1'));if(!r.ok)throw Error('No está publicada la rejilla numérica');
+   const r=await fetch(productPath(id)+m.values_image+'?v='+encodeURIComponent((m.data_date||'1')+'-'+(m.style_version||'original')));if(!r.ok)throw Error('No está publicada la rejilla numérica');
    const bitmap=await createImageBitmap(await r.blob());
    const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;
    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);bitmap.close();

@@ -1,0 +1,377 @@
+{
+  "version": 2,
+  "name": "Scott-Burgan · Comunitat Valenciana (ICV 2021)",
+  "source": "0509_2021MC_CV_ras_TIF original (MC_CV_ras.tif + MC_CV_ras.tif.vat.dbf)",
+  "source_crs": "EPSG:25830",
+  "web_crs": "EPSG:3857",
+  "pixel_size_m": 25,
+  "native_pixel_size_m": 10,
+  "tile_size_px": 2048,
+  "origin_upper_left_m": [
+    -204800,
+    5017600
+  ],
+  "extent_3857": [
+    -204800,
+    4505600,
+    102400,
+    5017600
+  ],
+  "rows": 10,
+  "cols": 6,
+  "tiles": [
+    {
+      "row": 0,
+      "col": 3,
+      "file": "r00-c03.png",
+      "valid_pixels": 394410
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "file": "r00-c04.png",
+      "valid_pixels": 209452
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "file": "r01-c03.png",
+      "valid_pixels": 2865238
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "file": "r01-c04.png",
+      "valid_pixels": 3650846
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "file": "r01-c05.png",
+      "valid_pixels": 67606
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "file": "r02-c00.png",
+      "valid_pixels": 97273
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "file": "r02-c01.png",
+      "valid_pixels": 913004
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "file": "r02-c02.png",
+      "valid_pixels": 1139545
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "file": "r02-c03.png",
+      "valid_pixels": 3994245
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "file": "r02-c04.png",
+      "valid_pixels": 1830625
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "file": "r03-c00.png",
+      "valid_pixels": 39217
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "file": "r03-c01.png",
+      "valid_pixels": 2851334
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "file": "r03-c02.png",
+      "valid_pixels": 3915956
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "file": "r03-c03.png",
+      "valid_pixels": 3177831
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "file": "r03-c04.png",
+      "valid_pixels": 13949
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "file": "r04-c00.png",
+      "valid_pixels": 722453
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "file": "r04-c01.png",
+      "valid_pixels": 3907927
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "file": "r04-c02.png",
+      "valid_pixels": 4194304
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "file": "r04-c03.png",
+      "valid_pixels": 1424823
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "file": "r05-c01.png",
+      "valid_pixels": 2550890
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "file": "r05-c02.png",
+      "valid_pixels": 4194304
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "file": "r05-c03.png",
+      "valid_pixels": 2355921
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "file": "r06-c01.png",
+      "valid_pixels": 336627
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "file": "r06-c02.png",
+      "valid_pixels": 4193876
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "file": "r06-c03.png",
+      "valid_pixels": 4051882
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "file": "r06-c04.png",
+      "valid_pixels": 896964
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "file": "r07-c01.png",
+      "valid_pixels": 972918
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "file": "r07-c02.png",
+      "valid_pixels": 4002993
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "file": "r07-c03.png",
+      "valid_pixels": 857072
+    },
+    {
+      "row": 8,
+      "col": 1,
+      "file": "r08-c01.png",
+      "valid_pixels": 474493
+    },
+    {
+      "row": 8,
+      "col": 2,
+      "file": "r08-c02.png",
+      "valid_pixels": 2097922
+    }
+  ],
+  "legend": [
+    {
+      "class_id": 1,
+      "model": "GR2",
+      "label": "PASTIZALES h ≤ 1 m",
+      "color": "#FBF8C3",
+      "original_codes": "1, 201–219"
+    },
+    {
+      "class_id": 2,
+      "model": "GR4",
+      "label": "PASTIZALES h > 1 m",
+      "color": "#F8F589",
+      "original_codes": "2"
+    },
+    {
+      "class_id": 3,
+      "model": "GR7",
+      "label": "MARJALES h > 1 m",
+      "color": "#FFF135",
+      "original_codes": "3"
+    },
+    {
+      "class_id": 4,
+      "model": "GR8",
+      "label": "CAÑAVERALES",
+      "color": "#E2DF3A",
+      "original_codes": "4"
+    },
+    {
+      "class_id": 5,
+      "model": "SB3",
+      "label": "RESTOS DE ÁRBOLES DERRIBADOS",
+      "color": "#804008",
+      "original_codes": "5"
+    },
+    {
+      "class_id": 6,
+      "model": "SH1",
+      "label": "MATORRAL MUY DISPERSO",
+      "color": "#FEA99F",
+      "original_codes": "6"
+    },
+    {
+      "class_id": 7,
+      "model": "SH3",
+      "label": "MATORRAL MENOS DISPERSO",
+      "color": "#DF9E9B",
+      "original_codes": "7"
+    },
+    {
+      "class_id": 8,
+      "model": "SH4",
+      "label": "ARBUSTOS LEÑOSOS Y HOJARASCA CONTINUOS",
+      "color": "#DE7673",
+      "original_codes": "8"
+    },
+    {
+      "class_id": 9,
+      "model": "SH5",
+      "label": "MATORRAL MUY DENSO h media > 1 m",
+      "color": "#D12158",
+      "original_codes": "9"
+    },
+    {
+      "class_id": 10,
+      "model": "SH9",
+      "label": "ARBOLADO MONTE BRAVO 1,8 m < h < 8 m",
+      "color": "#BA3B11",
+      "original_codes": "10"
+    },
+    {
+      "class_id": 11,
+      "model": "TU1",
+      "label": "MATORRAL BAJO ARBOLADO",
+      "color": "#CFFBDA",
+      "original_codes": "11"
+    },
+    {
+      "class_id": 12,
+      "model": "TU2",
+      "label": "MATORRAL h < 1 m BAJO ARBOLADO",
+      "color": "#A7FBC6",
+      "original_codes": "12"
+    },
+    {
+      "class_id": 13,
+      "model": "TU3",
+      "label": "MATORRAL h > 1 m BAJO ARBOLADO EN UMBRÍA",
+      "color": "#86FCAB",
+      "original_codes": "13"
+    },
+    {
+      "class_id": 14,
+      "model": "TU5",
+      "label": "MATORRAL h > 1 m BAJO ARBOLADO EN UMBRÍA",
+      "color": "#11CD32",
+      "original_codes": "14"
+    },
+    {
+      "class_id": 15,
+      "model": "NB3",
+      "label": "ZONAS AGRÍCOLAS",
+      "color": "#BA9D2A",
+      "original_codes": "15"
+    },
+    {
+      "class_id": 16,
+      "model": "NB8",
+      "label": "AGUAS ABIERTAS",
+      "color": "#0ED6F2",
+      "original_codes": "16"
+    },
+    {
+      "class_id": 17,
+      "model": "NB9",
+      "label": "SUELO DESNUDO",
+      "color": "#DBDBDB",
+      "original_codes": "17"
+    },
+    {
+      "class_id": 18,
+      "model": "NB1",
+      "label": "ZONAS URBANAS",
+      "color": "#000000",
+      "original_codes": "18"
+    },
+    {
+      "class_id": 19,
+      "model": "NB3",
+      "label": "ARROZAL",
+      "color": "#C0A52B",
+      "original_codes": "19"
+    },
+    {
+      "class_id": 20,
+      "model": "NB1",
+      "label": "VÍAS DE COMUNICACIÓN",
+      "color": "#070301",
+      "original_codes": "20"
+    },
+    {
+      "class_id": 21,
+      "model": "NB1",
+      "label": "EDIFICACIONES",
+      "color": "#1A0306",
+      "original_codes": "21"
+    },
+    {
+      "class_id": 22,
+      "model": "NB3",
+      "label": "ZONAS AGRÍCOLAS",
+      "color": "#BA9A24",
+      "original_codes": "100–118"
+    }
+  ],
+  "map_style_status": "Paleta y descripciones reproducidas de la captura suministrada; misma tabla usada en mosaicos, leyenda y consultas.",
+  "code_classes": {
+    "1..21": "22 filas cartográficas, incluyendo NB1/NB3 diferenciadas por código fuente",
+    "100..118": "clase 22 agrícola NB3 reclasificada SIGPAC",
+    "201..219": "clase 1 GR2 tierra arable SIGPAC, conserva código original"
+  },
+  "source_nodata": -9999,
+  "pixel_sampling": "vecino más próximo; lectura del código original en mosaico a 25 m, no reemplaza ráster original a 10 m",
+  "palette_source": "Muestras de color extraídas de la imagen de leyenda proporcionada por el usuario (WebP, 10/12/2026). Tonos aproximados debido a compresión de imagen.",
+  "clip_scope": "Comunitat Valenciana",
+  "style_version": "cv25-v1"
+}
