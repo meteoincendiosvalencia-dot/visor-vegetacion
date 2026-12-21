@@ -1,0 +1,1952 @@
+{
+  "version": 1,
+  "status": "published",
+  "source": "ICV / Generalitat Valenciana · SIGIF MetPif",
+  "source_url": "https://terramapas.icv.gva.es/0508_METPIF",
+  "license": "CC BY 4.0 Generalitat",
+  "captured_at": "2026-12-21T10:45:04.393883+00:00",
+  "max_age_minutes": 90,
+  "units": {
+    "temperatura_c": "°C",
+    "temperatura_min_c": "°C",
+    "temperatura_max_c": "°C",
+    "humedad_pct": "%",
+    "precipitacion_dia_mm": "mm",
+    "viento_kmh": "km/h",
+    "direccion_viento_deg": "°",
+    "racha_max_kmh": "km/h",
+    "presion_hpa": "hPa",
+    "dpv_kpa": "kPa"
+  },
+  "counts": {
+    "total": 64,
+    "con_temperatura_hr": 60,
+    "con_fecha_verificada": 60,
+    "recientes": 52,
+    "sin_datos": 4
+  },
+  "catalog": [
+    {
+      "id": "22",
+      "code": "EM12206",
+      "name": "Cabezo",
+      "coordinates": [
+        -0.312214911101892,
+        40.069597040140124
+      ],
+      "altitude_m": 785.0,
+      "municipality": "Llucena/Lucena del Cid",
+      "region": "l'Alcalatén",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/22"
+    },
+    {
+      "id": "55",
+      "code": "EM03202",
+      "name": "Serrella",
+      "coordinates": [
+        -0.307739782841859,
+        38.70605626303895
+      ],
+      "altitude_m": 1350.0,
+      "municipality": "Quatretondeta",
+      "region": "el Comtat",
+      "province": "Alacant/Alicante",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/55"
+    },
+    {
+      "id": "26",
+      "code": "EM46602",
+      "name": "Benicadell",
+      "coordinates": [
+        -0.403733239260059,
+        38.839797115048
+      ],
+      "altitude_m": 828.0,
+      "municipality": "Beniatjar",
+      "region": "la Vall d'Albaida",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/26"
+    },
+    {
+      "id": "60",
+      "code": "EM12102",
+      "name": "Fredes",
+      "coordinates": [
+        0.159244309807706,
+        40.68944050857796
+      ],
+      "altitude_m": 1235.0,
+      "municipality": "La Pobla de Benifassà",
+      "region": "el Baix Maestrat",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/60"
+    },
+    {
+      "id": "5",
+      "code": "EM12302",
+      "name": "Santa Bárbara",
+      "coordinates": [
+        -0.628546315644255,
+        40.02866525334483
+      ],
+      "altitude_m": 1400.0,
+      "municipality": "Pina de Montalgrao",
+      "region": "El Alto Palancia",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/5"
+    },
+    {
+      "id": "47",
+      "code": "EM46303",
+      "name": "Las Hierbas",
+      "coordinates": [
+        -0.829069410354347,
+        39.53327607951143
+      ],
+      "altitude_m": 1020.0,
+      "municipality": "Chiva",
+      "region": "La Hoya de Buñol",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/47"
+    },
+    {
+      "id": "28",
+      "code": "EM03107",
+      "name": "Cabeçó d'or",
+      "coordinates": [
+        -0.400079635130028,
+        38.54052768594314
+      ],
+      "altitude_m": 1124.0,
+      "municipality": "Xixona/Jijona",
+      "region": "l'Alacantí",
+      "province": "Alacant/Alicante",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/28"
+    },
+    {
+      "id": "46",
+      "code": "EM46104",
+      "name": "Cerro Simón",
+      "coordinates": [
+        -0.841219964695985,
+        39.815785060398426
+      ],
+      "altitude_m": 1221.0,
+      "municipality": "Andilla",
+      "region": "La Serranía",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/46"
+    },
+    {
+      "id": "18",
+      "code": "EM46504",
+      "name": "Caroche",
+      "coordinates": [
+        -0.914781323817866,
+        39.0896144193105
+      ],
+      "altitude_m": 1122.0,
+      "municipality": "Teresa de Cofrentes",
+      "region": "El Valle de Cofrentes-Ayora",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/18"
+    },
+    {
+      "id": "15",
+      "code": "EM12203",
+      "name": "Lloma Bernat",
+      "coordinates": [
+        -0.267597337179213,
+        40.20352603102051
+      ],
+      "altitude_m": 1164.0,
+      "municipality": "Xodos/Chodos",
+      "region": "l'Alcalatén",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/15"
+    },
+    {
+      "id": "19",
+      "code": "EM03104",
+      "name": "Aixorta",
+      "coordinates": [
+        -0.153453035544988,
+        38.686786139010835
+      ],
+      "altitude_m": 1120.0,
+      "municipality": "el Castell de Guadalest",
+      "region": "la Marina Baixa",
+      "province": "Alacant/Alicante",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/19"
+    },
+    {
+      "id": "36",
+      "code": "EM12303",
+      "name": "La Muela",
+      "coordinates": [
+        -0.337928960061686,
+        39.97918269646899
+      ],
+      "altitude_m": 701.0,
+      "municipality": "Suera/Sueras",
+      "region": "la Plana Baixa",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/36"
+    },
+    {
+      "id": "25",
+      "code": "EM46108",
+      "name": "Pico Ropé",
+      "coordinates": [
+        -0.979955015566433,
+        39.62128921785161
+      ],
+      "altitude_m": 1128.0,
+      "municipality": "Chera",
+      "region": "La Plana de Utiel-Requena",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/25"
+    },
+    {
+      "id": "43",
+      "code": "EM12105",
+      "name": "Vallivana",
+      "coordinates": [
+        0.008765672859415,
+        40.584327434384484
+      ],
+      "altitude_m": 1252.0,
+      "municipality": "Vallibona",
+      "region": "els Ports",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/43"
+    },
+    {
+      "id": "34",
+      "code": "EM12103",
+      "name": "Torreciprés",
+      "coordinates": [
+        -0.081839645711812,
+        40.67893984696856
+      ],
+      "altitude_m": 1248.0,
+      "municipality": "Morella",
+      "region": "els Ports",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/34"
+    },
+    {
+      "id": "1",
+      "code": "EM12306",
+      "name": "Feliciano",
+      "coordinates": [
+        -0.588146691447428,
+        39.89165918707904
+      ],
+      "altitude_m": 776.0,
+      "municipality": "Jérica",
+      "region": "El Alto Palancia",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/1"
+    },
+    {
+      "id": "14",
+      "code": "EM46302",
+      "name": "Sierra Negrete",
+      "coordinates": [
+        -1.131294772804207,
+        39.6300306257025
+      ],
+      "altitude_m": 1303.0,
+      "municipality": "Utiel",
+      "region": "La Plana de Utiel-Requena",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/14"
+    },
+    {
+      "id": "49",
+      "code": "EM46308",
+      "name": "Sierra del Ave",
+      "coordinates": [
+        -0.77843299466937,
+        39.305129318565115
+      ],
+      "altitude_m": 941.0,
+      "municipality": "Dos Aguas",
+      "region": "La Hoya de Buñol",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/49"
+    },
+    {
+      "id": "30",
+      "code": "EM12108",
+      "name": "San José",
+      "coordinates": [
+        0.201438454561118,
+        40.41278767023293
+      ],
+      "altitude_m": 631.0,
+      "municipality": "la Salzadella",
+      "region": "el Baix Maestrat",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/30"
+    },
+    {
+      "id": "9",
+      "code": "EM12106",
+      "name": "El Turmell",
+      "coordinates": [
+        0.090006144848655,
+        40.57732614938833
+      ],
+      "altitude_m": 1276.0,
+      "municipality": "Vallibona",
+      "region": "els Ports",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/9"
+    },
+    {
+      "id": "31",
+      "code": "EM46505",
+      "name": "La Hunde",
+      "coordinates": [
+        -1.212835306390678,
+        39.06923767537588
+      ],
+      "altitude_m": 1250.0,
+      "municipality": "Ayora",
+      "region": "El Valle de Cofrentes-Ayora",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/31"
+    },
+    {
+      "id": "2",
+      "code": "EM46403",
+      "name": "Mondúver",
+      "coordinates": [
+        -0.266413038001648,
+        39.00928029133025
+      ],
+      "altitude_m": 824.0,
+      "municipality": "Xeresa",
+      "region": "la Safor",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/2"
+    },
+    {
+      "id": "57",
+      "code": "EM46103",
+      "name": "Alto Negro",
+      "coordinates": [
+        -0.944865542616248,
+        39.870262481830515
+      ],
+      "altitude_m": 1250.0,
+      "municipality": "La Yesa",
+      "region": "La Serranía",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/57"
+    },
+    {
+      "id": "61",
+      "code": "EM12107",
+      "name": "Creu del Gelat",
+      "coordinates": [
+        -0.245065756181822,
+        40.56176998473412
+      ],
+      "altitude_m": 1257.0,
+      "municipality": "Cinctorres",
+      "region": "els Ports",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/61"
+    },
+    {
+      "id": "7",
+      "code": "EM03201",
+      "name": "Mariola",
+      "coordinates": [
+        -0.498512441169398,
+        38.77123876928835
+      ],
+      "altitude_m": 1260.0,
+      "municipality": "Agres",
+      "region": "el Comtat",
+      "province": "Alacant/Alicante",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/7"
+    },
+    {
+      "id": "64",
+      "code": "EM12301",
+      "name": "El Frontón",
+      "coordinates": [
+        -0.547030774964095,
+        40.07778314500101
+      ],
+      "altitude_m": 969.0,
+      "municipality": "Montanejos",
+      "region": "El Alto Mijares",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/64"
+    },
+    {
+      "id": "17",
+      "code": "EM03204",
+      "name": "Reconco",
+      "coordinates": [
+        -0.719167523251013,
+        38.629798921388236
+      ],
+      "altitude_m": 1200.0,
+      "municipality": "Biar",
+      "region": "l’Alt Vinalopó/El Alto Vinalopó",
+      "province": "Alacant/Alicante",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/17"
+    },
+    {
+      "id": "11",
+      "code": "EM03106",
+      "name": "El Salviar",
+      "coordinates": [
+        -0.540299359139084,
+        38.58269053538737
+      ],
+      "altitude_m": 1092.0,
+      "municipality": "Xixona/Jijona",
+      "region": "l'Alacantí",
+      "province": "Alacant/Alicante",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/11"
+    },
+    {
+      "id": "63",
+      "code": "EM12310",
+      "name": "Tristán",
+      "coordinates": [
+        -0.474144095400319,
+        39.73608635503707
+      ],
+      "altitude_m": 798.0,
+      "municipality": "Segorbe",
+      "region": "El Alto Palancia",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/63"
+    },
+    {
+      "id": "45",
+      "code": "EM12304",
+      "name": "Alto del Pinar",
+      "coordinates": [
+        -0.424504189809968,
+        39.968384340017714
+      ],
+      "altitude_m": 1044.0,
+      "municipality": "Villamalur",
+      "region": "El Alto Mijares",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/45"
+    },
+    {
+      "id": "33",
+      "code": "EM12305",
+      "name": "Peñas de Amador",
+      "coordinates": [
+        -0.730144590801989,
+        39.93421907609748
+      ],
+      "altitude_m": 1137.0,
+      "municipality": "Bejís",
+      "region": "El Alto Palancia",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/33"
+    },
+    {
+      "id": "58",
+      "code": "EM12309",
+      "name": "Pico del Águila",
+      "coordinates": [
+        -0.516840326008602,
+        39.78085303065008
+      ],
+      "altitude_m": 874.0,
+      "municipality": "Gátova",
+      "region": "el Camp de Túria",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/58"
+    },
+    {
+      "id": "52",
+      "code": "EM46502",
+      "name": "Castillico",
+      "coordinates": [
+        -1.192121105688851,
+        39.144865813216846
+      ],
+      "altitude_m": 1070.0,
+      "municipality": "Jarafuel",
+      "region": "El Valle de Cofrentes-Ayora",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/52"
+    },
+    {
+      "id": "50",
+      "code": "EM46401",
+      "name": "Besori",
+      "coordinates": [
+        -0.529239098325029,
+        39.30306886415255
+      ],
+      "altitude_m": 361.0,
+      "municipality": "Llombai",
+      "region": "la Ribera Alta",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/50"
+    },
+    {
+      "id": "27",
+      "code": "EM12202",
+      "name": "Penyagolosa",
+      "coordinates": [
+        -0.34971673275174,
+        40.222776761139386
+      ],
+      "altitude_m": 1815.0,
+      "municipality": "Xodos/Chodos",
+      "region": "l'Alcalatén",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/27"
+    },
+    {
+      "id": "20",
+      "code": "EM12201",
+      "name": "Ametler",
+      "coordinates": [
+        0.283513402446348,
+        40.32415315356978
+      ],
+      "altitude_m": 408.0,
+      "municipality": "Alcalà de Xivert",
+      "region": "el Baix Maestrat",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/20"
+    },
+    {
+      "id": "4",
+      "code": "EM46307",
+      "name": "Sierra Martés",
+      "coordinates": [
+        -0.962372230323713,
+        39.329839540965594
+      ],
+      "altitude_m": 1060.0,
+      "municipality": "Yátova",
+      "region": "La Hoya de Buñol",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/4"
+    },
+    {
+      "id": "16",
+      "code": "EM46601",
+      "name": "Vallada",
+      "coordinates": [
+        -0.670789797507907,
+        38.85901797453616
+      ],
+      "altitude_m": 871.0,
+      "municipality": "Vallada",
+      "region": "la Costera",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/16"
+    },
+    {
+      "id": "35",
+      "code": "EM12104",
+      "name": "Canals",
+      "coordinates": [
+        0.029313204259021,
+        40.66751797723693
+      ],
+      "altitude_m": 1247.0,
+      "municipality": "Castell de Cabres",
+      "region": "el Baix Maestrat",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/35"
+    },
+    {
+      "id": "3",
+      "code": "EM46201",
+      "name": "Alto del Pino",
+      "coordinates": [
+        -0.400329183927789,
+        39.69111572641987
+      ],
+      "altitude_m": 714.0,
+      "municipality": "Serra",
+      "region": "el Camp de Túria",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/3"
+    },
+    {
+      "id": "37",
+      "code": "EM46107",
+      "name": "Valdesierras",
+      "coordinates": [
+        -1.14983343106909,
+        39.77449576681164
+      ],
+      "altitude_m": 970.0,
+      "municipality": "Tuéjar",
+      "region": "La Serranía",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/37"
+    },
+    {
+      "id": "59",
+      "code": "EM12308",
+      "name": "Boqueras",
+      "coordinates": [
+        -0.625571787591188,
+        39.83263265642926
+      ],
+      "altitude_m": 1017.0,
+      "municipality": "Altura",
+      "region": "El Alto Palancia",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/59"
+    },
+    {
+      "id": "51",
+      "code": "EM03205",
+      "name": "Maigmó",
+      "coordinates": [
+        -0.646366935722238,
+        38.5077172060587
+      ],
+      "altitude_m": 1190.0,
+      "municipality": "Castalla",
+      "region": "l'Alcoià",
+      "province": "Alacant/Alicante",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/51"
+    },
+    {
+      "id": "6",
+      "code": "EM03203",
+      "name": "Font Roja",
+      "coordinates": [
+        -0.539652973421446,
+        38.65872211316038
+      ],
+      "altitude_m": 1340.0,
+      "municipality": "Alcoi/Alcoy",
+      "region": "l'Alcoià",
+      "province": "Alacant/Alicante",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/6"
+    },
+    {
+      "id": "42",
+      "code": "EM46603",
+      "name": "Caperucho",
+      "coordinates": [
+        -0.907962850178321,
+        38.80110375799068
+      ],
+      "altitude_m": 926.0,
+      "municipality": "la Font de la Figuera",
+      "region": "la Costera",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/42"
+    },
+    {
+      "id": "10",
+      "code": "EM03105",
+      "name": "Aitana",
+      "coordinates": [
+        -0.298418774421942,
+        38.651260717705185
+      ],
+      "altitude_m": 1307.0,
+      "municipality": "Confrides",
+      "region": "la Marina Baixa",
+      "province": "Alacant/Alicante",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/10"
+    },
+    {
+      "id": "24",
+      "code": "EM46402",
+      "name": "Palmeral",
+      "coordinates": [
+        -0.613405818460066,
+        39.12587118399974
+      ],
+      "altitude_m": 327.0,
+      "municipality": "Alzira",
+      "region": "la Ribera Alta",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/24"
+    },
+    {
+      "id": "38",
+      "code": "EM46503",
+      "name": "Monte Mayor",
+      "coordinates": [
+        -0.792414983104049,
+        39.11780501378142
+      ],
+      "altitude_m": 570.0,
+      "municipality": "Bicorp",
+      "region": "La Canal de Navarrés",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/38"
+    },
+    {
+      "id": "53",
+      "code": null,
+      "name": "RVC (Casa del Barón)",
+      "coordinates": [
+        -0.926405399691083,
+        39.178164241332446
+      ],
+      "altitude_m": 937.0,
+      "municipality": "Cortes de Pallás",
+      "region": "El Valle de Cofrentes-Ayora",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/53"
+    },
+    {
+      "id": "29",
+      "code": "EM46501",
+      "name": "Alto de Alcola",
+      "coordinates": [
+        -1.021455183333243,
+        39.216587221635336
+      ],
+      "altitude_m": 850.0,
+      "municipality": "Cofrentes",
+      "region": "El Valle de Cofrentes-Ayora",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/29"
+    },
+    {
+      "id": "21",
+      "code": "EM03103",
+      "name": "Coll de Rates",
+      "coordinates": [
+        -0.078885903451264,
+        38.72351443222895
+      ],
+      "altitude_m": 933.0,
+      "municipality": "Parcent",
+      "region": "la Marina Alta",
+      "province": "Alacant/Alicante",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/21"
+    },
+    {
+      "id": "56",
+      "code": "EM46306",
+      "name": "Casa del Doctor",
+      "coordinates": [
+        -1.193877765158636,
+        39.37251407684369
+      ],
+      "altitude_m": 682.0,
+      "municipality": "Requena",
+      "region": "La Plana de Utiel-Requena",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/56"
+    },
+    {
+      "id": "39",
+      "code": "EM46105",
+      "name": "Buena Leche",
+      "coordinates": [
+        -1.066623461891326,
+        39.810274866952916
+      ],
+      "altitude_m": 1018.0,
+      "municipality": "Tuéjar",
+      "region": "La Serranía",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/39"
+    },
+    {
+      "id": "40",
+      "code": "EM46305",
+      "name": "La Herrada",
+      "coordinates": [
+        -1.02961222669426,
+        39.43178931575039
+      ],
+      "altitude_m": 902.0,
+      "municipality": "Requena",
+      "region": "La Plana de Utiel-Requena",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/40"
+    },
+    {
+      "id": "48",
+      "code": "EM46304",
+      "name": "Moluengo",
+      "coordinates": [
+        -1.444932175159353,
+        39.48818970032268
+      ],
+      "altitude_m": 1023.0,
+      "municipality": "Villargordo del Cabriel",
+      "region": "La Plana de Utiel-Requena",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/48"
+    },
+    {
+      "id": "8",
+      "code": "EM46102",
+      "name": "La Travina",
+      "coordinates": [
+        -1.158211074471809,
+        39.91375817690805
+      ],
+      "altitude_m": 1052.0,
+      "municipality": "Aras de los Olmos",
+      "region": "La Serranía",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/8"
+    },
+    {
+      "id": "44",
+      "code": "EM03102",
+      "name": "Cocoll",
+      "coordinates": [
+        -0.149104190842309,
+        38.73634868167811
+      ],
+      "altitude_m": 1045.0,
+      "municipality": "Castell de Castells",
+      "region": "la Marina Alta",
+      "province": "Alacant/Alicante",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/44"
+    },
+    {
+      "id": "12",
+      "code": "EM03301",
+      "name": "Reclot",
+      "coordinates": [
+        -0.945531831645963,
+        38.388892013941046
+      ],
+      "altitude_m": 959.0,
+      "municipality": "Monòver/Monóvar",
+      "region": "el Vinalopó Mitjà/El Vinalopó Medio",
+      "province": "Alacant/Alicante",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/12"
+    },
+    {
+      "id": "62",
+      "code": "EM12109",
+      "name": "El Picayo",
+      "coordinates": [
+        -0.241435973907749,
+        40.38907449435061
+      ],
+      "altitude_m": 1300.0,
+      "municipality": "Benassal",
+      "region": "l'Alt Maestrat",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/62"
+    },
+    {
+      "id": "54",
+      "code": null,
+      "name": "Marjal dels Moros",
+      "coordinates": [
+        -0.266355344699561,
+        39.63248208515495
+      ],
+      "altitude_m": 11.0,
+      "municipality": "Sagunt/Sagunto",
+      "region": "el Camp de Morvedre",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/54"
+    },
+    {
+      "id": "41",
+      "code": "EM12204",
+      "name": "Subarra",
+      "coordinates": [
+        0.081730672577342,
+        40.19011637238538
+      ],
+      "altitude_m": 499.0,
+      "municipality": "Benlloc",
+      "region": "la Plana Alta",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/41"
+    },
+    {
+      "id": "13",
+      "code": "EM46101",
+      "name": "El Gavilán",
+      "coordinates": [
+        -1.110601633796112,
+        40.07200898675702
+      ],
+      "altitude_m": 1750.0,
+      "municipality": "Puebla de San Miguel",
+      "region": "El Rincón de Ademuz",
+      "province": "València/Valencia",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/13"
+    },
+    {
+      "id": "32",
+      "code": "EM12101",
+      "name": "Canalisses",
+      "coordinates": [
+        -0.144314695309279,
+        40.7686997211225
+      ],
+      "altitude_m": 924.0,
+      "municipality": "Zorita del Maestrazgo",
+      "region": "els Ports",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/32"
+    },
+    {
+      "id": "23",
+      "code": "EM12307",
+      "name": "Puntal Aljibe",
+      "coordinates": [
+        -0.324657290902649,
+        39.8720760553839
+      ],
+      "altitude_m": 944.0,
+      "municipality": "Eslida",
+      "region": "la Plana Baixa",
+      "province": "Castelló/Castellón",
+      "station_url": "https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/23"
+    }
+  ],
+  "stations": {
+    "22": {
+      "temperatura_c": null,
+      "temperatura_min_c": null,
+      "temperatura_max_c": null,
+      "humedad_pct": null,
+      "precipitacion_dia_mm": null,
+      "viento_kmh": null,
+      "direccion_viento_deg": null,
+      "racha_max_kmh": null,
+      "presion_hpa": null,
+      "dpv_kpa": null,
+      "measured_at_utc": null,
+      "observed_at_raw": null,
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "no_data"
+    },
+    "55": {
+      "temperatura_c": null,
+      "temperatura_min_c": null,
+      "temperatura_max_c": null,
+      "humedad_pct": null,
+      "precipitacion_dia_mm": null,
+      "viento_kmh": null,
+      "direccion_viento_deg": null,
+      "racha_max_kmh": null,
+      "presion_hpa": null,
+      "dpv_kpa": null,
+      "measured_at_utc": null,
+      "observed_at_raw": null,
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "no_data"
+    },
+    "26": {
+      "temperatura_c": null,
+      "temperatura_min_c": null,
+      "temperatura_max_c": null,
+      "humedad_pct": null,
+      "precipitacion_dia_mm": null,
+      "viento_kmh": null,
+      "direccion_viento_deg": null,
+      "racha_max_kmh": null,
+      "presion_hpa": null,
+      "dpv_kpa": null,
+      "measured_at_utc": null,
+      "observed_at_raw": null,
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "no_data"
+    },
+    "60": {
+      "temperatura_c": null,
+      "temperatura_min_c": null,
+      "temperatura_max_c": null,
+      "humedad_pct": null,
+      "precipitacion_dia_mm": null,
+      "viento_kmh": null,
+      "direccion_viento_deg": null,
+      "racha_max_kmh": null,
+      "presion_hpa": null,
+      "dpv_kpa": null,
+      "measured_at_utc": null,
+      "observed_at_raw": null,
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "no_data"
+    },
+    "5": {
+      "temperatura_c": 0.0,
+      "temperatura_min_c": -0.685,
+      "temperatura_max_c": 0.68,
+      "humedad_pct": 89.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 69.730003356934,
+      "direccion_viento_deg": 321.0,
+      "racha_max_kmh": 137.9,
+      "presion_hpa": 857.0,
+      "dpv_kpa": 0.067,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "47": {
+      "temperatura_c": 4.9580001831055,
+      "temperatura_min_c": 2.1,
+      "temperatura_max_c": 4.958,
+      "humedad_pct": 60.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 66.709999084473,
+      "direccion_viento_deg": 308.0,
+      "racha_max_kmh": 123.5,
+      "presion_hpa": 899.0,
+      "dpv_kpa": 0.348,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "28": {
+      "temperatura_c": 4.9000000953674,
+      "temperatura_min_c": 3.2,
+      "temperatura_max_c": 5.0,
+      "humedad_pct": 54.0,
+      "precipitacion_dia_mm": 0.50000000745058,
+      "viento_kmh": 63.0,
+      "direccion_viento_deg": 305.0,
+      "racha_max_kmh": 130.0,
+      "presion_hpa": 888.0,
+      "dpv_kpa": 0.398,
+      "measured_at_utc": "2026-12-21T10:30:00+00:00",
+      "observed_at_raw": "2026-12-21 11:30:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "46": {
+      "temperatura_c": 3.5999999046326,
+      "temperatura_min_c": 1.303,
+      "temperatura_max_c": 3.6,
+      "humedad_pct": 63.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 62.840000152588,
+      "direccion_viento_deg": 337.0,
+      "racha_max_kmh": 117.7,
+      "presion_hpa": 876.0,
+      "dpv_kpa": 0.293,
+      "measured_at_utc": "2026-12-21T10:30:00+00:00",
+      "observed_at_raw": "2026-12-21 11:30:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "18": {
+      "temperatura_c": 1.3420000076294,
+      "temperatura_min_c": -0.262,
+      "temperatura_max_c": 2.64,
+      "humedad_pct": 83.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 58.599998474121,
+      "direccion_viento_deg": 306.0,
+      "racha_max_kmh": 108.0,
+      "presion_hpa": 888.0,
+      "dpv_kpa": 0.114,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "15": {
+      "temperatura_c": 4.5999999046326,
+      "temperatura_min_c": 3.108,
+      "temperatura_max_c": 4.6,
+      "humedad_pct": 59.0,
+      "precipitacion_dia_mm": 0.6000000089407,
+      "viento_kmh": 56.979999542236,
+      "direccion_viento_deg": 337.0,
+      "racha_max_kmh": 114.8,
+      "presion_hpa": 881.0,
+      "dpv_kpa": 0.348,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "19": {
+      "temperatura_c": 4.9400000572205,
+      "temperatura_min_c": 3.68,
+      "temperatura_max_c": 4.96,
+      "humedad_pct": 56.0,
+      "precipitacion_dia_mm": 0.10000000149012,
+      "viento_kmh": 56.180000305176,
+      "direccion_viento_deg": 341.0,
+      "racha_max_kmh": 102.6,
+      "presion_hpa": 889.0,
+      "dpv_kpa": 0.382,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "36": {
+      "temperatura_c": 7.0269999504089,
+      "temperatura_min_c": 6.4,
+      "temperatura_max_c": 7.74,
+      "humedad_pct": 59.0,
+      "precipitacion_dia_mm": 0.10000000149012,
+      "viento_kmh": 55.75,
+      "direccion_viento_deg": 330.0,
+      "racha_max_kmh": 119.2,
+      "presion_hpa": 932.0,
+      "dpv_kpa": 0.412,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "25": {
+      "temperatura_c": 3.460000038147,
+      "temperatura_min_c": 1.447,
+      "temperatura_max_c": 3.46,
+      "humedad_pct": 67.0,
+      "precipitacion_dia_mm": 0.10000000149012,
+      "viento_kmh": 54.819999694824,
+      "direccion_viento_deg": 316.0,
+      "racha_max_kmh": 100.8,
+      "presion_hpa": 886.0,
+      "dpv_kpa": 0.258,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "43": {
+      "temperatura_c": 0.36300000548363,
+      "temperatura_min_c": 0.363,
+      "temperatura_max_c": 1.7,
+      "humedad_pct": 99.0,
+      "precipitacion_dia_mm": 0.40000000596046,
+      "viento_kmh": 53.029998779297,
+      "direccion_viento_deg": 325.0,
+      "racha_max_kmh": 107.6,
+      "presion_hpa": 870.0,
+      "dpv_kpa": 0.006,
+      "measured_at_utc": "2026-12-21T02:35:00+00:00",
+      "observed_at_raw": "2026-12-21 03:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "stale"
+    },
+    "34": {
+      "temperatura_c": 2.6270000934601,
+      "temperatura_min_c": 0.413,
+      "temperatura_max_c": 2.627,
+      "humedad_pct": 79.0,
+      "precipitacion_dia_mm": 0.30000000447035,
+      "viento_kmh": 50.209999084473,
+      "direccion_viento_deg": 333.0,
+      "racha_max_kmh": 103.3,
+      "presion_hpa": 875.0,
+      "dpv_kpa": 0.155,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "1": {
+      "temperatura_c": 6.5999999046326,
+      "temperatura_min_c": 6.0,
+      "temperatura_max_c": 7.6,
+      "humedad_pct": 59.0,
+      "precipitacion_dia_mm": 0.29999999329448,
+      "viento_kmh": 47.900001525879,
+      "direccion_viento_deg": 295.0,
+      "racha_max_kmh": null,
+      "presion_hpa": 924.40002441406,
+      "dpv_kpa": 0.4,
+      "measured_at_utc": "2026-12-21T10:42:00+00:00",
+      "observed_at_raw": "2026-12-21 11:42:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "14": {
+      "temperatura_c": 2.2000000476837,
+      "temperatura_min_c": -0.5,
+      "temperatura_max_c": 2.2,
+      "humedad_pct": 71.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 46.799999237061,
+      "direccion_viento_deg": 317.0,
+      "racha_max_kmh": 87.1,
+      "presion_hpa": 869.0,
+      "dpv_kpa": 0.208,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "49": {
+      "temperatura_c": 6.643000125885,
+      "temperatura_min_c": 6.643,
+      "temperatura_max_c": 13.88,
+      "humedad_pct": 85.0,
+      "precipitacion_dia_mm": 19.500000424683,
+      "viento_kmh": 46.759998321533,
+      "direccion_viento_deg": 264.0,
+      "racha_max_kmh": 130.3,
+      "presion_hpa": 897.0,
+      "dpv_kpa": 0.147,
+      "measured_at_utc": "2026-12-19T21:10:00+00:00",
+      "observed_at_raw": "2026-12-19 22:10:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "stale"
+    },
+    "30": {
+      "temperatura_c": 8.1000003814697,
+      "temperatura_min_c": 6.28,
+      "temperatura_max_c": 8.1,
+      "humedad_pct": 56.0,
+      "precipitacion_dia_mm": 4.0000000596046,
+      "viento_kmh": 45.409999847412,
+      "direccion_viento_deg": 220.0,
+      "racha_max_kmh": 124.9,
+      "presion_hpa": 939.0,
+      "dpv_kpa": 0.475,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "9": {
+      "temperatura_c": 1.8150000572205,
+      "temperatura_min_c": -0.135,
+      "temperatura_max_c": 1.815,
+      "humedad_pct": 82.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 44.439998626709,
+      "direccion_viento_deg": 318.0,
+      "racha_max_kmh": 106.9,
+      "presion_hpa": 870.0,
+      "dpv_kpa": 0.125,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "31": {
+      "temperatura_c": 10.10000038147,
+      "temperatura_min_c": 9.16,
+      "temperatura_max_c": 10.1,
+      "humedad_pct": 88.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 44.229999542236,
+      "direccion_viento_deg": 263.0,
+      "racha_max_kmh": 108.0,
+      "presion_hpa": 861.0,
+      "dpv_kpa": 0.148,
+      "measured_at_utc": "2026-11-12T10:00:00+00:00",
+      "observed_at_raw": "2026-11-12 11:00:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "stale"
+    },
+    "2": {
+      "temperatura_c": 6.1300001144409,
+      "temperatura_min_c": 5.06,
+      "temperatura_max_c": 6.993,
+      "humedad_pct": 60.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 42.610000610352,
+      "direccion_viento_deg": 249.0,
+      "racha_max_kmh": 108.0,
+      "presion_hpa": 921.0,
+      "dpv_kpa": 0.377,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "57": {
+      "temperatura_c": 2.1670000553131,
+      "temperatura_min_c": 0.933,
+      "temperatura_max_c": 3.093,
+      "humedad_pct": 71.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 41.790000915527,
+      "direccion_viento_deg": 322.0,
+      "racha_max_kmh": 92.5,
+      "presion_hpa": 875.0,
+      "dpv_kpa": 0.207,
+      "measured_at_utc": "2026-12-21T10:30:00+00:00",
+      "observed_at_raw": "2026-12-21 11:30:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "61": {
+      "temperatura_c": 2.7929999828339,
+      "temperatura_min_c": 1.06,
+      "temperatura_max_c": 2.793,
+      "humedad_pct": 73.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 40.180000305176,
+      "direccion_viento_deg": 287.0,
+      "racha_max_kmh": 82.1,
+      "presion_hpa": 874.0,
+      "dpv_kpa": 0.202,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "7": {
+      "temperatura_c": 2.6619999408722,
+      "temperatura_min_c": 0.9,
+      "temperatura_max_c": 2.742,
+      "humedad_pct": 68.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 39.709999084473,
+      "direccion_viento_deg": 293.0,
+      "racha_max_kmh": 134.6,
+      "presion_hpa": 875.0,
+      "dpv_kpa": 0.237,
+      "measured_at_utc": "2026-12-21T10:30:00+00:00",
+      "observed_at_raw": "2026-12-21 11:30:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "64": {
+      "temperatura_c": 4.3200001716614,
+      "temperatura_min_c": 3.72,
+      "temperatura_max_c": 5.04,
+      "humedad_pct": 69.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 37.459999084473,
+      "direccion_viento_deg": 347.0,
+      "racha_max_kmh": 108.4,
+      "presion_hpa": 906.0,
+      "dpv_kpa": 0.258,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "17": {
+      "temperatura_c": 2.1749999523163,
+      "temperatura_min_c": 0.4,
+      "temperatura_max_c": 2.845,
+      "humedad_pct": 75.0,
+      "precipitacion_dia_mm": 1.4699999745935,
+      "viento_kmh": 37.029998779297,
+      "direccion_viento_deg": 300.0,
+      "racha_max_kmh": 106.2,
+      "presion_hpa": 882.0,
+      "dpv_kpa": 0.179,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "11": {
+      "temperatura_c": 3.2070000171661,
+      "temperatura_min_c": 1.777,
+      "temperatura_max_c": 4.022,
+      "humedad_pct": 71.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 36.5,
+      "direccion_viento_deg": 317.0,
+      "racha_max_kmh": 84.6,
+      "presion_hpa": 894.0,
+      "dpv_kpa": 0.223,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "63": {
+      "temperatura_c": 7.4800000190735,
+      "temperatura_min_c": 6.74,
+      "temperatura_max_c": 7.84,
+      "humedad_pct": 0.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 35.869998931885,
+      "direccion_viento_deg": 334.0,
+      "racha_max_kmh": 96.1,
+      "presion_hpa": 925.0,
+      "dpv_kpa": 1.035,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "45": {
+      "temperatura_c": 3.6349999904633,
+      "temperatura_min_c": 2.9,
+      "temperatura_max_c": 4.165,
+      "humedad_pct": 71.0,
+      "precipitacion_dia_mm": 2.8000000417233,
+      "viento_kmh": 35.090000152588,
+      "direccion_viento_deg": 0.0,
+      "racha_max_kmh": 97.6,
+      "presion_hpa": 896.0,
+      "dpv_kpa": 0.23,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "33": {
+      "temperatura_c": 4.4000000953674,
+      "temperatura_min_c": 3.538,
+      "temperatura_max_c": 4.4,
+      "humedad_pct": 60.0,
+      "precipitacion_dia_mm": 25.30000063777,
+      "viento_kmh": 34.430000305176,
+      "direccion_viento_deg": 12.0,
+      "racha_max_kmh": 132.5,
+      "presion_hpa": 884.0,
+      "dpv_kpa": 0.335,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "58": {
+      "temperatura_c": 6.4000000953674,
+      "temperatura_min_c": 5.687,
+      "temperatura_max_c": 6.967,
+      "humedad_pct": 55.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 34.130001068115,
+      "direccion_viento_deg": 320.0,
+      "racha_max_kmh": 135.7,
+      "presion_hpa": 915.0,
+      "dpv_kpa": 0.433,
+      "measured_at_utc": "2026-12-21T10:30:00+00:00",
+      "observed_at_raw": "2026-12-21 11:30:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "52": {
+      "temperatura_c": -0.19300000369549,
+      "temperatura_min_c": -0.993,
+      "temperatura_max_c": 2.593,
+      "humedad_pct": 100.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 33.369998931885,
+      "direccion_viento_deg": 286.0,
+      "racha_max_kmh": 89.6,
+      "presion_hpa": 897.0,
+      "dpv_kpa": 0.0,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "50": {
+      "temperatura_c": 10.260000228882,
+      "temperatura_min_c": 8.0,
+      "temperatura_max_c": 10.66,
+      "humedad_pct": 49.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 32.959999084473,
+      "direccion_viento_deg": 295.0,
+      "racha_max_kmh": 83.9,
+      "presion_hpa": 974.0,
+      "dpv_kpa": 0.637,
+      "measured_at_utc": "2026-12-21T10:30:00+00:00",
+      "observed_at_raw": "2026-12-21 11:30:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "27": {
+      "temperatura_c": -1.5169999599457,
+      "temperatura_min_c": -2.7,
+      "temperatura_max_c": -1.517,
+      "humedad_pct": 84.0,
+      "precipitacion_dia_mm": 22.800000548363,
+      "viento_kmh": 32.75,
+      "direccion_viento_deg": 305.0,
+      "racha_max_kmh": 118.8,
+      "presion_hpa": 814.0,
+      "dpv_kpa": 0.087,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "20": {
+      "temperatura_c": 10.329999923706,
+      "temperatura_min_c": 8.5,
+      "temperatura_max_c": 10.33,
+      "humedad_pct": 51.0,
+      "precipitacion_dia_mm": 0.20000000298023,
+      "viento_kmh": 32.689998626709,
+      "direccion_viento_deg": 327.0,
+      "racha_max_kmh": 91.8,
+      "presion_hpa": 966.0,
+      "dpv_kpa": 0.615,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "4": {
+      "temperatura_c": 0.81999999284744,
+      "temperatura_min_c": 0.7,
+      "temperatura_max_c": 3.215,
+      "humedad_pct": 89.0,
+      "precipitacion_dia_mm": 0.10000000149012,
+      "viento_kmh": 32.659999847412,
+      "direccion_viento_deg": 279.0,
+      "racha_max_kmh": 75.6,
+      "presion_hpa": 896.0,
+      "dpv_kpa": 0.071,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "16": {
+      "temperatura_c": 5.5830001831055,
+      "temperatura_min_c": 3.312,
+      "temperatura_max_c": 6.073,
+      "humedad_pct": 61.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 32.599998474121,
+      "direccion_viento_deg": 280.0,
+      "racha_max_kmh": 89.6,
+      "presion_hpa": 915.0,
+      "dpv_kpa": 0.354,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "35": {
+      "temperatura_c": 1.9680000543594,
+      "temperatura_min_c": 0.1,
+      "temperatura_max_c": 1.968,
+      "humedad_pct": 83.0,
+      "precipitacion_dia_mm": 0.70000001043081,
+      "viento_kmh": 30.489999771118,
+      "direccion_viento_deg": 265.0,
+      "racha_max_kmh": 109.4,
+      "presion_hpa": 875.0,
+      "dpv_kpa": 0.12,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "3": {
+      "temperatura_c": 8.1099996566772,
+      "temperatura_min_c": 5.282,
+      "temperatura_max_c": 8.29,
+      "humedad_pct": 52.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 30.379999160767,
+      "direccion_viento_deg": 339.0,
+      "racha_max_kmh": 92.9,
+      "presion_hpa": 933.0,
+      "dpv_kpa": 0.519,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "37": {
+      "temperatura_c": 4.7930002212524,
+      "temperatura_min_c": 2.313,
+      "temperatura_max_c": 5.0,
+      "humedad_pct": 64.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 29.440000534058,
+      "direccion_viento_deg": 306.0,
+      "racha_max_kmh": 73.8,
+      "presion_hpa": 907.0,
+      "dpv_kpa": 0.31,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "59": {
+      "temperatura_c": 8.6400003433228,
+      "temperatura_min_c": 7.475,
+      "temperatura_max_c": 8.64,
+      "humedad_pct": 55.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 27.629999160767,
+      "direccion_viento_deg": 312.0,
+      "racha_max_kmh": 65.16,
+      "presion_hpa": 910.0,
+      "dpv_kpa": 0.504,
+      "measured_at_utc": "2026-12-14T09:10:00+00:00",
+      "observed_at_raw": "2026-12-14 10:10:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "stale"
+    },
+    "51": {
+      "temperatura_c": 2.9000000953674,
+      "temperatura_min_c": 2.248,
+      "temperatura_max_c": 3.6,
+      "humedad_pct": 68.0,
+      "precipitacion_dia_mm": 0.30000000447035,
+      "viento_kmh": 26.770000457764,
+      "direccion_viento_deg": 22.0,
+      "racha_max_kmh": 109.1,
+      "presion_hpa": 883.0,
+      "dpv_kpa": 0.241,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "6": {
+      "temperatura_c": 1.8500000238419,
+      "temperatura_min_c": 0.262,
+      "temperatura_max_c": 2.208,
+      "humedad_pct": 92.0,
+      "precipitacion_dia_mm": 6.000000089407,
+      "viento_kmh": 23.329999923706,
+      "direccion_viento_deg": 308.0,
+      "racha_max_kmh": 110.2,
+      "presion_hpa": 860.0,
+      "dpv_kpa": 0.056,
+      "measured_at_utc": "2026-12-20T10:35:00+00:00",
+      "observed_at_raw": "2026-12-20 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "stale"
+    },
+    "42": {
+      "temperatura_c": 2.9000000953674,
+      "temperatura_min_c": 2.175,
+      "temperatura_max_c": 5.277,
+      "humedad_pct": 78.0,
+      "precipitacion_dia_mm": 0.20000000298023,
+      "viento_kmh": 23.25,
+      "direccion_viento_deg": 288.0,
+      "racha_max_kmh": 103.7,
+      "presion_hpa": 912.0,
+      "dpv_kpa": 0.166,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "10": {
+      "temperatura_c": 3.5380001068115,
+      "temperatura_min_c": 1.687,
+      "temperatura_max_c": 7.925,
+      "humedad_pct": 61.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 22.579999923706,
+      "direccion_viento_deg": 330.0,
+      "racha_max_kmh": 79.92,
+      "presion_hpa": 871.0,
+      "dpv_kpa": 0.307,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "24": {
+      "temperatura_c": 10.420000076294,
+      "temperatura_min_c": 8.58,
+      "temperatura_max_c": 11.04,
+      "humedad_pct": 50.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 21.620000839233,
+      "direccion_viento_deg": 303.0,
+      "racha_max_kmh": 74.52,
+      "presion_hpa": 979.0,
+      "dpv_kpa": 0.631,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "38": {
+      "temperatura_c": 9.0299997329712,
+      "temperatura_min_c": 8.07,
+      "temperatura_max_c": 11.47,
+      "humedad_pct": 69.0,
+      "precipitacion_dia_mm": 1.2000000178814,
+      "viento_kmh": 21.430000305176,
+      "direccion_viento_deg": 284.0,
+      "racha_max_kmh": 100.8,
+      "presion_hpa": 949.0,
+      "dpv_kpa": 0.357,
+      "measured_at_utc": "2026-11-25T10:30:00+00:00",
+      "observed_at_raw": "2026-11-25 11:30:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "stale"
+    },
+    "53": {
+      "temperatura_c": 2.5,
+      "temperatura_min_c": 2.1,
+      "temperatura_max_c": 2.79,
+      "humedad_pct": 80.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 20.879999160767,
+      "direccion_viento_deg": 288.0,
+      "racha_max_kmh": 57.24,
+      "presion_hpa": 912.0,
+      "dpv_kpa": 0.146,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "29": {
+      "temperatura_c": 1.8999999761581,
+      "temperatura_min_c": 1.858,
+      "temperatura_max_c": 1.9,
+      "humedad_pct": 85.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 20.680000305176,
+      "direccion_viento_deg": 5.0,
+      "racha_max_kmh": 36.36,
+      "presion_hpa": 921.0,
+      "dpv_kpa": 0.105,
+      "measured_at_utc": "2026-12-21T07:05:00+00:00",
+      "observed_at_raw": "2026-12-21 08:05:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "stale"
+    },
+    "21": {
+      "temperatura_c": 7.1820001602173,
+      "temperatura_min_c": 5.298,
+      "temperatura_max_c": 7.182,
+      "humedad_pct": 51.0,
+      "precipitacion_dia_mm": 3.5000000521541,
+      "viento_kmh": 20.020000457764,
+      "direccion_viento_deg": 268.0,
+      "racha_max_kmh": 129.2,
+      "presion_hpa": 910.0,
+      "dpv_kpa": 0.497,
+      "measured_at_utc": "2026-12-21T10:20:00+00:00",
+      "observed_at_raw": "2026-12-21 11:20:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "56": {
+      "temperatura_c": 3.5999999046326,
+      "temperatura_min_c": 2.4,
+      "temperatura_max_c": 6.16,
+      "humedad_pct": 79.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 20.0,
+      "direccion_viento_deg": 325.0,
+      "racha_max_kmh": 66.24,
+      "presion_hpa": 939.0,
+      "dpv_kpa": 0.166,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "39": {
+      "temperatura_c": 4.0570001602173,
+      "temperatura_min_c": 2.487,
+      "temperatura_max_c": 4.743,
+      "humedad_pct": 67.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 19.659999847412,
+      "direccion_viento_deg": 281.0,
+      "racha_max_kmh": 67.68,
+      "presion_hpa": 901.0,
+      "dpv_kpa": 0.269,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "40": {
+      "temperatura_c": 3.5,
+      "temperatura_min_c": 1.518,
+      "temperatura_max_c": 4.4,
+      "humedad_pct": 77.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 19.520000457764,
+      "direccion_viento_deg": 287.0,
+      "racha_max_kmh": 57.24,
+      "presion_hpa": 915.0,
+      "dpv_kpa": 0.181,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "48": {
+      "temperatura_c": 2.9820001125336,
+      "temperatura_min_c": 0.037,
+      "temperatura_max_c": 2.982,
+      "humedad_pct": 77.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 18.639999389648,
+      "direccion_viento_deg": 297.0,
+      "racha_max_kmh": 60.48,
+      "presion_hpa": 901.0,
+      "dpv_kpa": 0.174,
+      "measured_at_utc": "2026-12-21T10:25:00+00:00",
+      "observed_at_raw": "2026-12-21 11:25:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "8": {
+      "temperatura_c": 3.9000000953674,
+      "temperatura_min_c": 2.6,
+      "temperatura_max_c": 7.87,
+      "humedad_pct": 65.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 18.389999389648,
+      "direccion_viento_deg": 322.0,
+      "racha_max_kmh": 53.28,
+      "presion_hpa": 894.0,
+      "dpv_kpa": 0.283,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "44": {
+      "temperatura_c": 5.75,
+      "temperatura_min_c": 3.9,
+      "temperatura_max_c": 5.75,
+      "humedad_pct": 56.0,
+      "precipitacion_dia_mm": 7.2000001072884,
+      "viento_kmh": 16.829999923706,
+      "direccion_viento_deg": 291.0,
+      "racha_max_kmh": 121.3,
+      "presion_hpa": 899.0,
+      "dpv_kpa": 0.404,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "12": {
+      "temperatura_c": 4.0,
+      "temperatura_min_c": 3.617,
+      "temperatura_max_c": 6.0,
+      "humedad_pct": 69.0,
+      "precipitacion_dia_mm": 4.6000000685453,
+      "viento_kmh": 15.979999542236,
+      "direccion_viento_deg": 351.0,
+      "racha_max_kmh": 95.0,
+      "presion_hpa": 909.0,
+      "dpv_kpa": 0.252,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "62": {
+      "temperatura_c": 2.5729999542236,
+      "temperatura_min_c": 1.2,
+      "temperatura_max_c": 2.573,
+      "humedad_pct": 69.0,
+      "precipitacion_dia_mm": 7.3000001087785,
+      "viento_kmh": 15.720000267029,
+      "direccion_viento_deg": 338.0,
+      "racha_max_kmh": 98.6,
+      "presion_hpa": 870.0,
+      "dpv_kpa": 0.228,
+      "measured_at_utc": "2026-12-21T10:30:00+00:00",
+      "observed_at_raw": "2026-12-21 11:30:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "54": {
+      "temperatura_c": 13.079999923706,
+      "temperatura_min_c": 9.91,
+      "temperatura_max_c": 14.59,
+      "humedad_pct": 45.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 14.310000419617,
+      "direccion_viento_deg": 265.0,
+      "racha_max_kmh": 54.36,
+      "presion_hpa": 1017.0,
+      "dpv_kpa": 0.828,
+      "measured_at_utc": "2026-12-21T10:15:00+00:00",
+      "observed_at_raw": "2026-12-21 11:15:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "41": {
+      "temperatura_c": 10.5,
+      "temperatura_min_c": 9.21,
+      "temperatura_max_c": 10.58,
+      "humedad_pct": 47.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 14.229999542236,
+      "direccion_viento_deg": 259.0,
+      "racha_max_kmh": 122.8,
+      "presion_hpa": 957.0,
+      "dpv_kpa": 0.673,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "13": {
+      "temperatura_c": -1.4900000095367,
+      "temperatura_min_c": -2.8,
+      "temperatura_max_c": -1.2,
+      "humedad_pct": 88.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 13.64999961853,
+      "direccion_viento_deg": 348.0,
+      "racha_max_kmh": 73.08,
+      "presion_hpa": 824.0,
+      "dpv_kpa": 0.066,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    },
+    "32": {
+      "temperatura_c": 8.3500003814697,
+      "temperatura_min_c": 0.155,
+      "temperatura_max_c": 8.35,
+      "humedad_pct": 54.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 9.3599996566772,
+      "direccion_viento_deg": 323.0,
+      "racha_max_kmh": 23.4,
+      "presion_hpa": 918.0,
+      "dpv_kpa": 0.505,
+      "measured_at_utc": "2026-12-10T11:50:00+00:00",
+      "observed_at_raw": "2026-12-10 12:50:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "stale"
+    },
+    "23": {
+      "temperatura_c": 6.5999999046326,
+      "temperatura_min_c": 4.322,
+      "temperatura_max_c": 6.642,
+      "humedad_pct": 54.0,
+      "precipitacion_dia_mm": 0.0,
+      "viento_kmh": 0.0,
+      "direccion_viento_deg": 0.0,
+      "racha_max_kmh": 0.0,
+      "presion_hpa": 907.0,
+      "dpv_kpa": 0.448,
+      "measured_at_utc": "2026-12-21T10:35:00+00:00",
+      "observed_at_raw": "2026-12-21 11:35:00+01",
+      "synchronized_at_utc": "2026-12-21T10:40:00.323210+00:00",
+      "quality": "recent"
+    }
+  }
+}
