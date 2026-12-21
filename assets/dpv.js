@@ -130,6 +130,7 @@
     })
    }).addTo(map);
    renderLegend(snapshot,features.length);
+   document.dispatchEvent(new CustomEvent('metvlc:publication',{detail:{type:'avamet',capturedAt:snapshot.captured_at}}));
    tell('DPV: '+features.length+' estaciones con temperatura y humedad · captura '+captured(snapshot)+
     (stale(snapshot)?' · ATENCIÓN: datos antiguos':'')+'. Pulsa una estación para consultar el valor.');
   }catch(error){
