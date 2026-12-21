@@ -58,3 +58,9 @@ con `inputs.source_urls` apuntando al KMZ oficial `https://prevencionincendiosgv
 5. En `/rayos/`, pulsar «Actualizar datos de rayos» y verificar HTTP 202. Esperar la ejecución manual SIGIF. Si no hay impactos, la tarea finaliza sin error, sin borrar datos antiguos. La aceptación de la solicitud no equivale a datos actualizados.
 
 **Atención**: El JS de este repositorio es una función de referencia, no sustituye al código completo del Worker. Si Cloudflare aloja una versión diferente, realizar una modificación equivalente, evitando duplicar funciones o reemplazar el Worker completo. La ruta debe tener límites de uso. No se programa ninguna actualización periódica.
+
+## SIGIF/MetPif: ruta única de actualización meteorológica
+
+`POST /api/update/metpif` → `visor-vegetacion/.github/workflows/actualizar-metpif-manual.yml`, rama `main`. Todos los visores con estaciones SIGIF usan esta ruta y el JSON compartido del repositorio de vegetación. No crear un despacho por visor ni otro capturador WFS. La descarga de rayos es independiente.
+
+La plantilla del repositorio incluye esta operación como referencia; no sustituir el código del Worker desplegado por la plantilla completa, ya que el Worker puede contener otras rutas añadidas posteriormente. Si hace falta mantenerlo, integrar únicamente la entrada MetPif en su tabla de operaciones y conservar las restantes rutas, credenciales y límites existentes.

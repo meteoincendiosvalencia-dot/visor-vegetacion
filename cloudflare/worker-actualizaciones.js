@@ -25,6 +25,8 @@ async function handleMetVlcPublicUpdate(request,env){
   if(request.method!=='POST')return respond(405,{ok:false,message:'Solo POST manual'});
   const operations={
     '/api/update/avamet':{name:'avamet',repo:'visor-vegetacion',file:'actualizar-avamet-manual.yml'},
+    // Captación meteorológica única, compartida por todos los visores.
+    '/api/update/metpif':{name:'metpif',repo:'visor-vegetacion',file:'actualizar-metpif-manual.yml'},
     '/api/update/viirs':{name:'viirs',repo:'visor-hotspots-viirs-incendios',file:'actualizar-hotspots.yml'},
     // SIGIF 24h: endpoint verificado desde GitHub Actions. No se publica
     // una captura vacía salvo confirmación explícita desde Actions.

@@ -179,3 +179,23 @@ python tools/actualizacion_mensual.py --mostrar-mes --fecha 2026-12-22
 # -> 2026-11
 pytest -q tests/test_pipeline.py
 ```
+
+## Captación meteorológica SIGIF compartida
+
+El único workflow de captación de estaciones SIGIF/MetPif es [actualizar-metpif-manual.yml](https://github.com/meteoincendiosvalencia-dot/visor-vegetacion/actions/workflows/actualizar-metpif-manual.yml), del repositorio `visor-vegetacion`. Hace una consulta puntual al WFS del ICV (`0508_METPIF`), valida la respuesta y publica `assets/metpif/observaciones.json`. El script evita nuevas descargas si la captura anterior tiene menos de 15 minutos. No hay cron SIGIF.
+
+Vegetación (incluido DPV), puntos calientes e hidrología leen la misma [captura JSON](https://raw.githubusercontent.com/meteoincendiosvalencia-dot/visor-vegetacion/main/assets/metpif/observaciones.json). Sus botones de actualización apuntan a la misma ruta del Worker, `POST /api/update/metpif`, que debe despachar exclusivamente ese workflow. «Cargar última captura» relee el JSON, no consulta el WFS. Los rayos SIGIF constituyen otro producto (KMZ/KML) y mantienen su workflow independiente.
+
+No trasladar la captura ni crear otro workflow WFS para nuevos visores: reutilizar el JSON y la misma ruta de actualización. La configuración desplegada del Worker no se modifica al editar estas instrucciones.
+
+
+## Workflows de diagnóstico archivados (21/12/2026)
+
+Los siguientes YAML se conservan en [`.github/workflow-archive/`](.github/workflow-archive/) fuera de la ruta que activa GitHub Actions:
+
+- `diagnostico-metpif-manual.yml`
+- `generar-ndmi-prueba.yml`
+
+Son pruebas iniciales ya sustituidas por captaciones validadas. No se eliminan sus scripts ni sus datos. Para recuperar un diagnóstico, revisar su contenido y mover el YAML a `.github/workflows/` mediante un commit. La restauración no implica activar actualizaciones periódicas.
+
+Se mantienen `verificar-earth-engine.yml` y `verificar-google-cloud.yml` para resolver problemas de permisos/autenticación sin recalcular los índices.
