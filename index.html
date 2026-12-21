@@ -39,6 +39,7 @@
 <aside class="panel" id="selection">
 <h2>Mapas y capas</h2>
 <div id="layers">
+<div class="row"><input checked type="radio" name="theme" id="none"><label for="none">Sin capa temática</label></div>
 <div class="row disabled"><input disabled type="radio" name="theme" id="ndmi"><label for="ndmi">NDMI<small>Humedad · Sentinel-2</small></label></div>
 <div class="row disabled"><input disabled type="radio" name="theme" id="ndvi"><label for="ndvi">NDVI<small>Vigor · Sentinel-2</small></label></div>
 <div class="row"><input type="radio" name="theme" id="dpv"><label for="dpv">DPV · Déficit de presión de vapor<small>SIGIF / AVAMET · T y HR</small></label></div>
@@ -60,7 +61,7 @@
 <div class="row disabled"><input disabled type="radio" name="theme" id="spei6"><label for="spei6">SPEI · 6 meses<small>Sequía · Copernicus</small></label></div>
 <div class="row disabled"><input disabled type="radio" name="theme" id="spei12"><label for="spei12">SPEI · 12 meses<small>Sequía · Copernicus</small></label></div>
 <div class="row disabled"><input disabled type="radio" name="theme" id="cbh"><label for="cbh">CBH · Altura base de copa<small>Cartografía · ICV</small></label></div>
-<div class="row"><input checked type="radio" name="theme" id="scott"><label for="scott">Combustibles · Scott-Burgan (2021)<small>Modelos · ICV</small></label></div>
+<div class="row"><input type="radio" name="theme" id="scott"><label for="scott">Combustibles · Scott-Burgan (2021)<small>Modelos · ICV</small></label></div>
 <div class="row"><input type="checkbox" id="metpif"><label for="metpif">SIGIF · Estaciones CV<small>Meteorología observada</small></label></div>
 <div class="avamet-controls" id="metpif-controls">
 <label for="metpif-variable">Variable</label>
@@ -87,10 +88,10 @@
 <p><a href="assets/provincia_valencia.geojson" download>Límite provincial de Valencia GeoJSON</a></p>
 <p><a href="assets/comunitat_valenciana.geojson" download>Límite de la Comunitat Valenciana (SPI/SPEI) GeoJSON</a></p>
 <p><a href="assets/scott/manifest.json" download>Metadatos Scott-Burgan</a></p></details>
-<p class="status" id="status" role="status">Comprobando capa de combustible…</p>
+<p class="status" id="status" role="status">Sin capa temática activa.</p>
 <p id="coords" class="coordinates-inline">Pulsa sobre el mapa para consultar coordenadas.</p>
 </aside>
-<section class="legend-box" id="legend-box"><details id="legend"><summary>Leyenda</summary><div id="legend-content" class="legend-body"></div></details></section>
+<section class="legend-box" id="legend-box" hidden><details id="legend"><summary>Leyenda</summary><div id="legend-content" class="legend-body"></div></details></section>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -99,7 +100,7 @@ const map=L.map('map',{zoomControl:true}).setView([39.35,-0.75],9);
 const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
 L.control.scale({imperial:false}).addTo(map);
 const status=document.getElementById('status'), legend=document.getElementById('legend-content'), coords=document.getElementById('coords');
-let manifest=null, scottManifest=null, ownTiles=new Map(), wms=null, stationLayer=null, indexOverlay=null, currentTheme="scott", opacity=.85;
+let manifest=null, scottManifest=null, ownTiles=new Map(), wms=null, stationLayer=null, indexOverlay=null, currentTheme="none", opacity=.85;
 const WMS='https://terramapas.icv.gva.es/0509_ModelosCombustible';
 const jsonPath='assets/scott/manifest.json';
 const tileKey=(r,c)=>'r'+String(r).padStart(2,'0')+'-c'+String(c).padStart(2,'0')+'.png';
@@ -125,9 +126,9 @@ function loadVisibleTiles(){
 }
 function clearOwn(){for(const layer of ownTiles.values())map.removeLayer(layer);ownTiles.clear();}
 function useWms(){
- currentTheme="scott"; clearOwn();manifest=null;
+ currentTheme="scott"; clearOwn();manifest=null;if(wms){map.removeLayer(wms);wms=null;}
  wms=L.tileLayer.wms(WMS,{layers:'ModelosCombustible',version:'1.3.0',format:'image/png',transparent:true,opacity,attribution:'© ICV Generalitat Valenciana'}).addTo(map);
- wms.on('tileerror',()=>tell('No se pudo cargar alguna tesela del ICV. Verifica la disponibilidad del WMS.'));
+ wms.on('tileerror',()=>{if(currentTheme==='scott')tell('No se pudo cargar alguna tesela del ICV. Verifica la disponibilidad del WMS.');});
  legend.replaceChildren();let text=document.createElement('p');text.className='legend-expl';text.textContent='Clasificación Scott-Burgan 2021 · WMS del ICV. Esta alternativa usa los colores oficiales del WMS, que difieren de la paleta personalizada.';legend.appendChild(text);
  const img=document.createElement('img');img.alt='Leyenda cartográfica oficial del ICV';img.src=WMS+'?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetLegendGraphic&LAYER=ModelosCombustible&FORMAT=image/png';
  img.onerror=()=>{img.replaceWith(document.createTextNode('La leyenda gráfica del ICV no está disponible en este momento.'));};legend.appendChild(img);
@@ -211,7 +212,7 @@ function showProduct(id){
  if(indexOverlay){map.removeLayer(indexOverlay);indexOverlay=null;}
  const [west,south,east,north]=m.bounds_wgs84;
  indexOverlay=L.imageOverlay(productPath(id)+m.image+'?v='+encodeURIComponent((m.data_date||'1')+'-'+(m.style_version||'original')),[[south,west],[north,east]],{opacity,alt:'Mapa '+m.label,interactive:false,className:m.native_resolution_degrees?'native-grid':''}).addTo(map);
- indexOverlay.on('error',()=>tell('No se puede cargar '+m.label+'. Revisa la existencia del PNG.'));
+ indexOverlay.on('error',()=>{if(currentTheme===id)tell('No se puede cargar '+m.label+'. Revisa la existencia del PNG.');});
  legend.replaceChildren();const desc=document.createElement('p');desc.className='legend-expl';desc.textContent=indexDescriptions[id];legend.append(desc);
  const date=document.createElement('p');date.className='legend-expl';date.textContent='Fuente: '+m.source+(m.data_date?' · Datos: '+m.data_date:'')+(m.newest_scene_utc?' · Escena más reciente: '+m.newest_scene_utc.slice(0,10):'')+(m.native_resolution_degrees?' · Resolución original: '+m.native_resolution_degrees+'°':'');legend.append(date);
  if(droughtProducts.has(id)){const clip=document.createElement('p');clip.className='legend-expl';clip.textContent='Ámbito: Comunitat Valenciana (recorte poligonal SHP CV). Cada color corresponde a una celda de 0,25°; solo el borde está refinado.';legend.append(clip);}
@@ -234,14 +235,25 @@ async function discoverProducts(){
  }));
 }
 function switchTheme(id){
+ map.closePopup();
+ if(id==='none'){
+  currentTheme='none';clearOwn();manifest=null;
+  if(wms){map.removeLayer(wms);wms=null;}
+  if(indexOverlay){map.removeLayer(indexOverlay);indexOverlay=null;}
+  legend.replaceChildren();document.getElementById('legend').open=false;
+  tell('Sin capa temática activa.');return;
+ }
  if(id==='scott'){
   if(indexOverlay){map.removeLayer(indexOverlay);indexOverlay=null;}
   if(scottManifest)useOwn(scottManifest);else useWms();
  }else showProduct(id);
 }
-for(const id of ['scott',...indexIds]){
+for(const id of ['none','scott',...indexIds]){
  document.getElementById(id).addEventListener('change',ev=>{if(ev.target.checked)switchTheme(id);});
 }
+document.querySelectorAll('input[name="theme"]').forEach(radio=>radio.addEventListener('change',()=>{
+ if(radio.checked)document.getElementById('legend-box').hidden=radio.id==='none';
+}));
 const cache=new Map();
 async function codeAt(latlng){
  const p=L.CRS.EPSG3857.project(latlng),[x0,y0]=manifest.origin_upper_left_m,s=manifest.pixel_size_m,T=manifest.tile_size_px;
@@ -297,14 +309,14 @@ map.on('click',async e=>{
   return;
  }
  if(!manifest)return;
- try {const code=await codeAt(e.latlng);if(code===null||code===0){tell('Sin dato de combustible en ese punto.');return;}
+ try {const code=await codeAt(e.latlng);if(currentTheme!==clickedTheme||!manifest)return;if(code===null||code===0){tell('Sin dato de combustible en ese punto.');return;}
   const cls=manifest.legend.find(row=>row.class_id===clsFromCode(code));
   const note=code>=201&&code<=219?' · tierra arable SIGPAC reclasificada GR2':code>=100&&code<=118?' · agrícola SIGPAC reclasificado NB3':'';
   const node=document.createElement('div');const h=document.createElement('strong');h.textContent='Scott-Burgan · ICV 2021';
   const p=document.createElement('p');p.textContent='Código original: '+code+' · Modelo: '+(cls?.model||'ND')+' · '+(cls?.label||'ND')+note;
   const hint=document.createElement('small');hint.textContent='Clasificación rasterizada a 25 m (origen ICV 10 m).';node.append(h,p,hint);
   L.popup({maxWidth:310}).setLatLng(e.latlng).setContent(node).openOn(map);
- } catch(err){tell('No se pudo consultar la celda: '+err.message);}
+ } catch(err){if(currentTheme===clickedTheme)tell('No se pudo consultar la celda: '+err.message);}
 });
 map.on('moveend zoomend',loadVisibleTiles);
 document.getElementById('opacity').addEventListener('input',e=>{opacity=Number(e.target.value)/100;document.getElementById('opacity-value').textContent=e.target.value+'%';if(wms)wms.setOpacity(opacity);if(indexOverlay)indexOverlay.setOpacity(opacity);for(const l of ownTiles.values())l.setOpacity(opacity);});
