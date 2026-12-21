@@ -1,0 +1,26 @@
+name: SIGIF MetPif · Actualizar observaciones (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sigif-metpif-manual
+  cancel-in-progress: false
+jobs:
+  capturar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar una vez y validar
+        run: python tools/actualizar_metpif.py
+      - name: Publicar captura compartida
+        run: |
+          git add -- assets/metpif/observaciones.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'SIGIF MetPif: actualizar observaciones manualmente'
+          git pull --rebase origin main
+          git push origin HEAD:main
